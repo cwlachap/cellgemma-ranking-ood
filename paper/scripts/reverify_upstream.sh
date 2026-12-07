@@ -3,7 +3,7 @@
 # Then byte-compares every output with the stored originals. Run 2026-12-05: all outputs byte-identical (see VERIFICATION.md).
 # The BICR6 scorer needs safetensors; on this box it was run with /workspace/oral-cytokine-map/.venv/bin/python.
 set -euo pipefail
-R=/workspace/clinical-cellgemma; V=$R/paper/reverify; PY=${PY_SAFETENSORS:-/workspace/oral-cytokine-map/.venv/bin/python}
+R="$(cd "$(dirname "$0")/../.." && pwd)"; V=$R/paper/reverify; PY=${PY_SAFETENSORS:-python3}  # needs numpy, scipy, pandas, safetensors
 mkdir -p $V/bicr6_rescore $V/dok_convention $V/prefix_salvage_rerun/tables $V/prefix_salvage_rerun/figs
 (cd $V/bicr6_rescore && $PY $R/bicr6/fullplate/score_fullplate.py $V/bicr6_rescore/out > run.log 2>&1)
 sed "s#OUT = R + 'dok_convention_audit/'#OUT = R + 'paper/reverify/dok_convention/'#" $R/dok_convention_audit/audit.py > $V/dok_convention/audit_rerun.py

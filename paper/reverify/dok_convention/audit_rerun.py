@@ -5,9 +5,9 @@ Steps: (1) reproduce stored DOK builds bit-for-bit; (2) characterise the length 
 (5) benchmarks on the 47 Tahoe lines that also have DepMap TPM (leave-one-line-out factor)."""
 import json, re, numpy as np, pandas as pd
 from scipy.stats import spearmanr, kendalltau
-R = '/workspace/clinical-cellgemma/'
+import os; R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))) + '/'  # repo root
 OUT = R + 'paper/reverify/dok_convention/'
-md = {k.upper(): float(v) for k, v in json.load(open('/workspace/cellgemma-screen/data/mean_delta_global.tahoe.json')).items()}
+md = {k.upper(): float(v) for k, v in json.load(open(os.environ.get('CELLGEMMA_TAHOE_MDG', '/workspace/cellgemma-screen/data/mean_delta_global.tahoe.json'))).items()}
 tah = list(md); mdv = np.array([md[g] for g in tah]); G = np.array(tah)
 Tl = pd.read_parquet(R + 'dok_fix/tahoe_dmso_linear1543_50lines.parquet'); assert list(Tl.index) == tah
 Dl = pd.read_parquet(R + 'dok_fix/depmap_tpm_linear1543_matched_lines.parquet'); assert list(Dl.index) == tah and list(Dl.columns) == list(Tl.columns)

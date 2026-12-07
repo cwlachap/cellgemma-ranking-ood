@@ -9,7 +9,7 @@ import numpy as np, pandas as pd
 from scipy.stats import spearmanr, pearsonr, rankdata
 HERE = Path(__file__).resolve().parent; B6 = HERE.parent; sys.path.insert(0, str(B6))
 from decoder_l1000_np import reconstruct, GENES, GIDX, MDG, parse_genes
-R = Path('/workspace/clinical-cellgemma')
+R = Path(__file__).resolve().parents[2]  # repo root
 OUT = HERE / 'landmark978'; OUT.mkdir(parents=True, exist_ok=True)
 SEED = 20261204; BSEED = 20261205; NPERM = 20000; NBOOT = 10000
 

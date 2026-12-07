@@ -1,0 +1,186 @@
+{
+  "amendment": "9 (C1-FP)",
+  "n_compounds": 119,
+  "n_draws_used": 16,
+  "confirmatory_draw_count": true,
+  "eos_rate": 0.9994747899159664,
+  "median_tokens": 633.0,
+  "PRIMARY_MDG_plus_residual": {
+    "rho": 0.20980216212793867,
+    "null_p95": 0.14892864519643623,
+    "perm_p": 0.010549472526373681,
+    "passes_null": true,
+    "drug_bootstrap_95ci": [
+      0.02468836638351112,
+      0.3887238408933561
+    ],
+    "fisher_95ci": [
+      0.02898317148583167,
+      0.37732551544183124
+    ]
+  },
+  "SECONDARY_residual_only": {
+    "rho": 0.336608632333236,
+    "null_p95": 0.15050304533396114,
+    "perm_p": 0.00014999250037498125,
+    "passes_null": true,
+    "drug_bootstrap_95ci": [
+      0.17177374415858399,
+      0.48374252217111674
+    ],
+    "fisher_95ci": [
+      0.1617639941575701,
+      0.4909628035289592
+    ]
+  },
+  "TERTIARY_residual_vs_truth_minus_MDG": {
+    "rho": 0.3661016949152543,
+    "null_p95": 0.1516528984475146,
+    "perm_p": 9.99950002499875e-05,
+    "passes_null": true,
+    "drug_bootstrap_95ci": [
+      0.20290568063720957,
+      0.5092588379697051
+    ],
+    "fisher_95ci": [
+      0.19346426791477817,
+      0.51674909725135
+    ]
+  },
+  "magnitude_M1_resid_l2": {
+    "rho": 0.05295551373657755,
+    "null_p95": 0.15128302820674203,
+    "perm_p": 0.28253587320633966,
+    "passes_null": false,
+    "drug_bootstrap_95ci": [
+      -0.14232322589038832,
+      0.24285058489632305
+    ],
+    "fisher_95ci": [
+      -0.12839132806393083,
+      0.23087550220935998
+    ]
+  },
+  "magnitude_M2_pred_sd": {
+    "rho": 0.12907016285122802,
+    "null_p95": 0.15323200618170948,
+    "perm_p": 0.08124593770311485,
+    "passes_null": false,
+    "drug_bootstrap_95ci": [
+      -0.05019316839698016,
+      0.29817586023252035
+    ],
+    "fisher_95ci": [
+      -0.0528942151386758,
+      0.302738720680238
+    ]
+  },
+  "magnitude_M3_truth_sd_vs_truth_rev": {
+    "rho": 0.5117513740062485
+  },
+  "paired_diff_ci": {
+    "P_minus_M1": [
+      -0.037990572614699326,
+      0.34944840729052085
+    ],
+    "P_minus_M2": [
+      -0.12777061082151273,
+      0.2897864544133181
+    ],
+    "S_minus_M1": [
+      0.06512952679560088,
+      0.4969124545817172
+    ]
+  },
+  "oracle_cross_dose": {
+    "rho": 0.38314002570041955,
+    "null_p95": 0.15364380382844753,
+    "perm_p": 9.99950002499875e-05,
+    "passes_null": true,
+    "n": 113,
+    "drug_bootstrap_95ci": [
+      0.19966880282193492,
+      0.5430405619777099
+    ]
+  },
+  "oracle_mean_other_doses": {
+    "rho": 0.33282390050952854,
+    "null_p95": 0.15492600748171984,
+    "perm_p": 0.000199990000499975,
+    "passes_null": true
+  },
+  "oracle_dmso_sim": {
+    "median": 0.7236695678390764,
+    "p05": 0.6581212172269776,
+    "P_pass": 1.0
+  },
+  "cellgemma_primary_on_oracle_112": 0.17409891833373414,
+  "oracle_valid": true,
+  "beats_magnitude": true,
+  "VERDICT": "C1-FP PASS",
+  "descriptive": {
+    "median_pearson_CellGemma": 0.09938705703390356,
+    "median_pearson_MDG": 0.090931885239637,
+    "pearson_null_median_p95": 0.1067490460038905,
+    "cg_beats_mdg_n": 86,
+    "exact_top1": 1,
+    "subsets": {
+      "A7_primary_10": {
+        "n": 10,
+        "primary": 0.4787878787878787,
+        "secondary": 0.5151515151515151,
+        "M1": 0.2606060606060606,
+        "primary_null_p95": 0.5515151515151515
+      },
+      "fresh_109": {
+        "n": 109,
+        "primary": 0.15114657326068237,
+        "secondary": 0.3149530047107996,
+        "M1": -0.014419456999985413,
+        "primary_null_p95": 0.15928332801158435
+      }
+    },
+    "subsample_curve": [
+      {
+        "n": 10,
+        "median": 0.2727272727272727,
+        "p05": -0.34545454545454546,
+        "p95": 0.6975757575757573
+      },
+      {
+        "n": 20,
+        "median": 0.21808527336915406,
+        "p05": -0.14646616541353383,
+        "p95": 0.5658646616541351
+      },
+      {
+        "n": 50,
+        "median": 0.21743615053532456,
+        "p05": 0.030128672035999775,
+        "p95": 0.3665963257586757
+      },
+      {
+        "n": 80,
+        "median": 0.20349164299296513,
+        "p05": 0.09790786594385054,
+        "p95": 0.31039788088041453
+      },
+      {
+        "n": 119,
+        "median": 0.20980216212793867,
+        "p05": 0.20980216212793867,
+        "p95": 0.20980216212793867
+      }
+    ],
+    "draws_only_bootstrap_95ci_FOOTNOTE": [
+      0.1316128679425616,
+      0.25739954008013216
+    ]
+  },
+  "signature_genes_in_l1000_space": 521,
+  "files": {
+    "/workspace/clinical-cellgemma/bicr6/completions_bicr6_rdkit.jsonl": "1ad5439b737aa407137aba97b2236cc9e4f880bb3e7ac53f15d362cb41ad388c",
+    "/workspace/clinical-cellgemma/bicr6/completions_bicr6_fullplate.jsonl": "9c47206c69bb835daa05a0a74db5d467dead1501589593645e7f97dd6509df19"
+  },
+  "prompts_sha256": "54ae755deb753babf057d55a81244f326d4ffe6d5db925b0277668c942b0d21d"
+}

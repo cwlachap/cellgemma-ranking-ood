@@ -1,0 +1,160 @@
+{
+  "amendment": "9 (C1-FP)",
+  "n_compounds": 10,
+  "n_draws_used": 32,
+  "confirmatory_draw_count": true,
+  "eos_rate": 1.0,
+  "median_tokens": 708.0,
+  "PRIMARY_MDG_plus_residual": {
+    "rho": 0.41818181818181815,
+    "null_p95": 0.5515151515151515,
+    "perm_p": 0.11619419029048547,
+    "passes_null": false,
+    "drug_bootstrap_95ci": [
+      -0.28760416666666655,
+      0.8077531645569612
+    ],
+    "fisher_95ci": [
+      -0.3158520857440471,
+      0.8390649113305549
+    ]
+  },
+  "SECONDARY_residual_only": {
+    "rho": 0.7939393939393938,
+    "null_p95": 0.5515151515151515,
+    "perm_p": 0.00439978001099945,
+    "passes_null": true,
+    "drug_bootstrap_95ci": [
+      0.16666666666666663,
+      1.0
+    ],
+    "fisher_95ci": [
+      0.22833463485279945,
+      0.958859887538505
+    ]
+  },
+  "TERTIARY_residual_vs_truth_minus_MDG": {
+    "rho": 0.8060606060606059,
+    "null_p95": 0.5515151515151515,
+    "perm_p": 0.003749812509374531,
+    "passes_null": true,
+    "drug_bootstrap_95ci": [
+      0.2839506172839506,
+      1.0
+    ],
+    "fisher_95ci": [
+      0.2570852548849579,
+      0.9617236073498653
+    ]
+  },
+  "magnitude_M1_resid_l2": {
+    "rho": 0.309090909090909,
+    "null_p95": 0.5515151515151515,
+    "perm_p": 0.19024048797560122,
+    "passes_null": false,
+    "drug_bootstrap_95ci": [
+      -0.3461538461538462,
+      0.708860759493671
+    ],
+    "fisher_95ci": [
+      -0.41261419156861073,
+      0.7923958569401851
+    ]
+  },
+  "magnitude_M2_pred_sd": {
+    "rho": 0.35757575757575755,
+    "null_p95": 0.5515151515151515,
+    "perm_p": 0.15464226788660568,
+    "passes_null": false,
+    "drug_bootstrap_95ci": [
+      -0.29567507963734374,
+      0.7324840764331212
+    ],
+    "fisher_95ci": [
+      -0.3713775874454871,
+      0.813816241244984
+    ]
+  },
+  "magnitude_M3_truth_sd_vs_truth_rev": {
+    "rho": 0.5272727272727272
+  },
+  "paired_diff_ci": {
+    "P_minus_M1": [
+      -0.21250000000000002,
+      0.4805194805194805
+    ],
+    "P_minus_M2": [
+      -0.3209876543209877,
+      0.4359271523178804
+    ],
+    "S_minus_M1": [
+      -0.15189873417721517,
+      1.0886359948068804
+    ]
+  },
+  "oracle_cross_dose": {
+    "rho": 0.049999999999999996,
+    "null_p95": 0.5833333333333335,
+    "perm_p": 0.4551272436378181,
+    "passes_null": false,
+    "n": 9,
+    "drug_bootstrap_95ci": [
+      -0.7142857142857142,
+      0.894736842105263
+    ]
+  },
+  "oracle_mean_other_doses": {
+    "rho": 0.13333333333333333,
+    "null_p95": 0.6000000000000001,
+    "perm_p": 0.37553122343882805,
+    "passes_null": false
+  },
+  "oracle_dmso_sim": {
+    "median": 0.8909090909090909,
+    "p05": 0.7454545454545454,
+    "P_pass": 1.0
+  },
+  "cellgemma_primary_on_oracle_112": 0.25,
+  "oracle_valid": false,
+  "beats_magnitude": true,
+  "VERDICT": "DESCRIPTIVE ONLY (oracle fails its own bar; validity precondition A9.7 not met)",
+  "descriptive": {
+    "median_pearson_CellGemma": 0.2624570176085069,
+    "median_pearson_MDG": 0.19718630221924388,
+    "pearson_null_median_p95": 0.24942805798360573,
+    "cg_beats_mdg_n": 9,
+    "exact_top1": 4,
+    "subsets": {
+      "A7_primary_10": {
+        "n": 10,
+        "primary": 0.41818181818181815,
+        "secondary": 0.7939393939393938,
+        "M1": 0.309090909090909,
+        "primary_null_p95": 0.5515151515151515
+      }
+    },
+    "subsample_curve": [
+      {
+        "n": 10,
+        "median": 0.41818181818181815,
+        "p05": 0.41818181818181815,
+        "p95": 0.41818181818181815
+      },
+      {
+        "n": 10,
+        "median": 0.41818181818181815,
+        "p05": 0.41818181818181815,
+        "p95": 0.41818181818181815
+      }
+    ],
+    "draws_only_bootstrap_95ci_FOOTNOTE": [
+      0.35757575757575755,
+      0.5757575757575757
+    ]
+  },
+  "signature_genes_in_l1000_space": 521,
+  "files": {
+    "/workspace/clinical-cellgemma/bicr6/completions_bicr6_rdkit.jsonl": "1ad5439b737aa407137aba97b2236cc9e4f880bb3e7ac53f15d362cb41ad388c"
+  },
+  "prompts_sha256": "54ae755deb753babf057d55a81244f326d4ffe6d5db925b0277668c942b0d21d"
+}

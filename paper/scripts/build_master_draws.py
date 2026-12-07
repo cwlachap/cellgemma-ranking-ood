@@ -16,7 +16,7 @@ import json, hashlib
 from pathlib import Path
 import pandas as pd
 
-R = Path('/workspace/clinical-cellgemma')
+R = Path(__file__).resolve().parents[2]  # repo root
 FILES = {  # file -> experiment label
     'oral_identity_test/completions_oral_identity.jsonl': 'E1_oral_identity',
     'ribo_depletion_test/completions_ribo_depletion.jsonl': 'E3_ribo_depletion',

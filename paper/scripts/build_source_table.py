@@ -6,8 +6,11 @@ Composition files:
   tissue_culture_transform/variant_composition.csv     (E4 variants + SW 900 pooled / k20 single)
   dok_fix/source_nearest_line_diagnostics.csv + source_features_diagnostics_v2.csv (DOK/SW 900 DepMap/splice/mix variants)
   ribo_depletion_test/followup_composition.csv         (DOK_lenadj_corr_tahoecal ribo/MT count shares only)
-nearest_tau = max Kendall tau between the Source's rank order and each of 50 Tahoe DMSO line Sources on shared genes,
-INCLUDING the line's own Tahoe reference (so a true Tahoe line scores high). Output: paper/data/source_table.csv"""
+nearest_tau = max Kendall tau between the Source's rank order and each of the 47 Tahoe DMSO line Sources in dok_fix/tahoe_dmso_linear1543_50lines.parquet (file name says 50; 47 lines present) on shared genes,
+INCLUDING the line's own Tahoe reference (so a true Tahoe line scores high). Output: paper/data/source_table.csv
+NOTE: nearest_tau is stitched from four upstream files (E1, E3, E4, dok_fix). paper/scripts/recompute_tau_one_path.py recomputes
+tau for every Source from the exact prompts through the single dok_fix/source_features_v2.py code path; all 67 values agree to 3 d.p.
+Inclusion: a Source appears here only if an upstream composition CSV exists for it (project history, not a scientific rule)."""
 import sys; sys.path.insert(0, __import__('os').path.dirname(__file__))
 from common import *
 d = standard(); rows = []

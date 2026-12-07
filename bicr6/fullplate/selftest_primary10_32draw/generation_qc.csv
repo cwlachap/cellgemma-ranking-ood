@@ -1,0 +1,11 @@
+drug,tier,n,eos,median_tokens,median_signed_genes
+afatinib,primary,32,32,701.0,350.0
+atorvastatin,primary,32,32,650.0,324.5
+calcitriol,primary,32,32,669.0,334.0
+erlotinib,primary,32,32,632.0,315.5
+gefitinib,primary,32,32,619.0,309.0
+palbociclib,primary,32,32,1264.0,631.5
+panobinostat,primary,32,32,1530.0,764.5
+selumetinib,primary,32,32,715.0,357.0
+trametinib,primary,32,32,810.0,404.5
+vorinostat,primary,32,32,1223.0,611.0

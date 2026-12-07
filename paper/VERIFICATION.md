@@ -122,3 +122,40 @@ Source of truth: `fullprec_control/RESULTS_A11.md` and `fullprec_control/score_A
 
 - Softened "Q8_0 only" for **termination** and for **ranking direction** under BF16 GGUF / llama.cpp.
 - Kept: HF `transformers` BF16 still untested; token-level Jaccard is only moderate (0.440).
+
+## v0.11 additions (round-5 repository audit, 2026-12-06, America/New_York)
+
+### Third-party files used but not redistributed (sha256 of the copies used)
+
+| File | Origin | sha256 |
+|---|---|---|
+| `decoders/l1000/model.safetensors` (0.01 MB) | Hugging Face `google/cellgemma-e4b` (Google terms) | `994b4c6140f1e324636dfee0023c3025ae4508652c7a858e4791df81cf0e8043` |
+| `decoders/l1000/mean_delta_global.json` (0.38 MB) | same | `90e681211e491c3c553d322cbb136256e0eb3bd02ffbce284ff0f2b96d02f2e9` |
+| `decoders/l1000/config.json` | same | `d424d3f4e6637258a8dc82788c0d508d5cda845ce1c8eb2e77f368205a9714ce` |
+| Tahoe Mean Global (`mean_delta_global.tahoe.json`, our local copy of the Tahoe decoder's Mean Global file; point `CELLGEMMA_TAHOE_MDG` at it) | CellGemma Tahoe decoder (Google) | `a1aede845f37e3273573fcbc54173c479289d1486172c8796ca3c7063fba8407` |
+| CellGemma e4b GGUF Q8_0 / BF16 | `galinilin/cellgemma-e4b-GGUF` | not hashed here |
+
+### Shipped reference inputs (sha256)
+
+| File | sha256 |
+|---|---|
+| `dok_fix/tahoe_dmso_linear1543_50lines.parquet` (47 lines despite the name) | `d20f2dc1f5ec5fa6773e0ba8161584285dd65c3095a42e4c4d84914893b32901` |
+| `bicr6/bicr6_truth_l1000_level3.npz` | `bf53c42cca1560436656417a7e44b767e9f54604df1b5f858452cdd88286bb75` |
+
+### Round-5 checks
+
+| Claim | Value | Status | Source |
+|---|---|---|---|
+| Stitched τ (67 Sources) reproduced by one code path | max abs diff 0.000 | verified | `paper/scripts/recompute_tau_one_path.py` → `tau_stitched_vs_onepath.csv` |
+| Spearman(τ, EOS rate), stitched 67 | 0.467 (p 6.8e-5) | verified | `tau_one_path_sensitivity.json` |
+| + Hs 766T (τ 0.938, 178/448) | 0.487 (p 2.6e-5, 68) | verified | same |
+| all τ-computable labels, all draws | 0.425 (p 6.2e-5, 83 labels, 1,389 draws); 0.404 without Hs 766T | verified | same |
+| pooled by byte-identical Source | 0.353 (p 0.0022, 73); 0.325 without Hs 766T | verified | same |
+| w0.5 hybrid labels are one Source | 25/33 EOS at τ 0.426 | verified | `dok_diag_gap_check.csv` |
+| Card A549 example τ | 0.416 (0/5 EOS) | verified | `tau_one_path.csv` |
+| PRIMARY on oracle compounds | ρ = 0.169 (n = 113); ratio 0.44, corrected 0.27 | verified | `results_fullplate_119x16/summary.json` |
+| Mediated path via ‖δ̂[S]‖₂ | 0.459 × 0.186 = 0.085 (41% of 0.208) | verified | `primary_vs_residual_magnitude.json` |
+| Capped draws: repeats = signed − distinct | 0 exceptions / 658; signed median 4,096, range 2,654–4,096 | verified | `master_draws.csv` |
+| Sign characters | ASCII `+`/`-` only; 0 U+2212 / en dash / full-width plus | verified | all completion JSONL |
+| `stop_type` | copied verbatim from llama-server response; `limit` ⇔ tokens_predicted = 8,192 | verified | runner scripts; `master_draws.csv` |
+| `bicr6/fullplate/protocol_reconcile/reconcile_oracle112.py` | truncated at line 29; does not run; no manuscript number depends on it | flagged | file header note |

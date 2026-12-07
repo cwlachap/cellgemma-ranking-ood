@@ -8,6 +8,7 @@ python3 build_master_draws.py > ../data/build_master_draws.log
 python3 stats.py > ../data/stats_log.txt
 python3 verify_tahoe_shares.py
 python3 build_source_table.py > ../data/source_table.log
+python3 recompute_tau_one_path.py > ../data/tau_one_path.log   # single-code-path tau for every Source (needs prompt JSONL + Tahoe parquet)
 python3 stats_new_sections.py > ../data/new_sections_stats.log
 python3 fig1_schematic.py
 python3 fig2_ranking.py

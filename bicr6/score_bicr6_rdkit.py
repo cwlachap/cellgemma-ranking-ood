@@ -7,7 +7,7 @@ import numpy as np, pandas as pd
 from scipy.stats import spearmanr, pearsonr
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
 from decoder_l1000_np import reconstruct, GENES, GIDX, MDG
-R = Path('/workspace/clinical-cellgemma')
+R = Path(__file__).resolve().parents[1]  # repo root
 COMP = Path(sys.argv[1]); OUT = Path(sys.argv[2]); OUT.mkdir(exist_ok=True); TIER = sys.argv[3] if len(sys.argv) > 3 else 'primary'
 SEED = 20261204; NPERM = 20000; NBOOT = 2000
 z = np.load(HERE / 'bicr6_truth_l1000_level3.npz'); assert list(z['genes']) == GENES

@@ -1,6 +1,6 @@
 """BICR6 L1000 arm: control profile, measured truth, prompts. New files only (open mode 'x')."""
 import json, hashlib, numpy as np, pandas as pd
-R='/workspace/clinical-cellgemma/'
+import os; R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'  # repo root
 md=json.load(open('decoders_l1000/mean_delta_global.json'))
 GENES=[g.upper() for g in md]; MDG=np.array([md[g] for g in md],float)
 t=np.load('l3_trtcp_bicr6.npz'); c=np.load('l3_ctl_bicr6.npz'); assert (t['rid']==c['rid']).all()

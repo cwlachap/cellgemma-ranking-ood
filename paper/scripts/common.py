@@ -2,7 +2,7 @@
 import numpy as np, pandas as pd
 from scipy.stats import fisher_exact, beta
 from pathlib import Path
-ROOT = Path('/workspace/clinical-cellgemma'); PAPER = ROOT / 'paper'
+ROOT = Path(__file__).resolve().parents[2]; PAPER = ROOT / 'paper'  # repo root (was hard-coded /workspace/clinical-cellgemma)
 
 ORAL_TISSUE = ['TS_tongue_basal', 'TS_tongue_squamous', 'gingiva_keratinocyte_normal', 'GSE211630_normal_epi']
 NONORAL_TISSUE = ['TS_lung_basal', 'TS_lung_AT2', 'skin_epidermis_keratinocyte']

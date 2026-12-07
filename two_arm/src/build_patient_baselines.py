@@ -15,7 +15,7 @@ from scipy import sparse
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT.parent / "data" / "patient_opmd"
 OUT = ROOT / "baselines"; OUT.mkdir(exist_ok=True)
-tahoe_genes = [g.upper() for g in json.loads(Path("/workspace/cellgemma-screen/data/mean_delta_global.tahoe.json").read_text())]
+tahoe_genes = [g.upper() for g in json.loads(Path(__import__("os").environ.get("CELLGEMMA_TAHOE_MDG", "/workspace/cellgemma-screen/data/mean_delta_global.tahoe.json")).read_text())]
 TSET = set(tahoe_genes)
 report = {}
 

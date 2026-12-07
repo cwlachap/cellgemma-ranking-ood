@@ -6,7 +6,7 @@ import numpy as np, pandas as pd
 from scipy.stats import spearmanr
 H = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(H))
 from decoder_l1000_np import reconstruct, GENES, GIDX, MDG
-R = Path('/workspace/clinical-cellgemma')
+R = Path(__file__).resolve().parents[2]  # repo root
 z = np.load(H / 'bicr6_truth_l1000_level3.npz'); ctrl = z['ctrl']
 sig = pd.read_csv(R / 'two_arm/inputs/progression_signature.csv'); sigv = np.full(len(GENES), np.nan)
 for g, d in zip(sig.gene.astype(str).str.upper(), sig.direction):

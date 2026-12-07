@@ -19,8 +19,8 @@ EXCLUDE_MT = True  # set from CLI in main(); PROTOCOL amendment 3
 
 def is_mt(g):
     return str(g).upper().startswith("MT-")
-TAHOE = [g.upper() for g in json.loads(Path("/workspace/cellgemma-screen/data/mean_delta_global.tahoe.json").read_text())] \
-    if Path("/workspace/cellgemma-screen/data/mean_delta_global.tahoe.json").exists() else None
+TAHOE = [g.upper() for g in json.loads(Path(__import__("os").environ.get("CELLGEMMA_TAHOE_MDG", "/workspace/cellgemma-screen/data/mean_delta_global.tahoe.json")).read_text())] \
+    if Path(__import__("os").environ.get("CELLGEMMA_TAHOE_MDG", "/workspace/cellgemma-screen/data/mean_delta_global.tahoe.json")).exists() else None
 
 def parse(content):
     out = []

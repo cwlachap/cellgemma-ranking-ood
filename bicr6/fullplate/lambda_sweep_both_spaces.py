@@ -8,7 +8,7 @@ import numpy as np, pandas as pd
 from scipy.stats import spearmanr, rankdata
 HERE = Path(__file__).resolve().parent; B6 = HERE.parent; sys.path.insert(0, str(B6))
 from decoder_l1000_np import reconstruct, GENES, GIDX, MDG
-R = Path('/workspace/clinical-cellgemma')
+R = Path(__file__).resolve().parents[2]  # repo root
 SEED = 20261204; NPERM = 20000
 gi = pd.read_csv(B6 / 'geneinfo_beta.txt', sep='\t')
 lm_all = [str(s).upper() for s in gi.loc[gi.feature_space == 'landmark', 'gene_symbol']]

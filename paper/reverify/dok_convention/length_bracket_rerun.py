@@ -2,8 +2,8 @@
 factor); a=1 -> count-like (what DOK_lenadj_corr_tahoecal did). Same scan on DepMap TPM for 47 lines (LOO factor, self-kendall)."""
 import json, numpy as np, pandas as pd
 from scipy.stats import kendalltau
-R='/workspace/clinical-cellgemma/'; OUT=R+'paper/reverify/dok_convention/'
-md={k.upper():float(v) for k,v in json.load(open('/workspace/cellgemma-screen/data/mean_delta_global.tahoe.json')).items()}; tah=list(md)
+import os; R=os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))+'/'; OUT=R+'paper/reverify/dok_convention/'
+md={k.upper():float(v) for k,v in json.load(open(os.environ.get('CELLGEMMA_TAHOE_MDG', '/workspace/cellgemma-screen/data/mean_delta_global.tahoe.json'))).items()}; tah=list(md)
 Tl=pd.read_parquet(R+'dok_fix/tahoe_dmso_linear1543_50lines.parquet'); Dl=pd.read_parquet(R+'dok_fix/depmap_tpm_linear1543_matched_lines.parquet'); LINES=list(Tl.columns)
 d=pd.read_pickle(R+'dok_readiness/gse324461_mapped.pkl'); x=d[d.final.isin(set(tah))]
 gl=x.groupby('final').gene_length.max().reindex(tah); L=gl.values; has=~np.isnan(L); Lf=np.where(has,L,np.nanmedian(L))

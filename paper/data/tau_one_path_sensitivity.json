@@ -1,0 +1,107 @@
+{
+  "stitched_table_67": {
+    "n_sources": 67,
+    "n_draws": 355,
+    "spearman": 0.46696195688259745,
+    "p": 6.79177842734124e-05
+  },
+  "onepath_same_67_sources_stitched_counts": {
+    "n_sources": 67,
+    "n_draws": 355,
+    "spearman": 0.46696195688259745,
+    "p": 6.79177842734124e-05
+  },
+  "max_abs_tau_diff_stitched_vs_onepath": 0.0,
+  "n_tau_diff_gt_0p001": 0,
+  "onepath_all_tau_computable_sources_alldraws": {
+    "n_sources": 83,
+    "n_draws": 1389,
+    "spearman": 0.42505943116429973,
+    "p": 6.190025884107e-05
+  },
+  "onepath_all_except_Hs766T": {
+    "n_sources": 82,
+    "n_draws": 941,
+    "spearman": 0.4043330321296469,
+    "p": 0.00016496229380898666
+  },
+  "stitched_67_plus_Hs766T": {
+    "n_sources": 68,
+    "n_draws": 803,
+    "spearman": 0.4867052527464798,
+    "p": 2.571354666644783e-05
+  },
+  "onepath_pooled_by_distinct_source": {
+    "n_sources": 73,
+    "n_draws": 1389,
+    "spearman": 0.352924073837351,
+    "p": 0.002194704939799745
+  },
+  "onepath_pooled_by_distinct_source_except_Hs766T": {
+    "n_sources": 72,
+    "n_draws": 941,
+    "spearman": 0.3250068334811476,
+    "p": 0.005343492164827556
+  },
+  "dok_diag_gap": {
+    "below_0398_terminations": [
+      {
+        "diag_baseline": "SW900_depmap",
+        "tau": 0.243,
+        "eos_all_draws_same_source": 2,
+        "n_all_draws_same_source": 56
+      },
+      {
+        "diag_baseline": "DOK_lenadj_corr",
+        "tau": 0.257,
+        "eos_all_draws_same_source": 1,
+        "n_all_draws_same_source": 32
+      }
+    ],
+    "at_or_above_0426": [
+      {
+        "diag_baseline": "mix_DOKtahoecal_SW900tahoe_w0.5",
+        "tau": 0.426,
+        "eos_all_draws_same_source": 25,
+        "n_all_draws_same_source": 33
+      },
+      {
+        "diag_baseline": "SW900_depmap_tahoecal",
+        "tau": 0.497,
+        "eos_all_draws_same_source": 26,
+        "n_all_draws_same_source": 26
+      },
+      {
+        "diag_baseline": "mix_DOKtahoecal_SW900tahoe_w0.75",
+        "tau": 0.68,
+        "eos_all_draws_same_source": 1,
+        "n_all_draws_same_source": 1
+      },
+      {
+        "diag_baseline": "sw900src_plus_rareDOKtop60",
+        "tau": 0.84,
+        "eos_all_draws_same_source": 1,
+        "n_all_draws_same_source": 1
+      },
+      {
+        "diag_baseline": "SW900_tahoe",
+        "tau": 0.847,
+        "eos_all_draws_same_source": 483,
+        "n_all_draws_same_source": 530
+      },
+      {
+        "diag_baseline": "splice_SW900src_DOKmg",
+        "tau": 0.847,
+        "eos_all_draws_same_source": 483,
+        "n_all_draws_same_source": 530
+      },
+      {
+        "diag_baseline": "sw900src_plus_DOKkeratins",
+        "tau": 0.847,
+        "eos_all_draws_same_source": 1,
+        "n_all_draws_same_source": 1
+      }
+    ]
+  },
+  "notes": "Counts in onepath_* rows use ALL standard draws per baseline label across experiments; the stitched table counts only the experiment tied to each composition file. BICR6 excluded (L1000-space Source). fmt_uncond and fmt_meta_uncond have no Source block."
+}

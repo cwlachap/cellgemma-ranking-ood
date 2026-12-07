@@ -2,7 +2,7 @@
 (decoder_fix/decoder_np_v2.py: first-mention dedup + sign clamp) with frozen weights/MDG."""
 import json, sys
 import numpy as np
-R = '/workspace/clinical-cellgemma/'
+import os; R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))) + '/'  # repo root
 sys.path.insert(0, R + 'decoder_fix'); sys.path.insert(0, R + 'cellgemma_lit')
 from decoder_np_v2 import reconstruct as reconstruct_v2
 from decoder_np import GENES, GIDX, MDG

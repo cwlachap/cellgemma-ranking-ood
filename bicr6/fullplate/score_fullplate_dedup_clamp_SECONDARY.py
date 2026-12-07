@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parent; B6 = HERE.parent; sys.path.insert(0, str
 from decoder_l1000_np import GENES, GIDX, MDG, parse_genes
 import functools
 from decoder_l1000_np_dedup_clamp import reconstruct as _recon_dc
-R = Path('/workspace/clinical-cellgemma')
+R = Path(__file__).resolve().parents[2]  # repo root
 ap = argparse.ArgumentParser(); ap.add_argument('out'); ap.add_argument('--tier', default='all'); ap.add_argument('--maxdraw', type=int, default=16)
 ap.add_argument('--secondary-file', default=str(B6 / 'completions_bicr6_fullplate.jsonl')); ap.add_argument('--minconf', type=int, default=8); ap.add_argument('--variant', default='dedup_clamp', choices=['dedup','dedup_clamp'])
 a = ap.parse_args(); reconstruct = functools.partial(_recon_dc, clamp=(a.variant == 'dedup_clamp')); OUT = Path(a.out); OUT.mkdir(parents=True, exist_ok=True)

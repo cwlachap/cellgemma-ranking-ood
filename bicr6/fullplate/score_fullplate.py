@@ -8,7 +8,7 @@ import numpy as np, pandas as pd
 from scipy.stats import spearmanr, pearsonr, rankdata, norm
 HERE = Path(__file__).resolve().parent; B6 = HERE.parent; sys.path.insert(0, str(B6))
 from decoder_l1000_np import reconstruct, GENES, GIDX, MDG, parse_genes
-R = Path('/workspace/clinical-cellgemma')
+R = Path(__file__).resolve().parents[2]  # repo root
 ap = argparse.ArgumentParser(); ap.add_argument('out'); ap.add_argument('--tier', default='all'); ap.add_argument('--maxdraw', type=int, default=16)
 ap.add_argument('--secondary-file', default=str(B6 / 'completions_bicr6_fullplate.jsonl')); ap.add_argument('--minconf', type=int, default=8)
 a = ap.parse_args(); OUT = Path(a.out); OUT.mkdir(parents=True, exist_ok=True)
