@@ -1,9 +1,9 @@
 source,n,eos,eos_rate,experiments,n_prompt_hashes,n_distinct_sources,source_hash,prompt_file,excluded,nearest_tau,nearest_line,n_shared,second_tau
-BICR6_l1000_level3,2064,2063,0.999515503875969,E6_bicr6_fullplate;E6_bicr6_primary10,119,1,1972cf744ee1,bicr6/prompts_bicr6_rdkit.jsonl,L1000-space Source (not Tahoe convention),,,,
+BICR6_l1000_level3,2064,2063,0.999515503875969,E6_bicr6_fullplate;E6_bicr6_primary10,119,1,1972cf744ee1,bicr6/prompts_bicr6.jsonl,L1000-space Source (not Tahoe convention),,,,
 DOK_GSE224317_counts,1,0,0.0,E2_dok_diag,1,1,58ee2d7b220e,dok_fix/prompts_gse224317_celecoxib.jsonl,,0.238,RKO,338.0,0.235
-DOK_GSE224317_counts_tahoecal,1,0,0.0,E2_dok_diag,1,1,a69974c39b52,ribo_depletion_test/prompts_ribo_followup.jsonl,,0.3,J82,584.0,0.289
+DOK_GSE224317_counts_tahoecal,1,0,0.0,E2_dok_diag,1,1,a69974c39b52,dok_fix/prompts_gse224317_celecoxib.jsonl,,0.3,J82,584.0,0.289
 DOK_lenadj,3,0,0.0,E0_two_arm,3,1,3b5269b81f14,two_arm/prompts/prompts_DOK_lenadj.jsonl,,0.274,RKO,251.0,0.254
-DOK_lenadj_corr,32,1,0.03125,E2_dok_prelim,8,1,563b2b341e21,dok_readiness/prompts/prompts_DOK_lenadj_corr.jsonl,,0.257,RKO,253.0,0.241
+DOK_lenadj_corr,32,1,0.03125,E2_dok_prelim,8,1,563b2b341e21,dok_readiness/prelim_run/prompts_DOK_lenadj_corr_8drug_5uM.jsonl,,0.257,RKO,253.0,0.241
 DOK_lenadj_corr_tahoecal,2,0,0.0,E2_dok_diag,3,1,567745c1bc19,dok_fix/prompts_DOK_lenadj_corr_tahoecal_8drug_5uM.jsonl,,0.234,NCI-H2122,571.0,0.225
 DOK_lenadj_corr_tahoecal_MTkept,2,0,0.0,E2_dok_diag,2,1,cd4a274fba17,dok_fix/prompts_DOK_lenadj_corr_tahoecal_MTkept_8drug_5uM.jsonl,,0.254,NCI-H2122,574.0,0.246
 DOK_lenadj_corr_tahoecal_a0.5,2,0,0.0,E2_dok_diag,2,1,0e42baa1d0c2,dok_fix/prompts_partial_alpha.jsonl,,0.219,LS 180,421.0,0.216
@@ -18,13 +18,13 @@ DOK_tahoecal_consensus_g1.5,1,0,0.0,E2_dok_diag,1,1,3f08477f43b1,dok_fix/prompts
 DOK_tahoecal_shrinkT_a0.35,1,0,0.0,E2_dok_diag,1,1,11a1ec45fa21,dok_fix/prompts_shrink_celecoxib.jsonl,,0.34,NCI-H2122,673.0,0.338
 DOK_tahoecal_shrinkT_a0.5,1,0,0.0,E2_dok_diag,1,1,36593ce429e8,dok_fix/prompts_shrink_celecoxib.jsonl,,0.398,NCI-H596,719.0,0.398
 GSE211630_normal_epi,6,1,0.16666666666666666,E1_oral_identity,2,1,624c1eca3a39,fullprec_control/prompts_termination_panel.jsonl,,0.241,SW48,230.0,0.196
-Hs_766T_tahoe_k20_v2,448,178,0.39732142857142855,E5_a6_panel,14,1,164ff65ad368,fullprec_control/prompts_termination_panel.jsonl,,0.938,Hs 766T,978.0,0.373
+Hs_766T_tahoe_k20_v2,448,178,0.39732142857142855,E5_a6_panel,14,1,164ff65ad368,a6_panel/prompts_a6_panel.jsonl,,0.938,Hs 766T,978.0,0.373
 LP181919_pooled,3,0,0.0,E0_two_arm,3,1,2fc9df18124d,two_arm/prompts/prompts_LP181919_pooled.jsonl,,0.23,LoVo,222.0,0.201
 PVL196296_LesionA,3,0,0.0,E0_two_arm,3,1,e74949a45f5f,two_arm/prompts/prompts_PVL196296_LesionA.jsonl,,0.242,LoVo,205.0,0.18
 PVL196296_LesionB,3,0,0.0,E0_two_arm,3,1,a8524a57d9ec,two_arm/prompts/prompts_PVL196296_LesionB.jsonl,,0.243,LoVo,206.0,0.185
 PVL196296_LesionC,3,0,0.0,E0_two_arm,3,1,ca2ae7b20809,two_arm/prompts/prompts_PVL196296_LesionC.jsonl,,0.23,LoVo,210.0,0.181
 SW900_k20single,6,6,1.0,E4_transform,2,1,c7d918e5f772,tissue_culture_transform/prompts_tissue_culture.jsonl,,0.521,SW 900,773.0,0.334
-SW900_tahoe,6,6,1.0,E1_oral_identity,2,1,723dd1b6c238,fullprec_control/prompts_termination_panel.jsonl,,0.847,SW 900,952.0,0.388
+SW900_tahoe,6,6,1.0,E1_oral_identity,2,1,723dd1b6c238,a6_panel/prompts_a6_panel.jsonl,,0.847,SW 900,952.0,0.388
 TS_lung_AT2,6,0,0.0,E1_oral_identity,2,1,34fc596257ca,fullprec_control/prompts_termination_panel.jsonl,,0.171,LoVo,405.0,0.152
 TS_lung_basal,6,0,0.0,E1_oral_identity,2,1,43d7de6b9e64,fullprec_control/prompts_termination_panel.jsonl,,0.213,RKO,410.0,0.205
 TS_tongue_basal,6,0,0.0,E1_oral_identity,2,1,33698b1cdd75,fullprec_control/prompts_termination_panel.jsonl,,0.197,SW48,410.0,0.174
@@ -50,7 +50,7 @@ TS_tongue_squamous__requant_len,6,0,0.0,E4_transform,2,1,b7bfe1cd7257,tissue_cul
 anchor_NCI-H596,3,0,0.0,E0_two_arm,3,1,63c7018c48ae,two_arm/prompts/prompts_anchor_NCI-H596.jsonl,,0.212,RKO,251.0,0.208
 anchor_SW_900,56,2,0.03571428571428571,E0_two_arm,14,1,b6eb740dfef6,two_arm/prompts/prompts_anchor_SW_900.jsonl,,0.243,RKO,252.0,0.222
 anchor_SW_900_depmap_tahoecal,26,26,1.0,D3_calibrated_sw900;E2_dok_diag,2,1,35f5d49666e8,dok_fix/prompts_anchor_SW_900_depmap_tahoecal_8drug_5uM.jsonl,,0.497,SW 900,777.0,0.377
-anchor_SW_900_tahoe,523,476,0.9101338432122371,E0_sw900_tahoe;E2_dok_diag;E3_ribo_depletion;E4_transform;E5_a6_panel;E7_card_example,16,1,723dd1b6c238,reproduction_check/dose_mu_prompts.jsonl,,0.847,SW 900,952.0,0.388
+anchor_SW_900_tahoe,523,476,0.9101338432122371,E0_sw900_tahoe;E2_dok_diag;E3_ribo_depletion;E4_transform;E5_a6_panel;E7_card_example,16,1,723dd1b6c238,a6_panel/prompts_a6_panel.jsonl,,0.847,SW 900,952.0,0.388
 card_example_A549_tahoe_cell0,5,0,0.0,E7_card_example,1,1,f6aa8d17d0dd,fullprec_control/prompts_termination_panel.jsonl,,0.416,A549,707.0,0.339
 doksrc_minus_rareDOKtop60,1,0,0.0,E2_dok_diag,1,1,4bce93029d3d,dok_fix/prompts_gene_swap_celecoxib.jsonl,,0.213,HCT15,516.0,0.213
 fmt_instrM2,2,0,0.0,E2_dok_diag,2,1,567745c1bc19,dok_fix/prompts_fmt_instrM2.jsonl,,0.234,NCI-H2122,571.0,0.225

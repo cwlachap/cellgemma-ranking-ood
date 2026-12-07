@@ -15,12 +15,12 @@ for _, r in e1.iterrows():
     c, lab, m = FAM[r.family]
     ax.scatter(100*r.ribo_share, 100*r.MT_share, color=c, marker=m, s=34, edgecolor='black', lw=0.4, zorder=3)
     nm = LABEL.get(r.source, r.source).replace(' (TS)', '').replace('DOK_lenadj_corr_tahoecal', 'DOK (Tahoe-cal.)').replace(' (Tahoe DMSO)', '').replace('Normal oral epith. (GSE211630)', 'GSE211630')
-    OFF = {'TS_lung_basal': (-38, 5), 'TS_tongue_basal': (-14, -12), 'gingiva_keratinocyte_normal': (4, 5), 'skin_epidermis_keratinocyte': (4, -2),
-           'SW900_tahoe': (4, 4), 'DOK_lenadj_corr_tahoecal': (5, -9), 'GSE211630_normal_epi': (-20, 6)}
+    OFF = {'TS_lung_basal': (-38, 5), 'TS_tongue_basal': (-44, -10), 'gingiva_keratinocyte_normal': (4, 5), 'skin_epidermis_keratinocyte': (4, -2),
+           'SW900_tahoe': (7, 6), 'DOK_lenadj_corr_tahoecal': (8, -10), 'GSE211630_normal_epi': (-20, 6)}
     ax.annotate(f'{nm} {r.eos}/{r.n}', (100*r.ribo_share, 100*r.MT_share), fontsize=5.2, xytext=OFF.get(r.source, (4, 2)), textcoords='offset points')
-ax.scatter(2.29, 0.83, marker='*', s=70, color='gold', edgecolor='black', lw=0.4, zorder=4); ax.annotate('Tahoe 47-line median', (2.29, 0.83), fontsize=5.2, xytext=(6, 10), textcoords='offset points')
+ax.scatter(2.29, 0.83, marker='*', s=70, color='gold', edgecolor='black', lw=0.4, zorder=4); ax.annotate('Tahoe 47-line median', (2.29, 0.83), fontsize=5.2, xytext=(5, 24), textcoords='offset points', arrowprops=dict(arrowstyle='-', lw=0.4, color='grey'))
 ax.set_xlabel('Ribosomal protein genes, % of counts'); ax.set_ylabel('Mitochondrial genes, % of counts')
-ax.set_xlim(-1, 40); ax.set_ylim(-0.5, 10.5); ax.set_title('Composition (EOS/n)', loc='left'); panel(ax, 'A', x=-0.25)
+ax.set_xlim(-1.5, 40); ax.set_ylim(-1.5, 10.5); ax.set_title('Composition (EOS/n)', loc='left'); panel(ax, 'A', x=-0.25)
 for ax, col, xl in [(axs[1], 'ribo_in_top1000', 'Ribosomal genes in Source top 1,000'), (axs[2], 'nearest_tau', 'Nearest-Tahoe-line Kendall τ')]:
     for fam, (c, lab, m) in FAM.items():
         g = t[t.family == fam]
@@ -29,7 +29,7 @@ for ax, col, xl in [(axs[1], 'ribo_in_top1000', 'Ribosomal genes in Source top 1
 rho_r = spearmanr(t.ribo_in_top1000, t.eos_rate); rho_t = spearmanr(t.nearest_tau, t.eos_rate)
 axs[1].set_title('Ribosomal load', loc='left'); axs[1].text(0.97, 0.75, f'Spearman ρ = {rho_r.statistic:.2f}', transform=axs[1].transAxes, ha='right', fontsize=6.5); panel(axs[1], 'B', x=-0.25)
 axs[2].axvspan(0.398, 0.426, color='grey', alpha=0.25, lw=0); axs[2].text(0.44, 0.3, 'DOK-set gap\n(0.398 to 0.426);\n0.426 is a self-match\nlevel, not a general\nthreshold (see D)', fontsize=5, ha='left')
-axs[2].set_title('Similarity to a Tahoe line', loc='left'); axs[2].text(0.97, 0.75, f'Spearman ρ = {rho_t.statistic:.2f}', transform=axs[2].transAxes, ha='right', fontsize=6.5); panel(axs[2], 'C', x=-0.25)
+axs[2].set_title('Similarity to a Tahoe line', loc='left'); axs[2].text(0.97, 0.66, f'Spearman ρ = {rho_t.statistic:.2f} (this 67-row table)\n0.35–0.49 across Source sets;\npooled by distinct Source 0.35', transform=axs[2].transAxes, ha='right', fontsize=5.6); panel(axs[2], 'C', x=-0.25)
 h, l = axs[2].get_legend_handles_labels()
 lg = fig.legend(h, l, loc='lower center', ncol=3, frameon=False, bbox_to_anchor=(0.5, -0.06), fontsize=6)
 for hh in lg.legend_handles: hh.set_sizes([25])

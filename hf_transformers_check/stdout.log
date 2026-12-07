@@ -1,0 +1,47 @@
+2026-12-06 20:43:08 START {"python": "3.11.9", "torch": "2.11.0+cu128", "cuda": "12.8", "transformers": "5.26.0", "accelerate": "1.16.0", "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER", "platform": "Windows-10-10.0.26300-SP0", "model_id": "google/cellgemma-e4b", "model_revision": "6212145e0131d3744171739ea5232afc6aaa7c76", "placement": "split"}
+2026-12-06 20:43:10 stop ids resolved: {1: '<eos>', 106: '<turn|>'} (tokenizer.eos=1, <turn|>=106, generation_config.eos=[1])
+2026-12-06 20:44:00 param devices: model.embed_tokens_per_layer={'cpu'}; others={'cuda:0'}
+2026-12-06 20:44:00 split placement: model.embed_tokens_per_layer kept on CPU (3.03 B params); rest on cuda:0
+2026-12-06 20:44:00 model loaded in 50s; cuda alloc 8.75 GiB; eos_ids=[1, 106]; gen_config top_k=64 top_p=0.95
+2026-12-06 20:44:00 manifest written: C:\Users\lacha\cellgemma-two-arm\hf_transformers_check\results_manifest.json
+2026-12-06 21:08:25 a1_tissue_TS_tongue_basal draw 0: limit tok=8192 last_id=269692 wall=1466s (5.59 tok/s) signed=4096 unique=3280 dup=816
+2026-12-06 21:32:13 a2_tissue_gingiva_keratinocyte draw 0: limit tok=8192 last_id=281594 wall=1427s (5.74 tok/s) signed=4096 unique=2824 dup=1272
+2026-12-06 21:33:54 b_SW900_DepMap_tahoecal draw 0: eos tok=593 last_id=1 wall=102s (5.82 tok/s) signed=296 unique=296 dup=0
+2026-12-06 21:35:25 c_SW900_Tahoe draw 0: eos tok=535 last_id=1 wall=91s (5.89 tok/s) signed=267 unique=266 dup=1
+2026-12-06 21:59:10 a1_tissue_TS_tongue_basal draw 1: limit tok=8192 last_id=263357 wall=1425s (5.75 tok/s) signed=4096 unique=3157 dup=939
+2026-12-06 22:23:00 a2_tissue_gingiva_keratinocyte draw 1: limit tok=8192 last_id=265406 wall=1429s (5.73 tok/s) signed=4095 unique=2944 dup=1151
+2026-12-06 22:24:44 b_SW900_DepMap_tahoecal draw 1: eos tok=613 last_id=1 wall=104s (5.91 tok/s) signed=306 unique=306 dup=0
+2026-12-06 22:26:34 c_SW900_Tahoe draw 1: eos tok=641 last_id=1 wall=110s (5.81 tok/s) signed=320 unique=319 dup=1
+2026-12-06 22:49:54 a1_tissue_TS_tongue_basal draw 2: limit tok=8192 last_id=280539 wall=1400s (5.85 tok/s) signed=4096 unique=3403 dup=693
+2026-12-06 23:13:26 a2_tissue_gingiva_keratinocyte draw 2: limit tok=8192 last_id=262199 wall=1412s (5.8 tok/s) signed=4096 unique=2820 dup=1276
+2026-12-06 23:15:05 b_SW900_DepMap_tahoecal draw 2: eos tok=577 last_id=1 wall=100s (5.8 tok/s) signed=288 unique=288 dup=0
+2026-12-06 23:16:09 c_SW900_Tahoe draw 2: eos tok=365 last_id=1 wall=63s (5.75 tok/s) signed=182 unique=182 dup=0
+2026-12-06 23:39:55 a1_tissue_TS_tongue_basal draw 3: limit tok=8192 last_id=262477 wall=1426s (5.75 tok/s) signed=4096 unique=3312 dup=784
+2026-12-07 00:03:16 a2_tissue_gingiva_keratinocyte draw 3: limit tok=8192 last_id=266782 wall=1402s (5.84 tok/s) signed=4096 unique=2860 dup=1236
+2026-12-07 00:05:07 b_SW900_DepMap_tahoecal draw 3: eos tok=633 last_id=1 wall=111s (5.71 tok/s) signed=316 unique=316 dup=0
+2026-12-07 00:06:40 c_SW900_Tahoe draw 3: eos tok=527 last_id=1 wall=92s (5.7 tok/s) signed=263 unique=263 dup=0
+2026-12-07 00:30:07 a1_tissue_TS_tongue_basal draw 4: limit tok=8192 last_id=271784 wall=1407s (5.82 tok/s) signed=4095 unique=2993 dup=1102
+2026-12-07 00:53:50 a2_tissue_gingiva_keratinocyte draw 4: limit tok=8192 last_id=753 wall=1423s (5.76 tok/s) signed=4094 unique=2921 dup=1173
+2026-12-07 00:55:25 b_SW900_DepMap_tahoecal draw 4: eos tok=549 last_id=1 wall=95s (5.77 tok/s) signed=274 unique=274 dup=0
+2026-12-07 00:57:07 c_SW900_Tahoe draw 4: eos tok=593 last_id=1 wall=102s (5.79 tok/s) signed=296 unique=295 dup=1
+2026-12-07 01:20:32 a1_tissue_TS_tongue_basal draw 5: limit tok=8192 last_id=900 wall=1404s (5.83 tok/s) signed=4093 unique=3007 dup=1086
+2026-12-07 01:44:15 a2_tissue_gingiva_keratinocyte draw 5: limit tok=8192 last_id=269524 wall=1423s (5.76 tok/s) signed=4096 unique=2829 dup=1267
+2026-12-07 01:46:21 b_SW900_DepMap_tahoecal draw 5: eos tok=725 last_id=1 wall=125s (5.78 tok/s) signed=362 unique=361 dup=1
+2026-12-07 01:47:50 c_SW900_Tahoe draw 5: eos tok=499 last_id=1 wall=89s (5.6 tok/s) signed=249 unique=248 dup=1
+2026-12-07 02:11:43 a1_tissue_TS_tongue_basal draw 6: limit tok=8192 last_id=268554 wall=1433s (5.72 tok/s) signed=4094 unique=3436 dup=658
+2026-12-07 02:11:50 a2_tissue_gingiva_keratinocyte draw 6: eos tok=39 last_id=1 wall=7s (5.28 tok/s) signed=19 unique=18 dup=1
+2026-12-07 02:13:59 b_SW900_DepMap_tahoecal draw 6: eos tok=725 last_id=1 wall=129s (5.63 tok/s) signed=362 unique=361 dup=1
+2026-12-07 02:15:21 c_SW900_Tahoe draw 6: eos tok=477 last_id=1 wall=82s (5.83 tok/s) signed=238 unique=238 dup=0
+2026-12-07 02:38:46 a1_tissue_TS_tongue_basal draw 7: limit tok=8192 last_id=267507 wall=1405s (5.83 tok/s) signed=4096 unique=3545 dup=551
+2026-12-07 03:02:30 a2_tissue_gingiva_keratinocyte draw 7: limit tok=8192 last_id=753 wall=1425s (5.75 tok/s) signed=4095 unique=3110 dup=985
+2026-12-07 03:04:01 b_SW900_DepMap_tahoecal draw 7: eos tok=539 last_id=1 wall=91s (5.92 tok/s) signed=269 unique=269 dup=0
+2026-12-07 03:05:32 c_SW900_Tahoe draw 7: eos tok=529 last_id=1 wall=91s (5.81 tok/s) signed=264 unique=264 dup=0
+2026-12-07 03:29:26 a1_tissue_TS_tongue_basal draw 8: limit tok=8192 last_id=273053 wall=1434s (5.71 tok/s) signed=4096 unique=3343 dup=753
+2026-12-07 03:52:59 a2_tissue_gingiva_keratinocyte draw 8: limit tok=8192 last_id=272806 wall=1412s (5.8 tok/s) signed=4096 unique=2890 dup=1206
+2026-12-07 03:54:39 b_SW900_DepMap_tahoecal draw 8: eos tok=579 last_id=1 wall=100s (5.82 tok/s) signed=289 unique=288 dup=1
+2026-12-07 03:56:12 c_SW900_Tahoe draw 8: eos tok=535 last_id=1 wall=94s (5.7 tok/s) signed=267 unique=267 dup=0
+2026-12-07 04:19:57 a1_tissue_TS_tongue_basal draw 9: limit tok=8192 last_id=263589 wall=1424s (5.75 tok/s) signed=4096 unique=3120 dup=976
+2026-12-07 04:43:55 a2_tissue_gingiva_keratinocyte draw 9: limit tok=8192 last_id=266326 wall=1439s (5.69 tok/s) signed=4095 unique=2883 dup=1212
+2026-12-07 04:45:39 b_SW900_DepMap_tahoecal draw 9: eos tok=579 last_id=1 wall=103s (5.6 tok/s) signed=289 unique=288 dup=1
+2026-12-07 04:47:03 c_SW900_Tahoe draw 9: eos tok=477 last_id=1 wall=84s (5.66 tok/s) signed=238 unique=237 dup=1
+2026-12-07 04:47:03 ALL DONE

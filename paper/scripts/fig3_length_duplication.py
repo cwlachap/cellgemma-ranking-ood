@@ -18,8 +18,8 @@ ax = fig.add_subplot(gs[0, 0]); bins = np.logspace(np.log10(5), np.log10(9000), 
 ax.hist([d[d.eos].tokens, d[~d.eos].tokens], bins=bins, stacked=True, color=['#27ae60', '#c0392b'],
         label=[f'terminated (EOS), n={int(d.eos.sum())}', f'hit cap, n={int((~d.eos).sum())}'], edgecolor='black', lw=0.2)
 ax.set_xscale('log'); ax.set_yscale('log'); ax.axvline(8192, color='black', ls='--', lw=0.7)
-ax.text(8192, ax.get_ylim()[1]*0.5 if ax.get_ylim()[1] > 1 else 100, ' 8,192\n cap', fontsize=6, va='top')
-ax.set_xlabel('Tokens generated per draw'); ax.set_ylabel('Draws'); ax.legend(frameon=False, loc='upper left')
+ax.set_ylim(0.6, 3e4); ax.text(7600, 1.6e4, '8,192-token cap ', fontsize=6, va='top', ha='right')
+ax.set_xlabel('Tokens generated per draw'); ax.set_ylabel('Draws'); ax.legend(frameon=False, loc='upper left', fontsize=6)
 ax.set_title(f'All standard-protocol draws (n={len(d)})', loc='left'); panel(ax, 'A', x=-0.2)
 
 ax = fig.add_subplot(gs[0, 1])
@@ -63,9 +63,9 @@ for cls, c, lab in [('other', C_EXT, 'other Sources (external bulk, patient, hyb
     ax.scatter(g.tokens, g.dup_gene + 1, s=5, color=c, alpha=0.5, lw=0, label=f'{lab} (n={len(g)})')
 ax.set_xscale('log'); ax.set_yscale('log'); ax.axvline(8192, color='black', ls='--', lw=0.7)
 ax.set_xlabel('Tokens generated per draw'); ax.set_ylabel('Repeated-gene mentions + 1')
-ax.legend(frameon=False, loc='upper left', fontsize=5.8, markerscale=2)
+ax.set_ylim(0.6, 2e5); ax.legend(frameon=False, loc='upper left', fontsize=5.6, markerscale=2)
 ax.set_title('Every draw: length vs duplication', loc='left'); panel(ax, 'D', x=-0.2)
-fig.text(0.5, 0.005, '*Primary tissue includes original, ribo/MT-depleted and transformed tissue Sources (E1, E3, E4).', ha='center', fontsize=6, style='italic')
+fig.text(0.5, 0.005, f'*Primary tissue includes original, ribo/MT-depleted and transformed tissue Sources (E1, E3, E4).\nPanel B omits the {int((d.cls == "other").sum())} draws from other Sources (shown in D).', ha='center', fontsize=6, style='italic')
 save(fig, 'Fig4_length_and_duplication')
 json.dump(dict(mwu_tissuecap_vs_cultcap=p, groups={g[0].replace('\n', ' '): dict(n=len(g[1]), median=float(g[1].dup_gene.median()), q25=float(g[1].dup_gene.quantile(.25)), q75=float(g[1].dup_gene.quantile(.75))) for g in groups}),
           open(PAPER / 'data/fig3_stats.json', 'w'), indent=1)

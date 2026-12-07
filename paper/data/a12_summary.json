@@ -1,0 +1,255 @@
+{
+ "n_draws": 40,
+ "sources": {
+  "a1_tissue_TS_tongue_basal": {
+   "baseline": "TS_tongue_basal",
+   "prompt_sha": "a7a339b18970ec9a",
+   "n": 10,
+   "eos": 0,
+   "limit": 10,
+   "harness_missed_stop": 0,
+   "other": 0,
+   "eos_wilson95": [
+    0,
+    0.278
+   ],
+   "eos_stop_ids": [],
+   "tokens_min": 8192,
+   "tokens_max": 8192,
+   "eos_tokens": [],
+   "eos_signed": [],
+   "capped_median_signed": 4096.0,
+   "capped_median_unique": 3296.0,
+   "capped_median_dup_gene": 800.0,
+   "capped_dup_gene_range": [
+    551,
+    1102
+   ],
+   "median_tok_per_s": 5.75,
+   "seeds": [
+    21015000,
+    21015001,
+    21015002,
+    21015003,
+    21015004,
+    21015005,
+    21015006,
+    21015007,
+    21015008,
+    21015009
+   ]
+  },
+  "a2_tissue_gingiva_keratinocyte": {
+   "baseline": "gingiva_keratinocyte_normal",
+   "prompt_sha": "825fbd14884b040d",
+   "n": 10,
+   "eos": 1,
+   "limit": 9,
+   "harness_missed_stop": 0,
+   "other": 0,
+   "eos_wilson95": [
+    0.018,
+    0.404
+   ],
+   "eos_stop_ids": [
+    1
+   ],
+   "tokens_min": 39,
+   "tokens_max": 8192,
+   "eos_tokens": [
+    39
+   ],
+   "eos_signed": [
+    19
+   ],
+   "capped_median_signed": 4096,
+   "capped_median_unique": 2883,
+   "capped_median_dup_gene": 1212,
+   "capped_dup_gene_range": [
+    985,
+    1276
+   ],
+   "median_tok_per_s": 5.755,
+   "seeds": [
+    21075000,
+    21075001,
+    21075002,
+    21075003,
+    21075004,
+    21075005,
+    21075006,
+    21075007,
+    21075008,
+    21075009
+   ]
+  },
+  "b_SW900_DepMap_tahoecal": {
+   "baseline": "anchor_SW_900_depmap_tahoecal",
+   "prompt_sha": "641586f03d1312f5",
+   "n": 10,
+   "eos": 10,
+   "limit": 0,
+   "harness_missed_stop": 0,
+   "other": 0,
+   "eos_wilson95": [
+    0.722,
+    1
+   ],
+   "eos_stop_ids": [
+    1
+   ],
+   "tokens_min": 539,
+   "tokens_max": 725,
+   "eos_tokens": [
+    539,
+    549,
+    577,
+    579,
+    579,
+    593,
+    613,
+    633,
+    725,
+    725
+   ],
+   "eos_signed": [
+    269,
+    274,
+    288,
+    289,
+    289,
+    296,
+    306,
+    316,
+    362,
+    362
+   ],
+   "capped_median_signed": null,
+   "capped_median_unique": null,
+   "capped_median_dup_gene": null,
+   "capped_dup_gene_range": null,
+   "median_tok_per_s": 5.79,
+   "seeds": [
+    21021000,
+    21021001,
+    21021002,
+    21021003,
+    21021004,
+    21021005,
+    21021006,
+    21021007,
+    21021008,
+    21021009
+   ]
+  },
+  "c_SW900_Tahoe": {
+   "baseline": "SW900_tahoe",
+   "prompt_sha": "b9a54a8a554aa2f0",
+   "n": 10,
+   "eos": 10,
+   "limit": 0,
+   "harness_missed_stop": 0,
+   "other": 0,
+   "eos_wilson95": [
+    0.722,
+    1
+   ],
+   "eos_stop_ids": [
+    1
+   ],
+   "tokens_min": 365,
+   "tokens_max": 641,
+   "eos_tokens": [
+    365,
+    477,
+    477,
+    499,
+    527,
+    529,
+    535,
+    535,
+    593,
+    641
+   ],
+   "eos_signed": [
+    182,
+    238,
+    238,
+    249,
+    263,
+    264,
+    267,
+    267,
+    296,
+    320
+   ],
+   "capped_median_signed": null,
+   "capped_median_unique": null,
+   "capped_median_dup_gene": null,
+   "capped_dup_gene_range": null,
+   "median_tok_per_s": 5.77,
+   "seeds": [
+    21025000,
+    21025001,
+    21025002,
+    21025003,
+    21025004,
+    21025005,
+    21025006,
+    21025007,
+    21025008,
+    21025009
+   ]
+  }
+ },
+ "llama_cpp_Q8_rapamycin_same_prompts_E1_D3": {
+  "a1_tissue_TS_tongue_basal": {
+   "llama_n": 3,
+   "llama_eos": 0,
+   "llama_capped_median_unique": 3281.0,
+   "llama_capped_median_dup_gene": 814.0,
+   "llama_capped_dup_gene_range": [
+    715,
+    833
+   ]
+  },
+  "a2_tissue_gingiva_keratinocyte": {
+   "llama_n": 3,
+   "llama_eos": 0,
+   "llama_capped_median_unique": 2800.0,
+   "llama_capped_median_dup_gene": 1296.0,
+   "llama_capped_dup_gene_range": [
+    1084,
+    1407
+   ]
+  },
+  "b_SW900_DepMap_tahoecal": {
+   "llama_n": 12,
+   "llama_eos": 12,
+   "llama_capped_median_unique": null,
+   "llama_capped_median_dup_gene": null,
+   "llama_capped_dup_gene_range": null
+  },
+  "c_SW900_Tahoe": {
+   "llama_n": 3,
+   "llama_eos": 3,
+   "llama_capped_median_unique": null,
+   "llama_capped_median_dup_gene": null,
+   "llama_capped_dup_gene_range": null
+  }
+ },
+ "bar": {
+  "validity_rule": "each control >= 7/10 EOS and no harness_missed_stop",
+  "validity_pass": true,
+  "tissue_eos": 1,
+  "tissue_n": 20,
+  "runtime_dependent_if_ge": 6,
+  "reproduces_if_eq": 0,
+  "verdict": "partial (report as such; no retitle)",
+  "tissue_eos_wilson95": [
+   0.009,
+   0.236
+  ],
+  "fisher_tissue_vs_controls": 3.0468667118084345e-10
+ }
+}

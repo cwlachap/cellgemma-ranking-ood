@@ -1,0 +1,272 @@
+{
+ "task": "CGP-21",
+ "created": "2026-12-06T20:44:00-0500",
+ "versions": {
+  "python": "3.11.9",
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "transformers": "5.26.0",
+  "accelerate": "1.16.0",
+  "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "model_id": "google/cellgemma-e4b",
+  "model_revision": "6212145e0131d3744171739ea5232afc6aaa7c76",
+  "placement": "split"
+ },
+ "model_path": "C:\\Users\\lacha/.cache/huggingface/hub/models--google--cellgemma-e4b/snapshots/6212145e0131d3744171739ea5232afc6aaa7c76",
+ "placement_map": {
+  "model.embed_tokens_per_layer": "cpu (resident; accelerate hook removed; row lookup on CPU, result copied to cuda:0)",
+  "all other modules (embed_tokens/lm_head tied, 42 layers, norms, per_layer_model_projection)": "cuda:0"
+ },
+ "cuda_alloc_gib_after_load": 8.75,
+ "max_new_tokens": 8192,
+ "per_draw_max_time_s": 3600.0,
+ "stop_ids": {
+  "1": "<eos>",
+  "106": "<turn|>"
+ },
+ "sampler": {
+  "do_sample": true,
+  "temperature": 0.7,
+  "top_k": 64,
+  "top_p": 0.95,
+  "note": "top_k/top_p inherited from repo generation_config; card generate() sets only do_sample/temperature"
+ },
+ "prompt_wrapping": "'<bos>' + stored prompt ('<|turn>user\\n{body}<turn|>\\n<|turn>model\\n'); add_special_tokens=False (card)",
+ "sources": [
+  {
+   "label": "a1_tissue_TS_tongue_basal",
+   "file": "oral_identity_test/prompts_oral_identity.jsonl",
+   "baseline": "TS_tongue_basal",
+   "prompt_sha": "a7a339b18970ec9a",
+   "llama_ref": "E1 tissue Source; llama.cpp Q8_0 Rapamycin: 3/3 capped (limit)"
+  },
+  {
+   "label": "a2_tissue_gingiva_keratinocyte",
+   "file": "oral_identity_test/prompts_oral_identity.jsonl",
+   "baseline": "gingiva_keratinocyte_normal",
+   "prompt_sha": "825fbd14884b040d",
+   "llama_ref": "E1 tissue Source (oral); llama.cpp Q8_0 Rapamycin: 3/3 capped (limit)"
+  },
+  {
+   "label": "b_SW900_DepMap_tahoecal",
+   "file": "dok_fix/prompts_anchor_SW_900_depmap_tahoecal_8drug_5uM.jsonl",
+   "baseline": "anchor_SW_900_depmap_tahoecal",
+   "prompt_sha": "641586f03d1312f5",
+   "llama_ref": "D3 Tahoe-calibrated DepMap SW 900; llama.cpp Q8_0 Rapamycin: 12/12 EOS (24/24 panel)"
+  },
+  {
+   "label": "c_SW900_Tahoe",
+   "file": "oral_identity_test/prompts_oral_identity.jsonl",
+   "baseline": "SW900_tahoe",
+   "prompt_sha": "b9a54a8a554aa2f0",
+   "llama_ref": "in-distribution Tahoe DMSO SW 900 (same E1 batch); llama.cpp Q8_0 Rapamycin: 3/3 EOS"
+  }
+ ],
+ "drug": "Rapamycin",
+ "draws_per_source": 10,
+ "order": "interleaved by draw index",
+ "seeds": [
+  {
+   "source": "a1_tissue_TS_tongue_basal",
+   "draw": 0,
+   "seed": 21015000
+  },
+  {
+   "source": "a2_tissue_gingiva_keratinocyte",
+   "draw": 0,
+   "seed": 21075000
+  },
+  {
+   "source": "b_SW900_DepMap_tahoecal",
+   "draw": 0,
+   "seed": 21021000
+  },
+  {
+   "source": "c_SW900_Tahoe",
+   "draw": 0,
+   "seed": 21025000
+  },
+  {
+   "source": "a1_tissue_TS_tongue_basal",
+   "draw": 1,
+   "seed": 21015001
+  },
+  {
+   "source": "a2_tissue_gingiva_keratinocyte",
+   "draw": 1,
+   "seed": 21075001
+  },
+  {
+   "source": "b_SW900_DepMap_tahoecal",
+   "draw": 1,
+   "seed": 21021001
+  },
+  {
+   "source": "c_SW900_Tahoe",
+   "draw": 1,
+   "seed": 21025001
+  },
+  {
+   "source": "a1_tissue_TS_tongue_basal",
+   "draw": 2,
+   "seed": 21015002
+  },
+  {
+   "source": "a2_tissue_gingiva_keratinocyte",
+   "draw": 2,
+   "seed": 21075002
+  },
+  {
+   "source": "b_SW900_DepMap_tahoecal",
+   "draw": 2,
+   "seed": 21021002
+  },
+  {
+   "source": "c_SW900_Tahoe",
+   "draw": 2,
+   "seed": 21025002
+  },
+  {
+   "source": "a1_tissue_TS_tongue_basal",
+   "draw": 3,
+   "seed": 21015003
+  },
+  {
+   "source": "a2_tissue_gingiva_keratinocyte",
+   "draw": 3,
+   "seed": 21075003
+  },
+  {
+   "source": "b_SW900_DepMap_tahoecal",
+   "draw": 3,
+   "seed": 21021003
+  },
+  {
+   "source": "c_SW900_Tahoe",
+   "draw": 3,
+   "seed": 21025003
+  },
+  {
+   "source": "a1_tissue_TS_tongue_basal",
+   "draw": 4,
+   "seed": 21015004
+  },
+  {
+   "source": "a2_tissue_gingiva_keratinocyte",
+   "draw": 4,
+   "seed": 21075004
+  },
+  {
+   "source": "b_SW900_DepMap_tahoecal",
+   "draw": 4,
+   "seed": 21021004
+  },
+  {
+   "source": "c_SW900_Tahoe",
+   "draw": 4,
+   "seed": 21025004
+  },
+  {
+   "source": "a1_tissue_TS_tongue_basal",
+   "draw": 5,
+   "seed": 21015005
+  },
+  {
+   "source": "a2_tissue_gingiva_keratinocyte",
+   "draw": 5,
+   "seed": 21075005
+  },
+  {
+   "source": "b_SW900_DepMap_tahoecal",
+   "draw": 5,
+   "seed": 21021005
+  },
+  {
+   "source": "c_SW900_Tahoe",
+   "draw": 5,
+   "seed": 21025005
+  },
+  {
+   "source": "a1_tissue_TS_tongue_basal",
+   "draw": 6,
+   "seed": 21015006
+  },
+  {
+   "source": "a2_tissue_gingiva_keratinocyte",
+   "draw": 6,
+   "seed": 21075006
+  },
+  {
+   "source": "b_SW900_DepMap_tahoecal",
+   "draw": 6,
+   "seed": 21021006
+  },
+  {
+   "source": "c_SW900_Tahoe",
+   "draw": 6,
+   "seed": 21025006
+  },
+  {
+   "source": "a1_tissue_TS_tongue_basal",
+   "draw": 7,
+   "seed": 21015007
+  },
+  {
+   "source": "a2_tissue_gingiva_keratinocyte",
+   "draw": 7,
+   "seed": 21075007
+  },
+  {
+   "source": "b_SW900_DepMap_tahoecal",
+   "draw": 7,
+   "seed": 21021007
+  },
+  {
+   "source": "c_SW900_Tahoe",
+   "draw": 7,
+   "seed": 21025007
+  },
+  {
+   "source": "a1_tissue_TS_tongue_basal",
+   "draw": 8,
+   "seed": 21015008
+  },
+  {
+   "source": "a2_tissue_gingiva_keratinocyte",
+   "draw": 8,
+   "seed": 21075008
+  },
+  {
+   "source": "b_SW900_DepMap_tahoecal",
+   "draw": 8,
+   "seed": 21021008
+  },
+  {
+   "source": "c_SW900_Tahoe",
+   "draw": 8,
+   "seed": 21025008
+  },
+  {
+   "source": "a1_tissue_TS_tongue_basal",
+   "draw": 9,
+   "seed": 21015009
+  },
+  {
+   "source": "a2_tissue_gingiva_keratinocyte",
+   "draw": 9,
+   "seed": 21075009
+  },
+  {
+   "source": "b_SW900_DepMap_tahoecal",
+   "draw": 9,
+   "seed": 21021009
+  },
+  {
+   "source": "c_SW900_Tahoe",
+   "draw": 9,
+   "seed": 21025009
+  }
+ ],
+ "seeding": "torch.manual_seed(seed) + torch.cuda.manual_seed_all(seed) immediately before each generate()"
+}

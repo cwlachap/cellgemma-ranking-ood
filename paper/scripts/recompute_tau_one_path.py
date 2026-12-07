@@ -8,7 +8,11 @@ Code path = dok_fix/source_features_v2.py (the 'max_kendall' column of dok_fix/s
 Source gene lists are taken from the exact prompt each completion was generated from (matched by prompt sha256 recorded in the
 completion JSONL). BICR6 is excluded: its Source is an L1000 Level-3 profile in the 11,923-gene L1000 space, not a Tahoe-convention
 profile, so nearest-Tahoe-line tau is not commensurable.
-Outputs: paper/data/tau_one_path.csv, paper/data/tau_one_path_sensitivity.json"""
+Outputs: paper/data/tau_one_path.csv, paper/data/tau_one_path_sensitivity.json
+Determinism (v0.12): prompt files are walked in sorted order and every file containing a given prompt hash is recorded; the
+reported prompt_file for a Source is the lexicographically smallest repo-relative path among all prompt files that contain one of
+its matched prompts (the same byte-identical Source often appears in several prompt files). Output is independent of filesystem
+order and PYTHONHASHSEED."""
 import json, os, hashlib, collections
 from pathlib import Path
 import numpy as np, pandas as pd
@@ -25,8 +29,8 @@ def split_source(pr):
 # index every prompt file in the tree by sha256(prompt) and any recorded prompt hash
 sha2src = {}
 for root, dirs, files in os.walk(ROOT):
-    dirs[:] = [x for x in dirs if x not in {'.venv', '.git', 'node_modules'}]
-    for f in files:
+    dirs[:] = sorted(x for x in dirs if x not in {'.venv', '.git', 'node_modules'})
+    for f in sorted(files):
         if not f.endswith('.jsonl') or 'completion' in f: continue
         p = Path(root) / f
         try:
@@ -35,13 +39,14 @@ for root, dirs, files in os.walk(ROOT):
                 if not isinstance(pr, str) or '\n\nSource: ' not in pr: break
                 src = split_source(pr)
                 for h in (hashlib.sha256(pr.encode()).hexdigest(), r.get('prompt_sha'), r.get('sha256')):
-                    if h: sha2src.setdefault(h, (src, str(p.relative_to(ROOT))))
+                    if h:
+                        sha2src.setdefault(h, (src, set()))[1].add(str(p.relative_to(ROOT)))
         except Exception:
             pass
 
 # the model-card example prompt is stored as plain text, not JSONL
 _card = (ROOT / 'reproduction_check/card_example_prompt.txt').read_text()
-sha2src.setdefault(hashlib.sha256(_card.encode()).hexdigest(), (split_source(_card), 'reproduction_check/card_example_prompt.txt'))
+sha2src.setdefault(hashlib.sha256(_card.encode()).hexdigest(), (split_source(_card), set()))[1].add('reproduction_check/card_example_prompt.txt')
 
 d = pd.read_csv(PAPER / 'data/master_draws.csv'); s = d[d['mode'] == 'standard']
 need = collections.defaultdict(set)
@@ -54,8 +59,8 @@ need['card_example_A549_tahoe_cell0'].add(hashlib.sha256(_card.encode()).hexdige
 
 def lookup(h):
     if h in sha2src: return sha2src[h]
-    for k, v in sha2src.items():
-        if k.startswith(h): return v
+    for k in sorted(sha2src):
+        if k.startswith(h): return sha2src[k]
     return None
 
 def nearest(src):
@@ -67,11 +72,13 @@ def nearest(src):
 
 rows = []
 for b, g in s.groupby('baseline'):
-    hs = need.get(b, set()); hits = [lookup(h) for h in hs]; hits = [x for x in hits if x]
-    srcs = {hashlib.sha1(' '.join(x[0]).encode()).hexdigest()[:12]: x for x in hits}
+    hs = need.get(b, set()); hits = [lookup(h) for h in sorted(hs)]; hits = [x for x in hits if x]
+    srcs, files_by_src = {}, collections.defaultdict(set)
+    for x in hits:
+        k = hashlib.sha1(' '.join(x[0]).encode()).hexdigest()[:12]; srcs.setdefault(k, x); files_by_src[k] |= x[1]
     row = dict(source=b, n=len(g), eos=int(g.eos.sum()), eos_rate=float(g.eos.mean()), experiments=';'.join(sorted(set(g.experiment))),
                n_prompt_hashes=len(hs), n_distinct_sources=len(srcs), source_hash=';'.join(sorted(srcs)),
-               prompt_file=';'.join(sorted({x[1] for x in srcs.values()})))
+               prompt_file=';'.join(min(files_by_src[k]) for k in sorted(srcs)))
     if b == 'BICR6_l1000_level3':
         row['excluded'] = 'L1000-space Source (not Tahoe convention)'
     elif len(srcs) == 1:

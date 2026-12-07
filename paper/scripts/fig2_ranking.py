@@ -18,8 +18,7 @@ for i, d in enumerate(pc.drug):
     if d in EGFR + HDAC: ax.annotate(d, (rx[i], ry[i]), fontsize=5.3, xytext=(3, 2), textcoords='offset points')
 rho = spearmanr(pc.rev_pred_primary, pc.rev_truth).correlation
 ax.set_xlabel('Rank of predicted reversal score (CellGemma)'); ax.set_ylabel('Rank of measured reversal score (L1000)')
-ax.text(0.03, 0.95, f'Spearman ρ = {rho:.3f}, n = {len(pc)}', transform=ax.transAxes, fontsize=6.5, va='top')
-ax.set_title('Primary score: 119 compounds', loc='left'); panel(ax, 'A', x=-0.27)
+ax.set_title(f'Primary: Spearman ρ = {rho:.3f}, n = {len(pc)}', loc='left', fontsize=7.5); panel(ax, 'A', x=-0.27)
 # B
 ax = axs[0, 1]
 rows = [('Primary\n(MDG + residual)', 'PRIMARY_MDG_plus_residual', C_CULT), ('Secondary\n(residual only)', 'SECONDARY_residual_only', C_CULT),
@@ -31,8 +30,8 @@ for i, (lab, k, c) in enumerate(rows):
     ax.plot([r['null_p95']] * 2, [y - 0.3, y + 0.3], color='red', lw=1.1)
     ax.text(0.66, y, f"{r['rho']:.3f}", fontsize=6, va='center')
 ax.axvline(0, color='black', lw=0.5); ax.set_yticks(range(len(rows))); ax.set_yticklabels([r[0] for r in rows][::-1], fontsize=6)
-ax.set_xlim(-0.2, 0.75); ax.set_xlabel('Spearman ρ vs measured reversal (95% drug-bootstrap CI)')
-ax.plot([], [], color='red', lw=1.1, label='permutation-null\n95th pct.'); ax.legend(frameon=False, fontsize=5.6, loc='lower left', bbox_to_anchor=(-0.02, -0.03))
+ax.set_xlim(-0.2, 0.75); ax.set_ylim(-0.6, 5.0); ax.set_xlabel('Spearman ρ vs measured reversal (95% drug-bootstrap CI)')
+ax.plot([], [], color='red', lw=1.1, label='permutation-null\n95th pct.'); ax.legend(frameon=False, fontsize=5.6, loc='upper left', bbox_to_anchor=(0.0, 1.0), handlelength=1.2)
 ax.set_title('Scores vs comparators and ceiling', loc='left'); panel(ax, 'B', x=-0.42)
 # C
 ax = axs[1, 0]; sc = pd.DataFrame(sm['descriptive']['subsample_curve'])
@@ -54,7 +53,7 @@ for i, d in enumerate(pc.drug):
     if d in EGFR + HDAC: ax.annotate(d, (pc.pearson_MDG[i], pc.pearson_CellGemma[i]), fontsize=5.3, xytext=(3, -6 if d in EGFR else 2), textcoords='offset points')
 nb = int((pc.pearson_CellGemma > pc.pearson_MDG).sum())
 ax.text(0.03, 0.95, f'CellGemma > MDG in {nb}/{len(pc)}\nmedian {pc.pearson_CellGemma.median():.3f} vs {pc.pearson_MDG.median():.3f}', transform=ax.transAxes, fontsize=6.2, va='top')
-ax.set_xlabel('Pearson r, MDG prior alone vs truth'); ax.set_ylabel('Pearson r, CellGemma vs truth')
+ax.set_xlabel('MDG alone: corr(MDG, δ_true)'); ax.set_ylabel('Pearson Δ: corr(MDG + δ̂, δ_true)')
 ax.scatter([], [], c=C_E, s=10, label='EGFR-class'); ax.scatter([], [], c=C_H, s=10, label='HDAC inhibitors'); ax.legend(frameon=False, fontsize=5.8, loc='lower right')
 ax.set_title('Gene-level accuracy per compound', loc='left'); panel(ax, 'D', x=-0.2)
 save(fig, 'Fig2_compound_ranking')

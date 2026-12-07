@@ -43,7 +43,7 @@ for yy, b in zip(yt, bold):
 ax.set_xlabel('Fraction of draws terminating (Wilson 95% CI)')
 from matplotlib.lines import Line2D
 ax.legend(handles=[Line2D([], [], marker='o', ls='', color=C_ORAL, mec='black', label='oral (tongue ×2, gingiva)'), Line2D([], [], marker='o', ls='', color=C_NON, mec='black', label='skin (non-oral)'),
-                   Line2D([], [], marker='o', ls='', color=C_CULT, mec='black', label='SW 900 anchor')], loc='center', frameon=True, fontsize=5.8, bbox_to_anchor=(0.27, 0.875))
+                   Line2D([], [], marker='o', ls='', color=C_CULT, mec='black', label='SW 900 anchor')], frameon=False, fontsize=5.8, ncol=3, loc='upper center', bbox_to_anchor=(0.45, -0.07))
 E4 = S['E4']
 ax.set_title(f"All transformed tissue: {E4['transformed_all']['eos']}/{E4['transformed_all']['n']} vs untransformed {E4['originals_same4']['eos']}/{E4['originals_same4']['n']} (Fisher p = {E4['fisher_transformed_vs_orig']:.2f})", loc='right', fontsize=7)
 panel(ax, 'A', x=-0.75, y=1.02)

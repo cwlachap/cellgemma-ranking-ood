@@ -159,3 +159,47 @@ Source of truth: `fullprec_control/RESULTS_A11.md` and `fullprec_control/score_A
 | Sign characters | ASCII `+`/`-` only; 0 U+2212 / en dash / full-width plus | verified | all completion JSONL |
 | `stop_type` | copied verbatim from llama-server response; `limit` ⇔ tokens_predicted = 8,192 | verified | runner scripts; `master_draws.csv` |
 | `bicr6/fullplate/protocol_reconcile/reconcile_oracle112.py` | truncated at line 29; does not run; no manuscript number depends on it | flagged | file header note |
+
+## v0.12 additions (round-6 minor findings, 2026-12-06, America/New_York)
+
+| Check | Value | Status | Source |
+|---|---|---|---|
+| `tau_one_path.csv` `prompt_file` column deterministic | before the fix, 2 of 86 rows' `prompt_file` changed between runs with different `PYTHONHASHSEED`, and 6 rows differed from the committed file; all other columns and every other output were byte-identical. Now prompt files are walked in sorted order and `prompt_file` is the lexicographically smallest repo-relative path holding a matched prompt; two runs (`PYTHONHASHSEED` 11 and 99) and a run from a clone-layout copy are byte-identical | fixed | `paper/scripts/recompute_tau_one_path.py` |
+| `tau_one_path_sensitivity.json`, `tau_one_path_by_distinct_source.csv`, `tau_stitched_vs_onepath.csv`, `dok_diag_gap_check.csv` after the fix | byte-identical to v0.11 | verified | same |
+| `tau_one_path.csv` after the fix | all columns except `prompt_file` identical to v0.11 (86 rows); `prompt_file` changed in 6 rows | verified | same |
+| Prompt file for the E2 `DOK_lenadj_corr` prelim draws | `dok_readiness/prelim_run/prompts_DOK_lenadj_corr_8drug_5uM.jsonl` (the file the prelim runner read) was not in the v0.11 export; now included, so box and clone choose the same `prompt_file` | fixed | — |
+| Raw completion records | 3,677; `stop_type` ∈ {eos 2,905, limit 772}; **0** `word`; 0 `eos` at 8,192 tokens; the only `limit` records below 8,192 are 13 `topdeg1024` draws at 1,024 | verified | all `*completion*.jsonl` |
+| Stop string | `<turn|>` never fired as a string match: no `word` stops, `stopping_word` is `""` in all 488 records that carry it, and the text `<turn|>` appears in no terminated completion | verified | same |
+| Vestigial keys `stopped_eos` / `stopped_limit` | present in **488** records (D3 24, diag 28, diag_pc_1748 38, prelim_hybrid 32, E1 48, E3 43, E4 132, A11.R 80, A11.T 63), **always null**: legacy llama.cpp response fields this server build does not return, superseded by `stop_type`. Runners write them with `body.get(...)`; no analysis or table reads them. Only the exploratory chunked runner `dok_fix/run_sampling_exploratory.py` checks `stopped_eos` alongside `stop_type` in its loop, which has no effect because the value is null. The raw JSONL is left unedited | documented | runner scripts; `paper/scripts/*` |
+
+Every raw-record check in this file runs from the public repository alone (no GPU, no model or decoder weights). No outside party needs to reproduce them for them to be checked.
+
+## v0.13 additions (publication-readiness and figure review, 2026-12-06, America/New_York)
+
+| Check | Value | Status | Source |
+|---|---|---|---|
+| Old-numbering figure files referenced anywhere current | `Fig2_termination_by_baseline`, `Fig3_length_and_duplication`, `Fig4_composition_axis`, `Fig5_rescue_attempts` are referenced only by `paper/scripts/v0.1_frozen/*` and by `paper/scripts/fig4_composition.py`, which is not in `run_all.sh` and is byte-identical to its frozen copy. The manuscript text references none of them | verified | `rg` over `paper/` |
+| Superseded files | moved (not deleted) to `paper/figures_superseded/` together with `fig4_composition.py`; README there maps old → current names | done | — |
+| PNG/PDF parity | all 8 current figures regenerated in one `run_all.sh` pass (2026-12-06 20:15–20:16 ET); each PNG and its PDF are written by consecutive `savefig` calls on the same Matplotlib figure (0.2–0.6 s apart); new labels confirmed in the PDF text layer with `pdftotext` | verified | `paper/scripts/common.py::save` |
+| Data outputs after v0.13 figure edits | every file in `paper/data/` is byte-identical to `831494e` except `tau_one_path.csv`/`.log` (the v0.12 `prompt_file` determinism fix) | verified | `cmp` against a clone of `831494e` |
+| Fig 4B group sizes | 2,729 + 318 + 189 + 12 = 3,248; 3,457 − 3,248 = 209 other-Source draws (= panel D "other" class; 3,047 + 201 + 209 = 3,457) | verified | `fig3_length_duplication.py` |
+| Fig 7A peak vs paired difference | median curve at N = 100 = 0.406 vs MDG 0.382; paired per-drug median (Δ − MDG) = −0.0299 (Wilcoxon p = 0.268) | verified | `paper/data/new_sections_stats.json` → `prefix.uncorrected_capped_by_N.100` |
+| Fig 2D quantities | `pearson_CellGemma` = corr(pred = MDG + residual, truth) = Pearson Δ; `pearson_MDG` = corr(MDG, truth) = "MDG alone" (§2.9) | verified | `bicr6/fullplate/score_fullplate.py` line 102 |
+| References | 20 references added or rewritten, each checked against Crossref, DataCite, PubMed, GEO or arXiv | verified | `paper/REFERENCES_verification.md` |
+| Abstract length | 264 words for Motivation–Conclusion (285 including the Availability line), down from 626 | done | — |
+
+## v0.14 additions (Amendment 12, Hugging Face `transformers` termination spot-check, 2026-12-07, America/New_York)
+
+| Check | Value | Status | Source |
+|---|---|---|---|
+| Run completed | 40/40 draws, 2026-12-06 21:08:25 → 2026-12-07 04:47:03 EST, `ALL DONE` | verified | `hf_transformers_check/run.log` |
+| Raw records copied from AUICope | `results.jsonl` sha256 `b0243357e8ab822982ba09715ad3bc0dbe5a03f03b91ed1066b0c686bbab7323`; the box copy of `run_hf_check.py` is byte-identical (ignoring CR) to the script that ran | verified | `hf_transformers_check/` |
+| Counts | a1 tongue basal 0/10 EOS (10 × 8,192); a2 gingiva 1/10 (39 tokens, id 1) + 9 × 8,192; b calibrated DepMap SW 900 10/10 (539–725 tokens); c Tahoe SW 900 10/10 (365–641) | verified, recomputed | `paper/scripts/a12_summary.py` → `paper/data/a12_summary.json` |
+| Harness misses | 0: no capped draw contains id 1/106 or `<eos>`/`<turn|>` text (decoded with special tokens kept); every EOS draw has exactly one stop id, at the end; classification re-derived from ids and raw text matches the stored labels and all 40 `run.log` lines | verified | `a12_summary.py` (assert) |
+| Stop id used | 21/21 EOS on `<eos>` (1); `<turn|>` (106) never emitted | verified | `results.jsonl` |
+| Pre-registered verdict | validity b 10/10, c 10/10 (≥ 7/10) → valid; tissue 1/20 → **partial** (bar: ≥ 6/20 runtime-dependent, 0/20 reproduces, 1–5/20 partial) | applied as written | `two_arm/PROTOCOL.md` A12.4, A12.7 |
+| Token parity | HF ids identical to llama-server `/tokenize` for all 4 prompts (4,188 each) | verified before the run | `hf_transformers_check/token_parity.json` |
+| Served GGUF EOG ids | GGUF eos 1; llama.cpp EOG list 1 `<eos>`, 50 `<|tool_response>`, 106 `<turn|>`; `/tokenize` pieces `<eos>` = 1, `<turn|>` = 106 (= HF) | verified | `hf_transformers_check/llama_eog_check.err.log`, `llama_tokenize_pieces.json`, `llama_props.json`; GGUF metadata read with `gguf` |
+| Special-token text in llama.cpp `content` | 0 of 3,534 parsed llama.cpp records contain `<eos>`, `<turn|>`, `<|turn>` or `</s>`; `stopping_word` empty in all | verified | completions listed in `build_master_draws.py` |
+| Capped-profile comparison to llama.cpp (same prompts, Rapamycin) | tongue basal: median distinct/repeated 3,296/800 (HF) vs 3,281/814 (Q8, n = 3); gingiva 2,883/1,212 vs 2,800/1,296 | descriptive | `a12_summary.json` |
+| Abstract length | 279 words for Motivation–Conclusion (300 with Availability) | done | — |

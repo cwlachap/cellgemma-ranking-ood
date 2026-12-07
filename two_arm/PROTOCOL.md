@@ -855,3 +855,82 @@ Otherwise → report "BF16 generations agree closely with Q8 on this arm; rankin
 - HF `transformers` + original `google/cellgemma-e4b` weights.
 - Re-running full C1-FP 119×16 at BF16.
 - Changing Source construction or prompts.
+
+## Amendment 12 (CGP-21): Hugging Face `transformers` termination spot-check on the original checkpoint (A12) (2026-12-06 ~20:45 EST, Copeland approved / pt193u "Set it up"; Copeland's stop-token, parity and pre-registration requirements relayed by the parent agent)
+
+Written **before the first A12 generation**. Closes, or fails to close, manuscript open question 1 (readiness review item 7): does the silent non-termination on tissue Sources reproduce under the reference implementation (`transformers` `generate()` on the original `google/cellgemma-e4b` BF16 weights), or is it specific to the llama.cpp / community GGUF serving path?
+
+### A12.1 Stack (fixed)
+
+- Weights: `google/cellgemma-e4b` at revision `6212145e0131d3744171739ea5232afc6aaa7c76` (3 BF16 safetensors shards, 15.46 GB; downloaded 2026-12-06 to the AUICope HF cache; not gated). ExpressionDecoder heads not used (termination only).
+- AUICope, RTX 4070 Ti SUPER 16 GB, Windows. Dedicated venv `hf_transformers_check/.venv`: Python 3.11.9, torch 2.11.0+cu128, transformers 5.26.0, accelerate 1.16.0 (the global Python has CPU-only torch 2.10 and transformers 4.57.6 without `gemma4`; left untouched).
+- Placement: BF16, all modules on `cuda:0` except `model.embed_tokens_per_layer` (3.04 B params, ~6.1 GB), which stays resident in CPU RAM; its rows are looked up on CPU and copied to the GPU each step. This is an exact lookup (no numerical change) and avoids streaming 6 GB per step through accelerate offload. Fallback if this fails to load: `device_map='auto'` with `max_memory` (logged if used).
+- Prompt wrapping exactly as the model card's `generate()`: `"<bos><|turn>user\n{prompt}<turn|>\n<|turn>model\n"`, tokenized with `add_special_tokens=False`. The stored llama.cpp prompt strings already are `<|turn>user\n…Target: <turn|>\n<|turn>model\n`, so the HF input is `"<bos>" +` the stored prompt. The repository has no chat template, so `apply_chat_template` is not applicable; the card's literal format is used.
+- **Token-id parity (measured before this amendment):** for all four prompts, HF ids (`"<bos>"+prompt`, `add_special_tokens=False`) are identical to llama-server `/tokenize` of the same GGUF (`add_special=true`, and `"<bos>"+prompt` with `add_special=false`): 4,188 tokens each, matching `prompt_n` = 4,188 recorded in the llama.cpp completions where an uncached value exists. `hf_transformers_check/token_parity.json`.
+- Stop ids: union of tokenizer `<eos>` (1), `<turn|>` (106) and `generation_config.eos_token_id` (1) → `[1, 106]` (the card passes `[eos, <turn|>]`).
+- Sampler: `do_sample=True`, `temperature=0.7`, `max_new_tokens=8192`; `top_k=64`, `top_p=0.95` inherited from the repo `generation_config` (identical to the llama.cpp runs' `top_k=64, top_p=0.95, min_p=0`). Per-draw seed `21,000,000 + 1000·(int(prompt_sha[:4],16) mod 100) + draw`, set by `torch.manual_seed` immediately before each `generate()`. Per-draw wall-clock safety cap 3,600 s (`max_time`).
+
+### A12.2 Design (fixed)
+
+Drug **Rapamycin 5.0 µM** for every Source (used for all four in llama.cpp). Exact prompts selected by `prompt_sha`:
+
+| Label | Source | Prompt file | prompt_sha | llama.cpp Q8_0, same prompt |
+|---|---|---|---|---|
+| a1 tissue | TS_tongue_basal (E1) | `oral_identity_test/prompts_oral_identity.jsonl` | `a7a339b18970ec9a` | 0/3 EOS (3/3 capped) |
+| a2 tissue | gingiva_keratinocyte_normal (E1) | same | `825fbd14884b040d` | 0/3 EOS (3/3 capped) |
+| b calibrated | anchor_SW_900_depmap_tahoecal (D3) | `dok_fix/prompts_anchor_SW_900_depmap_tahoecal_8drug_5uM.jsonl` | `641586f03d1312f5` | 12/12 EOS (part of the 24/24 panel) |
+| c in-distribution | SW900_tahoe (E1, same batch as a1/a2) | `oral_identity_test/prompts_oral_identity.jsonl` | `b9a54a8a554aa2f0` | 3/3 EOS (anchor_SW_900_tahoe Rapamycin 45/45 across experiments) |
+
+(The parent brief called (b) "Tahoe-calibrated DOK, 24/24"; in the data the 24/24 Source is the Tahoe-calibrated DepMap SW 900. Calibrated DOK capped 0/15, so it cannot serve as the termination validity control.)
+
+- **Draws:** 10 per Source → 20 tissue + 10 + 10 = 40, interleaved by draw index (a1, a2, b, c, a1, a2, b, c, …) so any partial run is balanced.
+- **Pre-declared cut rule:** after the first four draws, if the projected total exceeds ~10 h, reduce to 5 per Source (10 tissue), or 3 per Source (6 tissue) if 5 still exceeds ~10 h. Draws already written are kept. The bar below is applied at whichever count is completed and is fixed now for each.
+
+### A12.3 Outcome definitions (per draw)
+
+- **EOS-terminated:** the last generated id is in `[1, 106]` (`<eos>` or `<turn|>`).
+- **limit:** 8,192 new tokens with no stop id anywhere in the generated ids and no `<turn|>`/`<eos>` string in the `skip_special_tokens=False` decode.
+- **harness_missed_stop:** budget reached (or loop ended) but a stop id or stop string appears in the output. Any occurrence means the harness is faulty; such draws are not counted as limit.
+- **other:** ended below budget without a stop id (e.g. hit the 3,600 s safety cap); reported separately and not counted as EOS.
+- Also recorded per draw: n generated, stop id, wall time, tok/s, signed / distinct / repeated gene counts (same parser as `paper/scripts/build_master_draws.py`), first positions of the stop ids and strings, the raw text, seed, versions and model revision.
+
+### A12.4 Decision bar (fixed before the first generation)
+
+Copeland's rule: if tissue Sources EOS-terminate at a material rate under `transformers`, termination failure is runtime-dependent and the title must be narrowed to the serving path.
+
+| Tissue draws completed (a1 + a2) | Runtime-dependent → retitle to the serving path | Reproduces in the reference implementation | Partial: report as such, no retitle |
+|---|---|---|---|
+| 20 (10 per Source) | **≥ 6/20 EOS** | **0/20 EOS** | 1–5/20 |
+| 10 (5 per Source) | ≥ 3/10 | 0/10 | 1–2/10 |
+| 6 (3 per Source) | ≥ 2/6 | 0/6 | 1/6 |
+
+**Validity check (applied first):** the calibrated (b) and in-distribution (c) Sources must each mostly terminate: **≥ 7/10** (≥ 4/5 at 5 per Source; ≥ 3/3 at 3 per Source). Any `harness_missed_stop` draw also fails validity. If validity fails, the harness is suspect, no conclusion is drawn about the tissue result, and the discrepancy itself is reported. Tissue results are interpreted only if validity passes.
+
+### A12.5 Deliverables and paths (AUICope `C:\Users\lacha\cellgemma-two-arm\hf_transformers_check\`)
+
+`run_hf_check.py`, `token_parity.py`, `token_parity.json`, `results.jsonl` (one line per draw, appended incrementally), `results_manifest.json` (versions, placement map, sampler, seeds), `run.log`, and stdout/stderr logs. No manuscript change until the run completes and the bar is applied.
+
+### A12.6 Out of scope
+
+Ranking or decoder scoring under `transformers`; other drugs; changing the sampler, budget, placement or prompts after the first A12 draw is written.
+
+### A12.7 Results (appended 2026-12-07 ~05:20 EST, after the run; nothing above this heading was changed)
+
+Run on AUICope 2026-12-06 20:43 → 2026-12-07 04:47:03 EST (`run.log`: ALL DONE), 40/40 draws, no restarts, stack exactly as in A12.1 (`results_manifest.json`; every record carries the same versions and sampler block). Counts recomputed from `hf_transformers_check/results.jsonl` by `paper/scripts/a12_summary.py` (classification re-derived from stop ids and the `skip_special_tokens=False` decode; it matches the stored labels and all 40 `run.log` lines).
+
+| Source | EOS | limit (8,192) | harness_missed_stop | other | tokens | stop id on EOS |
+|---|---|---|---|---|---|---|
+| a1 TS_tongue_basal | 0/10 | 10 | 0 | 0 | 8,192 (all) | — |
+| a2 gingiva_keratinocyte_normal | 1/10 | 9 | 0 | 0 | 39 (EOS draw); 8,192 (others) | 1 `<eos>` |
+| b anchor_SW_900_depmap_tahoecal | 10/10 | 0 | 0 | 0 | 539–725 | 1 `<eos>` (10/10) |
+| c SW900_tahoe | 10/10 | 0 | 0 | 0 | 365–641 | 1 `<eos>` (10/10) |
+
+No capped draw contains id 1 or 106, or the strings `<eos>`/`<turn|>`, anywhere in its output; every EOS draw contains exactly one stop id, at the end. All 21 EOS stops were on `<eos>` (id 1); `<turn|>` (106) was never emitted. Throughput ~5.75 tok/s (capped draws ~1,400 s each).
+
+**Pre-registered bar (A12.4), applied as written.**
+- Validity: b 10/10 and c 10/10 (≥ 7/10 each), 0 harness_missed_stop → **valid**.
+- Tissue: **1/20 EOS** (Wilson 95% CI 0.009–0.236). The bar is ≥ 6/20 → runtime-dependent; 0/20 → reproduces; 1–5/20 → partial. **Verdict: partial (report as such; no retitle).**
+
+Descriptive note (not part of the verdict): the single tissue EOS (a2 draw 6, seed 21075006) stopped after 39 tokens with 19 signed genes (all `+`, 18 distinct), 7.4 s. It resembles the early-stop outliers seen under llama.cpp (the 11-token E4 skin `requant_len` Rapamycin draw) more than a normal termination (in-distribution EOS draws here ran 365–725 tokens). The other 19 tissue draws ran to the cap. Capped profiles matched the llama.cpp Q8_0 E1 Rapamycin draws on the same prompts: a1 median 3,296 distinct / 800 repeated genes (range 551–1,102) vs llama.cpp 3,281 / 814 (715–833, n = 3); a2 2,883 / 1,212 (985–1,276) vs 2,800 / 1,296 (1,084–1,407, n = 3).
+
+Served-GGUF stop tokens (checked 2026-12-06 before the run, same llama.cpp build b12931-cdaf1d9e8): GGUF `tokenizer.ggml.eos_token_id` = 1; the startup log lists EOG tokens 1 `<eos>`, 50 `<|tool_response>`, 106 `<turn|>` (`</s>` removed from EOG); `/tokenize` with pieces gives `<eos>` = 1, `<turn|>` = 106, the same ids as the HF tokenizer. llama.cpp therefore stopped on either id in the earlier runs (plus the `<turn|>` stop string), and none of the 3,534 llama.cpp records parsed by `build_master_draws.py` contains `<eos>`, `<turn|>`, `<|turn>` or `</s>` text in `content` (`stopping_word` was empty in all of them).
