@@ -42,6 +42,6 @@ Model completions are outputs of CellGemma; use of the model is governed by its 
 
 ## Citation
 
-Preprint citation and archive DOI will be added on posting. Until then, cite this repository and `paper/MANUSCRIPT.md`.
+Cite the code and data as release tag `v0.17`: https://github.com/cwlachap/cellgemma-ranking-ood/releases/tag/v0.17. The preprint citation will be added when the bioRxiv posting is public.
 
 Author: Copeland Lachapelle, Independent researcher. Correspondence: lachapellecopeland@gmail.com
