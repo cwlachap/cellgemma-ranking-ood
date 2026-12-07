@@ -28,7 +28,7 @@ Correspondence: [email TBD — awaiting author]
 
 **Conclusion.** CellGemma e4b fails silently when the Source is off the fine-tuning distribution and gives no warning; Source construction convention predicts that failure in one direction (low nearest-line τ ⇒ capping) but does not guarantee termination when τ is high. Compound ranking on a signature-reversal axis is a thin secondary signal: residual-only scores are weakly positive and space-robust, while the pre-registered MDG-inclusive PRIMARY construction is space-dependent and not separable from a magnitude-only predictor on this plate. Users who need either property should measure them directly. A matched BF16 GGUF control (Amendment 11) reproduced the termination pattern (tissue 0/42, SW 900 6/6). The Hugging Face `transformers` BF16 checkpoint remains untested.
 
-**Availability.** Code, per-draw tables, raw completion JSONL, prompts and figure scripts: https://github.com/cwlachap/cellgemma-ranking-ood (initial export `fdfcf31`; v0.11 export adds raw completions, prompts and BICR6 inputs — [commit hash to be added after push]) [archive DOI to be added]. Model and decoder weights are not redistributed (§6). Input data are public (accessions in Methods).
+**Availability.** Code, per-draw tables, raw completion JSONL, prompts and figure scripts: https://github.com/cwlachap/cellgemma-ranking-ood (initial export `fdfcf31`; v0.11 export adds raw completions, prompts and BICR6 inputs — commit `1c82a65`) [archive DOI to be added]. Model and decoder weights are not redistributed (§6). Input data are public (accessions in Methods).
 
 ---
 
@@ -304,7 +304,7 @@ All analysis inputs are public:
 - LINCS L1000 (2020 beta release, plate ASG002_BICR6_24H_X1_B35);
 - DepMap 24Q2.
 
-**What the repository contains** (https://github.com/cwlachap/cellgemma-ranking-ood; v0.11 export [commit hash to be added after push]; [archive DOI to be added]):
+**What the repository contains** (https://github.com/cwlachap/cellgemma-ranking-ood; v0.11 export commit `1c82a65`; [archive DOI to be added]):
 - `paper/`: this manuscript, the audit reports and their responses, figure and statistics scripts (`paper/scripts/`), and the derived tables in `paper/data/` (`master_draws.csv`, the de-duplicated per-draw table; `source_table.csv`; `tau_one_path*.csv`; `new_sections_stats.json`; `lambda_sweep_both_spaces.csv`; `primary_vs_residual_magnitude.json`).
 - **Raw completions** for every standard-protocol experiment (JSONL, one record per generation: label, drug, seed, prompt hash, `stop_type`, `tokens_predicted` and full text), the prompts they were generated from, and the runner scripts that wrote them. The D3 runner script was not retained; its JSONL has the same schema.
 - BICR6 inputs: `bicr6/bicr6_truth_l1000_level3.npz`, `bicr6_signatures.tsv`, `instinfo_bicr6.tsv` and the prompt files, plus the full-plate and landmark scorers and their outputs; the A11 BF16 control (`fullprec_control/`).
