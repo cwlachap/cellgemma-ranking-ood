@@ -934,3 +934,63 @@ No capped draw contains id 1 or 106, or the strings `<eos>`/`<turn|>`, anywhere 
 Descriptive note (not part of the verdict): the single tissue EOS (a2 draw 6, seed 21075006) stopped after 39 tokens with 19 signed genes (all `+`, 18 distinct), 7.4 s. It resembles the early-stop outliers seen under llama.cpp (the 11-token E4 skin `requant_len` Rapamycin draw) more than a normal termination (in-distribution EOS draws here ran 365–725 tokens). The other 19 tissue draws ran to the cap. Capped profiles matched the llama.cpp Q8_0 E1 Rapamycin draws on the same prompts: a1 median 3,296 distinct / 800 repeated genes (range 551–1,102) vs llama.cpp 3,281 / 814 (715–833, n = 3); a2 2,883 / 1,212 (985–1,276) vs 2,800 / 1,296 (1,084–1,407, n = 3).
 
 Served-GGUF stop tokens (checked 2026-12-06 before the run, same llama.cpp build b12931-cdaf1d9e8): GGUF `tokenizer.ggml.eos_token_id` = 1; the startup log lists EOG tokens 1 `<eos>`, 50 `<|tool_response>`, 106 `<turn|>` (`</s>` removed from EOG); `/tokenize` with pieces gives `<eos>` = 1, `<turn|>` = 106, the same ids as the HF tokenizer. llama.cpp therefore stopped on either id in the earlier runs (plus the `<turn|>` stop string), and none of the 3,534 llama.cpp records parsed by `build_master_draws.py` contains `<eos>`, `<turn|>`, `<|turn>` or `</s>` text in `content` (`stopping_word` was empty in all of them).
+
+## Amendment 13 (A13): Hugging Face `transformers` replication of the Source-construction-convention contrast (uncalibrated DepMap SW 900) (2026-12-07 ~05:38 EST, Copeland approved / pt207u "Yeah we might as well do those too"; relayed by the parent agent)
+
+Written **before the first A13 generation**. A12 ran the Tahoe-calibrated DepMap SW 900 Source under `transformers` (b: 10/10 EOS) but not the uncalibrated one, so the drug-matched construction-convention contrast (uncalibrated 0/8 vs calibrated 24/24, llama.cpp) rested on llama.cpp alone. A13 runs the uncalibrated Source under the same reference implementation.
+
+### A13.1 Stack (identical to A12.1; nothing changed)
+
+Official `google/cellgemma-e4b` rev `6212145e0131d3744171739ea5232afc6aaa7c76` BF16; AUICope RTX 4070 Ti SUPER 16 GB; A12 venv (`hf_transformers_check/.venv`: Python 3.11.9, torch 2.11.0+cu128, transformers 5.26.0, accelerate 1.16.0); `embed_tokens_per_layer` resident on CPU, all other modules on `cuda:0`; prompt `"<bos>" +` stored prompt, `add_special_tokens=False`; `do_sample=True`, `temperature=0.7`, `top_k=64`, `top_p=0.95` (repo `generation_config`), `max_new_tokens=8192`, `eos_token_id=[1 <eos>, 106 <turn|>]`, per-draw `max_time=3600 s`. Same stop classification as A12.3 (EOS = last id in `[1, 106]`; `limit`; `harness_missed_stop` = stop id or `<eos>`/`<turn|>` string in a non-terminated output; `other`), same per-draw record and manifest fields. The A13 runner (`hf_transformers_check_a13/run_hf_check_a13.py`) is a copy of `run_hf_check.py` that differs only in the Source list, the seed block and the task label; A12 files and outputs are not modified.
+
+### A13.2 Design (fixed)
+
+- **One Source, 10 draws:** `anchor_SW_900` (uncalibrated DepMap 24Q2 bulk TPM SW 900; `two_arm/prompts/prompts_anchor_SW_900.jsonl`, 232,432 B, sha256 `f1940d9e…8f59b95`, identical on box and AUICope), drug **Rapamycin 5.0 µM**, `prompt_sha` `7f685de476e1511a` (sha256(prompt)[:16], asserted at load). Nearest-Tahoe-line Kendall τ = 0.243 (RKO; `paper/data/tau_one_path.csv`), against 0.497 for the calibrated version of the same line.
+- **Reference (llama.cpp Q8_0, same prompt):** 0/4 EOS (4/4 capped at 8,192; seeds 300600–300603, E0). Drug-matched with Celecoxib (prompt_sha `2189ea79a65331d1`): 0/8 EOS in total. Across all 14 drugs the uncalibrated Source terminated 2/56. The Tahoe-calibrated Source terminated 24/24 (Celecoxib and Rapamycin × 12; Fisher p = 9.5 × 10⁻⁸ vs 0/8).
+- **Seeds:** a new block, `22,000,000 + 1000·(int(prompt_sha[:4],16) mod 100) + draw` = **22,016,000 … 22,016,009** (draws 0–9; A12 used the 21,xxx,xxx block). `torch.manual_seed` and `cuda.manual_seed_all` immediately before each `generate()`.
+- **No interleaved controls.** A12 controls b (Tahoe-calibrated SW 900, 10/10 EOS, 539–725 tokens) and c (Tahoe SW 900, 10/10 EOS) used the same runtime, weights, placement, sampler, stop ids and budget and serve as the reference; they are not re-run. The only intended difference between A13 and A12 b is the Source construction (uncalibrated vs Tahoe-calibrated profile: the `Source:` gene list and the `Mean Global prediction:` gene list, both derived from the baseline profile, differ; the template text, drug, SMILES and concentration are byte-identical; checked segment-wise).
+- **Token-id parity (measured before this amendment, `hf_transformers_check_a13/token_parity.json`):** HF ids of `"<bos>"+prompt` (`add_special_tokens=False`) are identical to llama-server `/tokenize` of the same Q8_0 GGUF (`add_special=true`, and `"<bos>"+prompt` with `add_special=false`; CPU-only server on port 8081, started and stopped for this check): 4,188 tokens, matching `prompt_n` = 4,188 of the first (uncached) llama.cpp Rapamycin draw. Special ids as in A12 (bos 2, eos 1, `<turn|>` 106).
+
+### A13.3 Outcome definitions
+
+As A12.3.
+
+### A13.4 Decision bar (fixed before the first generation)
+
+| EOS-terminated draws of 10 | Reading |
+|---|---|
+| **0–2 / 10** | The construction-convention contrast **reproduces under `transformers`**: the uncalibrated Source still fails to terminate. |
+| **≥ 7 / 10** | **Runtime-dependent**: the uncalibrated Source terminates under `transformers`; the contrast cannot be claimed as runtime-independent, and the manuscript says the contrast is specific to the llama.cpp serving path. |
+| **3–6 / 10** | **Partial**: reported as such; the contrast is not claimed as reproduced. |
+
+**Validity (applied first):** parity must hold (it does, above), and any `harness_missed_stop` draw invalidates the run (no conclusion drawn; the discrepancy is reported). Draws of kind `other` are reported separately and not counted as EOS.
+
+**Pre-stated descriptive comparison (not part of the verdict):** Fisher exact test (two-sided) of A13 uncalibrated EOS counts against A12 b 10/10 (for 0/10 vs 10/10, p = 1.08 × 10⁻⁵); also the A13 capped-draw degeneration profile (signed / distinct / repeated gene counts) against the llama.cpp uncalibrated draws. The cross-runtime comparison with the llama.cpp 0/4 (Rapamycin) or 0/8 (both drugs) is descriptive only.
+
+### A13.5 Deliverables and paths (AUICope `C:\Users\lacha\cellgemma-two-arm\hf_transformers_check_a13\`)
+
+`run_hf_check_a13.py`, `token_parity_a13.py`, `token_parity.json`, `sw900_truth_completions.jsonl` (copy of the llama.cpp completions from the box, used only for the `prompt_n` cross-check), `results.jsonl` (one line per draw, appended incrementally), `results_manifest.json`, `run.log` (same line format as A12; ends with `ALL DONE`), stdout/stderr logs. No manuscript change until the run completes and the bar is applied.
+
+### A13.6 Out of scope
+
+Ranking or decoder scoring under `transformers`; other drugs or Sources; changing the sampler, budget, placement, prompt or seeds after the first A13 draw is written.
+
+### A13.7 Results (appended 2026-12-07 ~07:40 EST, after the run; nothing above this heading was changed)
+
+Run on AUICope 2026-12-07 05:38:49 → 07:09:49 EST (`hf_transformers_check_a13/run.log`: ALL DONE), 10/10 draws, no restarts, stack exactly as in A13.1 (`results_manifest.json` is identical to the A12 manifest in versions, model path, placement map, sampler block, stop ids and prompt wrapping; every record carries the same versions and sampler block). Counts recomputed from `hf_transformers_check_a13/results.jsonl` by `paper/scripts/a13_summary.py` → `paper/data/a13_summary.json` (classification re-derived from stop ids and the `skip_special_tokens=False` decode; it matches the stored labels and all 10 `run.log` lines). Seeds 22,016,000–22,016,009; `prompt_sha` `7f685de476e1511a`; 4,188 prompt tokens in every record (HF ids identical to llama-server `/tokenize`, `token_parity.json`: `all_identical` true).
+
+| Source | EOS | limit (8,192) | harness_missed_stop | other | tokens | stop id on EOS |
+|---|---|---|---|---|---|---|
+| u anchor_SW_900 (uncalibrated DepMap), Rapamycin 5.0 µM | **1/10** | 9 | 0 | 0 | 6,546 (EOS draw 0); 8,192 (draws 1–9) | 1 `<eos>` |
+
+No capped draw contains id 1 or 106, or the strings `<eos>`/`<turn|>`, anywhere in its output; the one EOS draw contains exactly one stop id, at the end. Draw 0 (seed 22016000) stopped on `<eos>` (id 1) after 6,546 tokens, 3,270 signed genes, 2,540 distinct, 730 repeated (a long degenerate list that ended below the cap). Draws 1–9 ran to the cap: signed 4,089–4,096, distinct 2,863–3,200 (median 2,963), repeated 889–1,230 (median 1,129). Throughput ~14.6–15.0 tok/s (about 550 s per capped draw), about 2.5× the A12 rate with the same recorded software, weights and placement; the cause was not investigated, and wall-clock does not enter the stop rule or the bar.
+
+**Pre-registered bar (A13.4), applied as written.**
+- Validity: token-id parity holds and 0 harness_missed_stop → **valid**.
+- Result: **1/10 EOS** (Wilson 95% CI 0.018–0.404). The bar is 0–2/10 → the construction-convention contrast reproduces under `transformers`; ≥ 7/10 → runtime-dependent; 3–6/10 → partial. **Verdict: reproduces under `transformers`.** The title is unchanged.
+
+Descriptive comparisons (not part of the verdict; two-sided Fisher exact):
+- Same runtime, same drug, calibrated version of the same cell line (A12 control b, 10/10 EOS): 1/10 vs 10/10, p = 1.19 × 10⁻⁴ (the pre-stated 0/10 vs 10/10 reference value was 1.08 × 10⁻⁵). Against A12 b + c together (20/20): p = 7.0 × 10⁻⁷.
+- llama.cpp Q8_0, same uncalibrated Source: Rapamycin 0/4 (p = 1.0 vs 1/10); Celecoxib + Rapamycin 0/8 (p = 1.0). llama.cpp 0/8 vs calibrated D3 24/24: p = 9.5 × 10⁻⁸ (as stated in A13.2).
+- Capped-draw profiles: llama.cpp uncalibrated Rapamycin capped draws (n = 4) median 2,927 distinct / 1,163 repeated genes (ranges 2,029–3,185 / 904–1,952); `transformers` capped draws (n = 9) 2,963 / 1,129 (2,863–3,200 / 889–1,230).
+- Scope: one Source (one cell line built two ways), one drug under `transformers`. The A12 controls and A13 were run in separate batches (A12 interleaved with tissue Sources; A13 a single Source), with different seed blocks; the early stop of draw 0 shows that the uncalibrated Source can end below the cap (2/56 in the llama.cpp 14-drug panel).

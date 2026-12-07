@@ -1,0 +1,70 @@
+{
+ "hf_tissue": [
+  1,
+  20
+ ],
+ "hf_tissue_wilson95": [
+  0.008881219432873136,
+  0.23613589351256675
+ ],
+ "llama_E1_tissue": [
+  1,
+  42
+ ],
+ "llama_E1_tissue_rapamycin": [
+  0,
+  21
+ ],
+ "llama_E1_SW900": [
+  6,
+  6
+ ],
+ "llama_E1_SW900_rapamycin": [
+  3,
+  3
+ ],
+ "llama_D3_calibrated": [
+  24,
+  24
+ ],
+ "llama_E1_E4_tissue_pooled": [
+  12,
+  201
+ ],
+ "llama_E1_E4_tissue_n_sources": 43,
+ "llama_E1_E4_tissue_wilson95": [
+  0.03447778782200727,
+  0.10143991639432379
+ ],
+ "llama_uncal_DepMap_SW900_cel_rap": [
+  0,
+  8
+ ],
+ "tau_uncal": 0.243,
+ "tau_cal": 0.497,
+ "fisher": {
+  "hf_tissue_vs_E1_tissue": 0.5446853516657854,
+  "hf_tissue_vs_E1_tissue_rapamycin": 0.4878048780487804,
+  "hf_tissue_vs_E1_E4_pooled": 1.0,
+  "hf_c_vs_E1_SW900_rapamycin": 1.0,
+  "hf_c_vs_E1_SW900": 1.0,
+  "hf_b_vs_D3": 1.0,
+  "hf_tissue_vs_hf_controls": 3.0468667118084345e-10
+ },
+ "binomial_20_draws": {
+  "at_E1_tissue_rate": {
+   "rate": 0.023809523809523808,
+   "expected": 0.47619047619047616,
+   "P0": 0.617577302808245,
+   "P1_5": 0.38241740198263674,
+   "P_ge6": 5.295209118239815e-06
+  },
+  "at_E1_E4_pooled_rate": {
+   "rate": 0.05970149253731343,
+   "expected": 1.1940298507462686,
+   "P0": 0.291954339654105,
+   "P1_5": 0.707199590146439,
+   "P_ge6": 0.0008460701994560052
+  }
+ }
+}

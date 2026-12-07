@@ -15,6 +15,7 @@ Figure / stats regeneration: [`paper/scripts/run_all.sh`](paper/scripts/run_all.
 | `dok_fix/tahoe_dmso_linear1543_50lines.parquet` | Tahoe DMSO reference (47 lines despite the file name) used for nearest-line τ |
 | `fullprec_control/` | Amendment-11 BF16 GGUF control: prompts, completions, scores |
 | `hf_transformers_check/` | Amendment-12 termination spot-check of the official BF16 checkpoint under Hugging Face `transformers`: runner, token-parity check, per-draw results with raw text, manifest, logs |
+| `hf_transformers_check_a13/` | Amendment-13 replication of the construction-convention contrast (uncalibrated DepMap SW 900, 10 draws) under `transformers`: runner, token-parity check, per-draw results with raw text, manifest, log |
 | `two_arm/` | `PROTOCOL.md`, the dated pre-amendment protocol copies (`PROTOCOL_before_*.md`), analysis and runner code |
 | `prefix_salvage/` | Prefix-salvage analysis |
 

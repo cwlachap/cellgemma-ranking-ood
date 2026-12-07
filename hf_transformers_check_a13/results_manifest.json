@@ -1,0 +1,101 @@
+{
+ "task": "A13 (CGP-22 uncalibrated SW 900 under transformers)",
+ "created": "2026-12-07T05:39:32-0500",
+ "versions": {
+  "python": "3.11.9",
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "transformers": "5.26.0",
+  "accelerate": "1.16.0",
+  "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "model_id": "google/cellgemma-e4b",
+  "model_revision": "6212145e0131d3744171739ea5232afc6aaa7c76",
+  "placement": "split"
+ },
+ "model_path": "C:\\Users\\lacha/.cache/huggingface/hub/models--google--cellgemma-e4b/snapshots/6212145e0131d3744171739ea5232afc6aaa7c76",
+ "placement_map": {
+  "model.embed_tokens_per_layer": "cpu (resident; accelerate hook removed; row lookup on CPU, result copied to cuda:0)",
+  "all other modules (embed_tokens/lm_head tied, 42 layers, norms, per_layer_model_projection)": "cuda:0"
+ },
+ "cuda_alloc_gib_after_load": 8.75,
+ "max_new_tokens": 8192,
+ "per_draw_max_time_s": 3600.0,
+ "stop_ids": {
+  "1": "<eos>",
+  "106": "<turn|>"
+ },
+ "sampler": {
+  "do_sample": true,
+  "temperature": 0.7,
+  "top_k": 64,
+  "top_p": 0.95,
+  "note": "top_k/top_p inherited from repo generation_config; card generate() sets only do_sample/temperature"
+ },
+ "prompt_wrapping": "'<bos>' + stored prompt ('<|turn>user\\n{body}<turn|>\\n<|turn>model\\n'); add_special_tokens=False (card)",
+ "sources": [
+  {
+   "label": "u_SW900_DepMap_uncal",
+   "file": "two_arm/prompts/prompts_anchor_SW_900.jsonl",
+   "baseline": "anchor_SW_900",
+   "prompt_sha": "7f685de476e1511a",
+   "llama_ref": "E0 uncalibrated DepMap SW 900 (nearest-Tahoe-line tau 0.243); llama.cpp Q8_0 Rapamycin: 0/4 EOS (0/8 with Celecoxib; 2/56 over 14 drugs)"
+  }
+ ],
+ "drug": "Rapamycin",
+ "draws_per_source": 10,
+ "order": "single Source, draws 0..n-1 (no interleaved controls; A12 b/c are the reference)",
+ "seeds": [
+  {
+   "source": "u_SW900_DepMap_uncal",
+   "draw": 0,
+   "seed": 22016000
+  },
+  {
+   "source": "u_SW900_DepMap_uncal",
+   "draw": 1,
+   "seed": 22016001
+  },
+  {
+   "source": "u_SW900_DepMap_uncal",
+   "draw": 2,
+   "seed": 22016002
+  },
+  {
+   "source": "u_SW900_DepMap_uncal",
+   "draw": 3,
+   "seed": 22016003
+  },
+  {
+   "source": "u_SW900_DepMap_uncal",
+   "draw": 4,
+   "seed": 22016004
+  },
+  {
+   "source": "u_SW900_DepMap_uncal",
+   "draw": 5,
+   "seed": 22016005
+  },
+  {
+   "source": "u_SW900_DepMap_uncal",
+   "draw": 6,
+   "seed": 22016006
+  },
+  {
+   "source": "u_SW900_DepMap_uncal",
+   "draw": 7,
+   "seed": 22016007
+  },
+  {
+   "source": "u_SW900_DepMap_uncal",
+   "draw": 8,
+   "seed": 22016008
+  },
+  {
+   "source": "u_SW900_DepMap_uncal",
+   "draw": 9,
+   "seed": 22016009
+  }
+ ],
+ "seeding": "torch.manual_seed(seed) + torch.cuda.manual_seed_all(seed) immediately before each generate()"
+}

@@ -1,0 +1,16 @@
+draw 0 seed 22016000 eos    tokens  6546 last_id 1 signed 3270 unique 2540 dup 730
+draw 1 seed 22016001 limit  tokens  8192 last_id None signed 4096 unique 2905 dup 1191
+draw 2 seed 22016002 limit  tokens  8192 last_id None signed 4089 unique 3200 dup 889
+draw 3 seed 22016003 limit  tokens  8192 last_id None signed 4091 unique 3195 dup 896
+draw 4 seed 22016004 limit  tokens  8192 last_id None signed 4095 unique 2899 dup 1196
+draw 5 seed 22016005 limit  tokens  8192 last_id None signed 4090 unique 2950 dup 1140
+draw 6 seed 22016006 limit  tokens  8192 last_id None signed 4093 unique 2863 dup 1230
+draw 7 seed 22016007 limit  tokens  8192 last_id None signed 4093 unique 3034 dup 1059
+draw 8 seed 22016008 limit  tokens  8192 last_id None signed 4092 unique 2963 dup 1129
+draw 9 seed 22016009 limit  tokens  8192 last_id None signed 4096 unique 3066 dup 1030
+A13 EOS 1/10 limit 9 missed 0 other 0 Wilson95 [0.018, 0.404]
+capped unique range [2863, 3200] dup range [889, 1230] median 2963 1129
+A12 controls (same runtime): b (10, 10) c (10, 10)
+llama.cpp: {"uncal_celecoxib_rapamycin": [0, 8], "uncal_rapamycin": [0, 4], "uncal_14_drug_panel": [2, 56], "calibrated_D3": [24, 24], "uncal_capped_rapamycin_median_unique": 2927.0, "uncal_capped_rapamycin_median_dup": 1163.0, "uncal_capped_rapamycin_unique_range": [2029, 3185], "uncal_capped_rapamycin_dup_range": [904, 1952], "uncal_capped_cel_rap_median_unique": 3026.5, "uncal_capped_cel_rap_median_dup": 1064.5, "uncal_capped_cel_rap_unique_range": [2029, 3253], "uncal_capped_cel_rap_dup_range": [841, 1952]}
+Fisher: {"A13_vs_A12_b_calibrated_transformers": 0.00011907597046915932, "A13_vs_A12_b_plus_c_transformers": 6.989512236888548e-07, "A13_vs_llama_uncal_rapamycin_0of4": 1.0, "A13_vs_llama_uncal_cel_rap_0of8": 1.0, "llama_uncal_0of8_vs_calibrated_D3": 9.507239763079587e-08, "pre_stated_0of10_vs_10of10": 1.082508822446903e-05}
+BAR: {"rule": "0-2/10 reproduces; 3-6/10 partial; >= 7/10 runtime-dependent; validity: parity and no harness_missed_stop", "validity_pass": true, "verdict": "reproduces under transformers"}

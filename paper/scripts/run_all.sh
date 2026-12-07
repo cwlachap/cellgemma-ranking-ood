@@ -11,6 +11,9 @@ python3 build_source_table.py > ../data/source_table.log
 python3 recompute_tau_one_path.py > ../data/tau_one_path.log   # single-code-path tau for every Source (needs prompt JSONL + Tahoe parquet)
 python3 stats_new_sections.py > ../data/new_sections_stats.log
 python3 a12_summary.py > ../data/a12_summary.log   # A12 HF transformers spot-check counts from hf_transformers_check/results.jsonl (no model needed)
+python3 a12_context_stats.py > ../data/a12_context_stats.log   # A12 cross-runtime context (descriptive, post hoc)
+python3 a13_summary.py > ../data/a13_summary.log   # A13 uncalibrated SW 900 under transformers, from hf_transformers_check_a13/results.jsonl (no model needed)
+python3 abstract_wordcount.py > ../data/abstract_wordcount.log   # abstract length check (rule in the script docstring)
 python3 fig1_schematic.py
 python3 fig2_ranking.py
 python3 fig2_termination.py          # -> Fig3_termination_by_baseline

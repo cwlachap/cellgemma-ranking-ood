@@ -1,0 +1,17 @@
+2026-12-07 05:38:49 START {"python": "3.11.9", "torch": "2.11.0+cu128", "cuda": "12.8", "transformers": "5.26.0", "accelerate": "1.16.0", "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER", "platform": "Windows-10-10.0.26300-SP0", "model_id": "google/cellgemma-e4b", "model_revision": "6212145e0131d3744171739ea5232afc6aaa7c76", "placement": "split"}
+2026-12-07 05:38:51 stop ids resolved: {1: '<eos>', 106: '<turn|>'} (tokenizer.eos=1, <turn|>=106, generation_config.eos=[1])
+2026-12-07 05:39:32 param devices: model.embed_tokens_per_layer={'cpu'}; others={'cuda:0'}
+2026-12-07 05:39:32 split placement: model.embed_tokens_per_layer kept on CPU (3.03 B params); rest on cuda:0
+2026-12-07 05:39:32 model loaded in 41s; cuda alloc 8.75 GiB; eos_ids=[1, 106]; gen_config top_k=64 top_p=0.95
+2026-12-07 05:39:32 manifest written: C:\Users\lacha\cellgemma-two-arm\hf_transformers_check_a13\results_manifest.json
+2026-12-07 05:47:00 u_SW900_DepMap_uncal draw 0: eos tok=6546 last_id=1 wall=448s (14.62 tok/s) signed=3270 unique=2540 dup=730
+2026-12-07 05:56:17 u_SW900_DepMap_uncal draw 1: limit tok=8192 last_id=265817 wall=556s (14.72 tok/s) signed=4096 unique=2905 dup=1191
+2026-12-07 06:05:28 u_SW900_DepMap_uncal draw 2: limit tok=8192 last_id=900 wall=551s (14.87 tok/s) signed=4089 unique=3200 dup=889
+2026-12-07 06:14:37 u_SW900_DepMap_uncal draw 3: limit tok=8192 last_id=263338 wall=549s (14.92 tok/s) signed=4091 unique=3195 dup=896
+2026-12-07 06:23:46 u_SW900_DepMap_uncal draw 4: limit tok=8192 last_id=900 wall=550s (14.9 tok/s) signed=4095 unique=2899 dup=1196
+2026-12-07 06:32:55 u_SW900_DepMap_uncal draw 5: limit tok=8192 last_id=267659 wall=548s (14.94 tok/s) signed=4090 unique=2950 dup=1140
+2026-12-07 06:42:10 u_SW900_DepMap_uncal draw 6: limit tok=8192 last_id=900 wall=555s (14.76 tok/s) signed=4093 unique=2863 dup=1230
+2026-12-07 06:51:23 u_SW900_DepMap_uncal draw 7: limit tok=8192 last_id=270502 wall=553s (14.82 tok/s) signed=4093 unique=3034 dup=1059
+2026-12-07 07:00:43 u_SW900_DepMap_uncal draw 8: limit tok=8192 last_id=900 wall=560s (14.62 tok/s) signed=4092 unique=2963 dup=1129
+2026-12-07 07:09:49 u_SW900_DepMap_uncal draw 9: limit tok=8192 last_id=266579 wall=546s (14.99 tok/s) signed=4096 unique=3066 dup=1030
+2026-12-07 07:09:49 ALL DONE

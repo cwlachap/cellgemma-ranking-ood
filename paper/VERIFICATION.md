@@ -203,3 +203,53 @@ Every raw-record check in this file runs from the public repository alone (no GP
 | Special-token text in llama.cpp `content` | 0 of 3,534 parsed llama.cpp records contain `<eos>`, `<turn|>`, `<|turn>` or `</s>`; `stopping_word` empty in all | verified | completions listed in `build_master_draws.py` |
 | Capped-profile comparison to llama.cpp (same prompts, Rapamycin) | tongue basal: median distinct/repeated 3,296/800 (HF) vs 3,281/814 (Q8, n = 3); gingiva 2,883/1,212 vs 2,800/1,296 | descriptive | `a12_summary.json` |
 | Abstract length | 279 words for Motivation–Conclusion (300 with Availability) | done | — |
+
+## v0.15 additions (round-7 review, 2026-12-07, America/New_York)
+
+Each number from the round-7 review was recomputed from the repository before use. The review is an AI audit kept as process history; the manuscript does not cite it as validation.
+
+| Quantity | Value (recomputed) | Status | Source |
+|---|---|---|---|
+| llama.cpp tissue pool | 12/201 EOS = all 43 tissue Sources and variants in E1 (7 Sources, 1/42), E3 (4/39) and E4 (7/120); mixed drugs and preprocessing variants; Wilson 0.034–0.101 | verified | `data/source_table.csv` (family oral + nonoral) |
+| E1 tissue | 1/42 (Rapamycin only 0/21) | verified | `master_draws.csv` |
+| In-distribution comparator | E1 SW900_tahoe 6/6 over both drugs; on the same Rapamycin prompt as A12 control c, 3/3. Control b (calibrated DepMap SW 900) is compared with D3 24/24, not with SW900_tahoe | verified | `master_draws.csv` |
+| Fisher, two-sided | HF tissue 1/20 vs E1 1/42: p = 0.545; vs E1 Rapamycin 0/21: 0.488; vs 12/201: 1.0; c 10/10 vs 6/6 (or 3/3): 1.0; b 10/10 vs 24/24: 1.0; HF tissue 1/20 vs HF controls 20/20: 3.05 × 10⁻¹⁰ | verified | `scripts/a12_context_stats.py` → `data/a12_context_stats.json` |
+| Wilson 95% CI, HF tissue 1/20 | 0.009–0.236 | verified | same |
+| Binomial, 20 draws | at 1/42: expected 0.476, P(0) 0.618, P(1–5) 0.382, P(≥ 6) 5.3 × 10⁻⁶; at 12/201: expected 1.194, P(0) 0.292, P(1–5) 0.707, P(≥ 6) 8.5 × 10⁻⁴ | verified | same |
+| Pooled 13/221 | = 12/201 + 1/20 = 0.0588 (Wilson 0.035–0.098); arithmetic correct, but it pools runtimes, drugs and variants, so it is not used in the manuscript | checked | — |
+| Convention contrast | uncalibrated DepMap SW 900 0/8 on Celecoxib + Rapamycin (2/56 overall), nearest τ 0.243; calibrated 24/24 (D3), τ 0.497 | verified | `master_draws.csv`, `source_table.csv` |
+| Stop ids | `transformers`: 21/21 stops on id 1, 106 never. llama.cpp: records give only `stop_type` (`eos` covers ids 1, 50 and 106); 3,534 parsed records (2,816 `eos`) contain no special-token text. So "every stop was `<eos>` across both implementations" holds only for the 40 `transformers` draws | verified | `hf_transformers_check/results.jsonl`, completions |
+| Draw totals | llama.cpp: 3,534 parsed completion records, 3,484 after removing exact duplicates, 3,457 standard-protocol; `transformers`: 40. "3,554 across two implementations" matches none of these sums (3,534 + 40 = 3,574; 3,534 + 20 = 3,554 counts only the HF tissue draws) | checked | `build_master_draws.log`, `a12_summary.json` |
+| Abstract length | 279 words for Motivation–Conclusion, 300 with Availability (whitespace tokens, `**` removed; 301 tokens if the trailing `---` rule is counted). 303 not reproduced | checked | — |
+| Figure parity | all 8 figures regenerated in one `run_all.sh` pass on 2026-12-07; each PDF was written 0–1 s after its PNG by consecutive `savefig` calls; PDFs rasterised at 300 dpi with `pdftoppm` match the PNGs (blurred correlation 0.96–1.00; tight bounding boxes differ by ≤ 15 px), and Fig 5 and Fig 7 were also checked by eye side by side | verified | `scripts/common.py::save` |
+| Data vs public c5d9a91 | all tracked `paper/data` files byte-identical after the v0.15 `run_all.sh`; new: `a12_context_stats.json` / `.log` | verified | clone of `c5d9a91` |
+
+## v0.16 additions (Amendment 13, uncalibrated DepMap SW 900 under Hugging Face `transformers`, 2026-12-07, America/New_York)
+
+Every number below was recomputed from the raw per-draw records on the box; the parent-reported counts were not taken on trust. `paper/scripts/a13_summary.py` (in `run_all.sh`) writes `paper/data/a13_summary.json` / `.log`.
+
+| Check | Value | Status | Source |
+|---|---|---|---|
+| Run completed | 10/10 draws, 2026-12-07 05:38:49 → 07:09:49 EST, `ALL DONE`, no restarts | verified | `hf_transformers_check_a13/run.log` |
+| Raw records copied from AUICope (sha256 matched on both machines) | `results.jsonl` `b1b80494d2059cecdb04c1fe31636c8a7b61c8aba8939ffb475b1c63365a555f`; `results_manifest.json` `418778db…18f0`; `run.log` `ff63b6cd…dd08`; `token_parity.json` `6c7679bb…d90b`; `run_hf_check_a13.py` `42cc36c5…f94d8`; `token_parity_a13.py` `78fb43d9…7f6e` | verified | AUICope `Get-FileHash` vs box `sha256sum` |
+| Pre-registered text | `two_arm/PROTOCOL.md` as copied from AUICope (Amendment 13 appended, sha256 `ed1c9f73ee3ab79193bc7f217c276dda417600c907df830bf24d2d11eaec8f9f`) is byte-identical to the c5d9a91 `PROTOCOL.md` for its first 131,103 bytes; A13.7 appended after it (prefix unchanged, checked with `cmp`); the pre-results copy is kept as `two_arm/PROTOCOL_before_A13_results_20261207.md` | verified | `two_arm/` |
+| Stack identical to A12 | `results_manifest.json` equals the A12 manifest in versions, model path, placement map, GPU memory after load, cap, per-draw time limit, stop ids, sampler and prompt wrapping; transformers 5.26.0, torch 2.11.0+cu128, revision `6212145e0131d3744171739ea5232afc6aaa7c76`, BF16, split placement | verified | both `results_manifest.json` |
+| Design fields | 10 records; one `prompt_sha` `7f685de476e1511a`; every `n_prompt_tokens` 4,188; seeds 22,016,000–22,016,009 in order; one sampler block (T 0.7, top-k 64, top-p 0.95, cap 8,192, eos ids [1, 106]) | verified (asserted) | `a13_summary.py` |
+| Token parity | HF ids = llama-server `/tokenize` (both `add_special=true` and literal `<bos>`); 4,188 tokens; `all_identical` true | verified | `token_parity.json` |
+| Counts | **1/10 EOS**, 9 limit, 0 harness_missed_stop, 0 other; classification re-derived from ids and raw text matches stored labels and all 10 `run.log` lines | verified, recomputed | `a13_summary.json` |
+| EOS draw | draw 0, seed 22016000, 6,546 tokens, last id 1 `<eos>`, exactly one stop id, signed 3,270, distinct 2,540, repeated 730 | verified | `results.jsonl` |
+| Capped draws | draws 1–9: 8,192 tokens each; no id 1/106 or `<eos>`/`<turn|>` text in output; signed 4,089–4,096; distinct 2,863–3,200 (median 2,963); repeated 889–1,230 (median 1,129) | verified | `a13_summary.json` |
+| Wilson 95% CI, 1/10 | 0.018–0.404 | verified | `a13_summary.json` |
+| Throughput | 14.62–14.99 tok/s; 546–560 s per capped draw (A12: ~5.75 tok/s); software, weights and placement recorded identical; cause not investigated | verified (stated as unexplained) | `run.log`, `results.jsonl` |
+| Pre-registered verdict | validity pass (parity, no harness miss); 1/10 is inside 0–2/10 → **contrast reproduces under `transformers`** | applied as written | `two_arm/PROTOCOL.md` A13.4, A13.7 |
+| Fisher, two-sided (descriptive) | A13 1/10 vs A12 control b 10/10: **p = 1.19 × 10⁻⁴**; vs b + c 20/20: 7.0 × 10⁻⁷; vs llama.cpp uncalibrated Rapamycin 0/4: 1.0; vs 0/8: 1.0; llama.cpp 0/8 vs calibrated D3 24/24: **9.5 × 10⁻⁸**; pre-stated 0/10 vs 10/10 reference value: 1.08 × 10⁻⁵ | verified, recomputed | `a13_summary.json` (`scipy.stats.fisher_exact`) |
+| llama.cpp reference | uncalibrated `anchor_SW_900`, standard protocol: Rapamycin 0/4, Celecoxib 0/4 (0/8), 14-drug panel 2/56; D3 calibrated 24/24; capped Rapamycin draws (n = 4) median distinct 2,927, repeated 1,163 (ranges 2,029–3,185 and 904–1,952) | verified | `master_draws.csv` |
+| Nearest-Tahoe-line τ | uncalibrated 0.243, calibrated 0.497 | verified (unchanged from v0.15) | `a12_context_stats.json` (`tau_uncal`, `tau_cal`), `source_table.csv` |
+| Stop ids across `transformers` draws | 22 stops of 50 draws (21/40 in A12, 1/10 in A13), all on id 1 `<eos>`; id 106 never | verified | both `results.jsonl` |
+| Abstract length | **279 words** for Motivation–Conclusion, **300** with the Availability line (whitespace tokens after removing `**`; paragraphs from `## Abstract` to the first `---`); v0.15 was 279 / 300 before the A13 clause, which was paid for by two trims | verified | `paper/scripts/abstract_wordcount.py` → `paper/data/abstract_wordcount.log` (in `run_all.sh`) |
+
+Round-7 fixes re-confirmed present in v0.16: (1) the manuscript contains neither "3,554" nor "3,574" — it quotes 3,534 parsed llama.cpp records and, separately, the `transformers` draw counts; the correct sum, if a total is ever wanted, is 3,534 + 50 = 3,584 (v0.15 note: 3,534 + 40 = 3,574; 3,554 matched nothing); (2) control b (calibrated DepMap SW 900) is compared with D3 24/24, not 6/6 (§3.5 cross-runtime bullets, `a12_context_stats.json` `hf_b_vs_D3`); (3) the abstract word count is 279 (not 303) before and now, as above; (4) "every stop was `<eos>`" is restricted to `transformers` (§2.1).
+
+Figures: unchanged in v0.16. All eight figures show llama.cpp Q8_0 draws only (Fig. 3B pools Q8_0 standard-protocol draws and says so; no figure shows the A12 `transformers` counts), so the A13 point is reported in §3.5 text rather than added to a llama.cpp-only panel. The v0.15 PDFs/PNGs are carried over unchanged.
+
+Data vs public c5d9a91 after the v0.16 `run_all.sh`: see the v0.16 report; new files `data/a13_summary.json` / `.log`.
