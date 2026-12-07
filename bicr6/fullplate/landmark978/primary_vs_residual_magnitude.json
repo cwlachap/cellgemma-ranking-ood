@@ -1,0 +1,74 @@
+{
+  "decoder_full": {
+    "PRIMARY_vs_M1_resid_l2": {
+      "spearman": 0.3837898275539204,
+      "perm_p_two_sided": 4.999750012499375e-05
+    },
+    "PRIMARY_vs_M2_pred_sd": {
+      "spearman": 0.2860174621777393,
+      "perm_p_two_sided": 0.0010999450027498626
+    },
+    "PRIMARY_vs_resid_l2_on_signature_genes": {
+      "spearman": 0.4590116652176914,
+      "perm_p_two_sided": 4.999750012499375e-05
+    },
+    "PRIMARY_vs_SECONDARY": {
+      "spearman": 0.7211148144131876,
+      "perm_p_two_sided": 4.999750012499375e-05
+    },
+    "SECONDARY_vs_M1_resid_l2": {
+      "spearman": 0.13454636091724828,
+      "perm_p_two_sided": 0.1408929553522324
+    },
+    "M1_vs_truth_rev": {
+      "spearman": 0.05057337019907282,
+      "perm_p_two_sided": 0.5882205889705515
+    },
+    "resid_l2_on_signature_genes_vs_truth_rev": {
+      "spearman": 0.18581431743071297,
+      "perm_p_two_sided": 0.04249787510624469
+    },
+    "PRIMARY_vs_truth_rev": {
+      "spearman": 0.20764824961420045,
+      "perm_p_two_sided": 0.02544872756362182
+    },
+    "median_MDG_over_resid_norm_on_signature_genes": 5.195525849756394,
+    "n_signature_genes": 521
+  },
+  "landmark978": {
+    "PRIMARY_vs_M1_resid_l2": {
+      "spearman": 0.23951585807743564,
+      "perm_p_two_sided": 0.00904954752262387
+    },
+    "PRIMARY_vs_M2_pred_sd": {
+      "spearman": 0.14260211278398569,
+      "perm_p_two_sided": 0.12199390030498475
+    },
+    "PRIMARY_vs_resid_l2_on_signature_genes": {
+      "spearman": 0.4788246583869036,
+      "perm_p_two_sided": 4.999750012499375e-05
+    },
+    "PRIMARY_vs_SECONDARY": {
+      "spearman": 0.5594789371354618,
+      "perm_p_two_sided": 4.999750012499375e-05
+    },
+    "SECONDARY_vs_M1_resid_l2": {
+      "spearman": -0.03752850157645891,
+      "perm_p_two_sided": 0.687665616719164
+    },
+    "M1_vs_truth_rev": {
+      "spearman": -0.0495424837196063,
+      "perm_p_two_sided": 0.5910704464776761
+    },
+    "resid_l2_on_signature_genes_vs_truth_rev": {
+      "spearman": -0.07369764955270647,
+      "perm_p_two_sided": 0.42452877356132196
+    },
+    "PRIMARY_vs_truth_rev": {
+      "spearman": 0.02766485145450927,
+      "perm_p_two_sided": 0.7653117344132794
+    },
+    "median_MDG_over_resid_norm_on_signature_genes": 8.73594314296303,
+    "n_signature_genes": 49
+  }
+}

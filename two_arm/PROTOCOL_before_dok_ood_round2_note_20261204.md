@@ -1,0 +1,317 @@
+# PROTOCOL: two-arm CellGemma comparison (pre-registered)
+
+Written 2026-12-04, before any full generation. The only model calls made before this file existed were
+short smoke draws used to measure speed and check output format (see "Pre-registration status" below).
+Nothing in this file was tuned to a comparison result, because no comparison result exists yet.
+
+## Question
+Copeland: "First DOK to the closest thing CellGemma was actually trained on, to establish that they get similar
+results. Then DOK to the patient samples."
+
+- **Arm 1 (anchor):** DOK vs the Tahoe-100M cell line(s) most similar to DOK. Tahoe lines are in CellGemma's drug
+  training distribution. Where Tahoe measured the anchor's drug response, also score the model's anchor
+  prediction against that measured truth. This tests whether the model is accurate in-distribution, which is
+  what makes a DOK-anchor agreement interpretable.
+- **Arm 2 (patients):** DOK vs patient leukoplakia / PVL epithelial pseudobulks.
+
+## Model and settings (fixed)
+- galinilin/cellgemma-e4b-GGUF **Q8_0** only, llama-server `-c 16384`, `n_predict` 8192, stop `<turn|>`.
+- Sampler: temperature 0.7, top_k 64, top_p 0.95, min_p 0.0, order temperature -> top_k -> top_p.
+- **8 draws** per (baseline, drug, dose). Deterministic seeds (formula in `src/run_two_arm.py`).
+- Tahoe decoder vocabulary (19,720 genes). Prompts: existing pipeline's `build_prompt` + turn wrapper, no
+  literal `<bos>`. Mean Global prediction = top 1000 of max(0, control + mean_delta_global.tahoe).
+
+## Baselines
+| id | source | role |
+|---|---|---|
+| DOK_lenadj | GSE324461 uninfected DOK n=3, FPKM x gene_length (~count-like), Tahoe-normalized to 1543, log1p | **primary DOK** |
+| DOK_fpkm | same, raw FPKM ranking | sensitivity |
+| anchor_NCI-H596 | DepMap 24Q2 log2(TPM+1), lung adenosquamous | Arm 1 primary anchor |
+| anchor_SW_900 | DepMap 24Q2, lung squamous | Arm 1 squamous anchor + measured-truth anchor |
+| LP181919_pooled | GSE181919 leukoplakia epithelial, 4 samples, 183 cells, authors' labels | Arm 2 |
+| PVL196296_LesionA/B/C | GSE196296, one PVL, marker-called epithelial (2903 / 3089 / 5047 cells) | Arm 2, per lesion |
+
+DOK flag: the SRA raw reads (about 9.4 GB FASTQ) were not requantified. The deposited matrix is FPKM. The
+length-adjusted version (FPKM x gene_length) approximates counts before the Tahoe normalization. DOK_fpkm is run
+as a sensitivity check only if compute allows.
+Anchor flag: the anchor baselines come from DepMap bulk RNA-seq, which is a proxy for Tahoe's single-cell
+baselines (cross-assay). Both anchor baselines are dominated by mitochondrial genes at the top of the cell
+sentence. This is reported, not corrected.
+
+## Drug panel (14 drugs, Tahoe dose 5.0 uM; from IDEAS.md)
+Celecoxib, Aspirin, Pioglitazone, Rosiglitazone, **Erlotinib (known trial failure, negative control)**, Gefitinib,
+Afatinib, Everolimus, Rapamycin, Imiquimod (hydrochloride), Bexarotene, Retinoic acid, Peretinoin, Pentoxifylline.
+Known-failure labels: erlotinib and celecoxib. Optional dose arm: erlotinib and celecoxib at 0.5 and 0.05 uM.
+SMILES come from Tahoe drug_metadata.
+
+## Representations and metrics
+- Parse each draw into signed genes (+/-GENE), keeping the first occurrence. Signed rank score:
+  sign / log2(rank + 2). Genes not emitted get 0. Draw-aggregate = mean over the 8 draws.
+- **Concordance** between two baselines for the same drug:
+  1. Spearman of signed rank scores over the Tahoe vocabulary.
+  2. Top-100 signed-set overlap (mean over draw pairs).
+  3. Signature-reversal score = -Spearman(predicted score, GSE26549 progression signature direction).
+     Agreement = Spearman across the 14 drugs of the two baselines' reversal scores, plus top-3 drug overlap.
+- **Null (random-drug pairing):** 1000 pairings of drug i in baseline A with drug j != i in baseline B (seed 20261204).
+- **Sampling-noise ceiling:** split-half of the 8 draws (4 vs 4) of the same baseline and drug.
+- **Anchor accuracy vs measured truth:** Tahoe pseudobulk DE for the anchor line, plates pooled by inverse-variance
+  weighting, then residualized: residual_lfc = pooled LFC - mean over the 14-drug panel (same line, same dose).
+  Score = Spearman(predicted signed score, residual_lfc), restricted to the Tahoe vocabulary.
+  - Null: the same prediction vs the measured residuals of the other 13 panel drugs.
+  - Mean-shift baseline: a residual of 0 for every gene. Its Spearman is undefined, so the operational
+    mean-shift comparison is the other-drug null plus top-100 sign agreement vs 0.5.
+
+## Pre-registered success criteria
+**A1. In-distribution accuracy (anchor vs Tahoe measured), 5.0 uM, SW 900 primary:**
+- PASS if the median over 14 drugs of Spearman(pred, measured residual) > the 95th percentile of the other-drug
+  null, AND the median top-100 sign agreement > 0.55.
+- NCI-H596 is reported as secondary only. Its measured DE is underpowered (3-55 treated cells per condition,
+  0 genes at padj < 0.05 for all 14 panel drugs at 5 uM), so it cannot serve as truth.
+
+**A2. Arm 1 concordance (DOK_lenadj vs anchor), per anchor:**
+- PASS if (i) median over drugs of Spearman(DOK, anchor) > 95th percentile of the random-drug null,
+  (ii) that median >= 0.5 x the median split-half ceiling of the two baselines,
+  (iii) the reversal-score rank correlation across the 14 drugs >= 0.5.
+- Interpretation rule: DOK-anchor agreement counts as evidence of reliable DOK predictions only if A1 passes.
+  If A1 fails, agreement means the model gives similar (possibly similarly wrong) outputs, and it is reported that way.
+
+**A3. Arm 2 (DOK vs patient baselines):** same three tests as A2, applied to DOK_lenadj vs LP181919_pooled and vs
+each PVL lesion. Reported per lesion, not pooled across GSE196296 lesions.
+
+**Negative-control check (descriptive):** do erlotinib and celecoxib rank low on reversal in every baseline?
+
+All criteria are evaluated on the 5.0 uM panel. The dose arm is exploratory.
+
+## Run plan
+Full design: 7 baselines x 14 drugs x 8 draws = 784 generations (plus 7 x 4 x 8 = 224 for the optional dose arm).
+Runner: `run_all.bat` / `run_all.sh` (resumable; appends to results/completions.jsonl).
+Analysis: `python src/analyze_two_arm.py` -> results/analysis/*.csv.
+
+## Anchor choice (decided before any comparison run)
+Similarity = Spearman of the DOK profile vs each of the Tahoe 50 lines (DepMap 24Q2 log2(TPM+1)), 18,562 shared genes.
+Top 3 by DOK_lenadj: **NCI-H596** (lung adenosquamous) 0.864; **Panc 03.27** (pancreatic adeno) 0.851; **NCI-H2122** (lung adeno) 0.849.
+Next: SW 900 (lung squamous) 0.848, rank 4. Other squamous/epithelial candidates: KATO III (gastric signet ring) 0.822,
+SNU-1 (gastric adeno) 0.799, C-33 A (cervical squamous) 0.789. Tahoe has no esophageal, skin SCC, oral or head-and-neck line.
+
+**Picked: NCI-H596 (primary anchor) + SW 900 (squamous anchor and measured-truth anchor).**
+- NCI-H596: highest expression similarity, and adenosquamous histology (partly squamous).
+- SW 900: closest pure squamous line, similarity within 0.016 of NCI-H596.
+- Measured truth: both lines have Tahoe pseudobulk DE for all 14 panel drugs at 5.0 uM. NCI-H596 is underpowered
+  (3-55 treated cells per condition; 0 genes at padj < 0.05 for all 14 drugs at 5 uM). SW 900 has 483-3202 treated
+  cells per condition and a median of 1618 genes at padj < 0.05. So **SW 900 is the measured-truth anchor for criterion A1.**
+- Panc 03.27 and NCI-H2122 rank higher than SW 900 on similarity but are not squamous, so they were not picked.
+
+Baseline similarity to DOK (Spearman | top-1000 overlap, vs DOK_lenadj): NCI-H596 0.864 | 0.536; SW 900 0.848 | 0.520;
+LP181919 pooled 0.774 | 0.486; PVL LesionA/B/C 0.831/0.835/0.846. The PVL baselines are about as similar to DOK as the anchors.
+
+## Pre-registration status
+No full generation had been run when this file was written. One earlier 300-token smoke (DOK, Celecoxib 5 uM) produced
+well-formed signed gene tokens. One full-length smoke generation (DOK_lenadj, Celecoxib 5 uM, started 07:07 ET) was still
+running on the box CPU when this file was written. It is for timing and format only and is not part of any comparison.
+
+## Amendment 1 (2026-12-04, after the smoke draw, before any comparison run)
+The box smoke draw (DOK_lenadj, Celecoxib 5.0 uM, seed 11) was capped at n_predict 4096 and **hit that limit**
+(`stop_type = limit`). It emitted 2048 signed gene tokens (1884 unique genes) and had not produced an end token.
+So a full ranked list can run past 4096 tokens, and possibly to the 8192 cap.
+- The runner default stays `n_predict 8192`, as on the model card.
+- The PC smoke (2 generations, `--draws 1 --baselines DOK_lenadj anchor_SW_900 --drugs Celecoxib`) must record
+  `tokens_predicted` and `stop_type`. Those two numbers fix the runtime estimate before the full run is launched.
+- If many draws hit the 8192 cap, that is reported. The metrics use rank-weighted scores, which are dominated by
+  the early ranks, but truncation is still a caveat.
+
+## Amendment 2 (2026-12-04, before any comparison run): measured cell counts and mean-shift definition
+- Tahoe `n_cells_trt` in the DE tables is repeated on every gene row. Per condition, the treated-cell counts are
+  NCI-H596 5-55 and SW 900 483-3202 (5.0 uM). The "3-55" above should read "5-55".
+- Mean-shift baseline: CellGemma's output is already a residual relative to the mean-shift prediction, so a
+  mean-shift predictor corresponds to an all-zero residual. Its Spearman is undefined. The operational tests are
+  therefore (a) the other-drug null and (b) top-100 sign agreement against 0.5.
+
+## Amendment 3 (2026-12-04, after the PC smoke draws, before any comparison run): mitochondrial gene exclusion
+- The MT- exclusion was proposed before the PC smoke completions were analyzed. Disclosure: while implementing it,
+  the unmodified analysis script was run once on the 21 PC smoke completions (7 baselines x Celecoxib, Erlotinib,
+  Pioglitazone, 5.0 uM, 1 draw) to check for crashes. That run wrote pairwise concordance and anchor-accuracy
+  tables before crashing on the empty split-half file, so those numbers existed before this amendment was written.
+  The filter itself is mechanical (drop MT- genes) and was not tuned to them.
+- `src/analyze_two_arm.py` now drops every gene whose symbol starts with `MT-` from scoring, for every baseline:
+  predicted signed-rank scores, top-k signed overlap, reversal scores against `progression_signature.csv`, and the
+  measured Tahoe truth (anchor accuracy, including its other-drug null). The Tahoe vocabulary has 13 MT- genes.
+  Reason: the anchor baselines (DepMap bulk) are dominated by MT- genes at the top of the cell sentence, and the
+  SW 900 predictions put 6-12 MT- genes, almost all `-MT-`, in the first ~25 output tokens.
+- On by default. `--no-exclude-mt` restores the old behaviour for a sensitivity check. Every output table records
+  `mt_excluded`.
+- Ranks are re-numbered over the remaining genes after MT- removal (MT- genes no longer occupy rank slots).
+- Also changed (implementation, not criteria): tokens whose gene is not in the Tahoe decoder vocabulary are now
+  discarded before ranking, as the model card instructs ("Discard tokens that aren't in the gene list"). In the
+  smoke this is < 0.3% of tokens. New parse-QC output `parse_qc.csv` (token counts, duplicates, validity, MT- count,
+  sign-alternation breakdown).
+
+## Smoke-test observations on output format (2026-12-04, PC smoke, 21 completions)
+- All 21 stopped at the 8192-token limit. Each output holds about 4096 signed gene tokens (2 model tokens per
+  signed gene).
+- Normal format is strict +/- interleaving (+G -G +G -G ...), i.e. up- and down-regulated residual genes ranked
+  together. 16 of 21 completions keep this to the end.
+- 5 of 21 lose the interleaving and continue with one sign only (4 all `+`, 1 all `-`), at signed-token positions
+  70 (DOK_lenadj / Celecoxib), 128 (LP181919_pooled / Celecoxib), 642 (LP181919_pooled / Erlotinib),
+  1279 (LP181919_pooled / Pioglitazone) and 2806 (PVL196296_LesionB / Erlotinib). Genes after the breakdown are
+  still valid vocabulary genes and mostly new, but their sign carries no information.
+- No output loops (no periodic repetition). Duplicates are 13-50% of tokens and are re-emissions spread across the
+  output; top-ranked genes rarely reappear.
+
+## Amendment 4 (2026-12-04 12:11 EST, before the full 14-drug Tahoe-control-baseline SW 900 run): Tahoe-control SW 900 baseline and named-genes score
+Approved by Copeland on 2026-12-04. Written before any generation of the 14-drug run with the new baseline.
+
+**Disclosure (results already seen).** Before this amendment was written, these results were known:
+- The SW 900 truth gate with the DepMap baseline (anchor_SW_900, 14 drugs x 4 draws): FAIL. Median Spearman 0.031 vs null 95th percentile 0.094; median top-100 sign agreement 0.643.
+- The prompt-format audit: the prompts match the model card.
+- The 4-drug pilot with the Tahoe-control baseline (Afatinib, Gefitinib, Pioglitazone, Celecoxib; 4 draws each). Named-genes-only Spearman was computed on that pilot after it finished:
+  | drug | A1 all genes, DepMap | A1 all genes, Tahoe-control | named-genes, DepMap | named-genes, Tahoe-control |
+  |---|---|---|---|---|
+  | Afatinib | 0.205 | 0.132 | 0.374 | 0.577 |
+  | Gefitinib | 0.066 | 0.215 | 0.095 | 0.650 |
+  | Pioglitazone | -0.057 | 0.099 | -0.106 | 0.306 |
+  | Celecoxib | 0.004 | -0.001 | 0.007 | -0.009 |
+  Top-100 sign agreement, DepMap -> Tahoe-control: 0.76 -> 0.86, 0.71 -> 0.96, 0.47 -> 0.76, 0.46 -> 0.51. Sign-break draws: 4/16 -> 15/16.
+  The pilot's named-genes numbers used the interleaved-rank score restricted to named genes, not the within-sign rank defined below.
+- The named-genes score and the Tahoe-control baseline were chosen with these pilot numbers in view. The 14-drug run below is the out-of-pilot test: 10 of its 14 drugs were not in the pilot.
+
+**A4.1 Primary truth anchor.** anchor_SW_900_tahoe replaces anchor_SW_900 (DepMap 24Q2) as the primary SW 900 truth anchor for A1.
+- Construction: Tahoe-100M raw counts of DMSO_TF (vehicle) cells with cell_line_id CVCL_1731. Within each plate, cells were split at random into groups of k = 20 (CellGemma report Table M.4; seed 20261204). Raw counts were pooled over all k = 20 groups, restricted to the 19,720 Tahoe genes, scaled to 1,543 and log1p-transformed.
+- Coverage caveat: 8,861 cells from 744 of 3,388 expression shards, because of Hugging Face rate limits. Plates 4 and 5 are fully covered, plate 9 about half; plates 10, 11 and 14 are not covered. A plate-balanced variant correlates 0.996 with this baseline.
+- Source sentence = top 1,000 genes above zero. Mean Global prediction = top 1,000 of max(0, control + mean_delta_global.tahoe), as in the existing pipeline.
+- The DepMap anchor_SW_900 results are kept and reported side by side as the comparator.
+
+**A4.2 Primary score (unchanged A1).** Signed rank score = sign / log2(rank + 2), where rank is the position in the interleaved output. The first occurrence of each gene is kept; non-vocabulary and MT- genes are removed and ranks are re-numbered. Genes not named get 0. Draws are averaged. Spearman vs measured residual_lfc over the Tahoe vocabulary (MT- excluded).
+- PASS if the median over the 14 drugs > the 95th percentile of the mismatched-drug null (all 14 x 13 = 182 pairs: prediction for drug i vs measured residual of drug j != i), AND the median top-100 sign agreement > 0.55.
+
+**A4.3 Secondary score: named-genes-only (Amendment 4).**
+- Parsing follows the model card's parse_genes: the output is split into an up list (+GENE) and a down list (-GENE), each in output order. The first occurrence of a gene within its sign list is kept; non-vocabulary and MT- genes are removed.
+- Within-sign rank score: +1 / log2(r_up + 2) for the r_up-th up gene (0-based), -1 / log2(r_down + 2) for the r_down-th down gene. If a gene appears in both lists, the occurrence that comes first in the output decides the sign, and the other is dropped.
+- Draws are averaged with equal weight (a gene absent from a draw contributes 0 to that draw).
+- Named set for a drug = the genes named (with the decided sign) in at least one of the 4 draws.
+- Named-genes Spearman = Spearman(within-sign score, measured residual_lfc) over the named set only.
+- Null: the same named-genes Spearman for all 14 x 13 = 182 mismatched pairs (prediction for drug i, with its own named set, vs measured residual of drug j != i on that same set).
+- **PASS (secondary) if the median over the 14 drugs of the named-genes Spearman > the 95th percentile of that 182-pair null.** The secondary score cannot overturn the A1 verdict. A pass on the secondary score with an A1 fail is reported as "direction among named genes is informative, overall ranking is not".
+
+**A4.4 Gene-coverage report (descriptive, no pass/fail).** Per baseline and drug:
+- genes named per draw and in the 4-draw union;
+- share of the Tahoe vocabulary (MT- excluded) named;
+- measured significant genes (padj_min < 0.05) named, as a count and a share;
+- share of draws ending on their own (stop_type = eos) vs at the 8192 cap;
+- sign-alternation breakdown (a run of >= 10 same-sign tokens): number of draws affected and the position;
+- named-genes Spearman computed on the alternating prefix only (sensitivity).
+
+**A4.5 Run.** PC, src/run_two_arm_tahoe_baseline.py, --baselines anchor_SW_900_tahoe, 14 panel drugs, 5.0 uM, 4 draws, n_predict 8192, appended to results\completions_sw900_tahoe_baseline.jsonl. The 16 pilot generations are reused, not regenerated (same prompts, seeds and settings). 40 new generations.
+**A4.6 Known-failure check (descriptive).** Celecoxib and erlotinib are compared with the other 12 drugs on both scores, top-100 sign agreement and coverage.
+
+## Amendment 5 (2026-12-04 14:11 EST, approved by Copeland; written BEFORE building the exact truth): primary truth switches to CellGemma's own scale
+
+**A5.0 Disclosure (not blind).** Before this amendment was written, the pipeline audit (/workspace/clinical-cellgemma/pipeline_audit/REPORT.md) rescored the existing SW 900 Tahoe-baseline completions against an APPROXIMATE conversion of the Tahoe DESeq2 log2FC to their log1p-LFC scale (x_pert ~= log1p(DMSO_fraction x 2^log2FC x 1543)). That approximate rescore gave median Pearson Δ: mean-shift prior (MDG) 0.323, CellGemma 0.421, with CellGemma above MDG for 9/14 drugs. The Amendment 5 gate below is therefore CONFIRMATORY on the exact cell-level truth, not blind. The criteria were not changed after seeing those approximate numbers; they are the ones suggested in the brief.
+
+**A5.1 Primary truth (replaces the Tahoe DESeq2 log2FC truth as primary; the DESeq2 truth is kept as a secondary/descriptive comparison).**
+- Source: Tahoe-100M expression_data raw counts, SW 900 (cell_line_id CVCL_1731), 14 panel drugs at 5.0 uM, and DMSO_TF controls from the SAME plate(s) as each treated condition (plate-matched).
+- Pseudobulk (report M.2.2, Table M.4, Tahoe: k = 20): within each (plate, condition), cells are partitioned into non-overlapping micro-pseudobulks of 20 cells (balanced k-means in 50-PC space via linear-sum assignment if feasible; otherwise random within (plate, condition), with a random-vs-clustered sensitivity check). Raw counts are summed within each pseudobulk, scaled to total 1,543, then natural log1p.
+- Truth effect vector: delta_truth = mean over treated pseudobulks of log1p(.) - mean over plate-matched DMSO pseudobulks of log1p(.). When a drug is on more than one plate at 5.0 uM, compute per plate and average plates with equal weight (sensitivity: weight by number of pseudobulks).
+- Gene set: all measured genes of the Tahoe decoder vocabulary (19,720), no HVG filtering.
+
+**A5.2 Metrics (report M.3.3.2).**
+- **Pearson Δ (primary)** = Pearson(delta_pred, delta_truth) over all measured genes, where delta_pred = decoder predicted expression - control = MDG + decoder residual (the card's predicted_lfc).
+- DE Spearman LFC = Spearman(delta_pred, delta_truth) over ground-truth significant DEGs.
+- Direction match = fraction of ground-truth significant DEGs with sign(delta_pred) = sign(delta_truth).
+- Overlap@100 = Jaccard of the predicted top-100 genes by |delta_pred| and the ground-truth significant DEGs.
+- Significant DEGs: Wilcoxon rank-sum on the k=20 pseudobulks (treated vs plate-matched DMSO), Benjamini-Hochberg FDR < 0.05.
+- Predictions: existing completions only (56 SW 900 Tahoe-baseline + the DepMap-baseline SW 900 completions), released Tahoe decoder, draws averaged. No new generation.
+
+**A5.3 Null and noise ceiling.**
+- Mismatched-drug null: Pearson Δ of prediction for drug i vs exact truth of drug j != i (14 x 13 = 182 pairs), per baseline; report its 95th percentile.
+- Noise ceiling: cell-level split-half per drug. Treated cells and plate-matched DMSO cells are each split into two random halves; truth_A and truth_B are built exactly as in A5.1; ceiling = Pearson(delta_A, delta_B), averaged over repeated splits, with Spearman-Brown correction to full size reported alongside.
+
+**A5.4 Pre-registered pass criteria (primary baseline: SW 900 Tahoe-control baseline).** PASS only if all three hold:
+1. median over the 14 drugs of CellGemma Pearson Δ > median over the 14 drugs of the MDG-only Pearson Δ;
+2. median over the 14 drugs of CellGemma Pearson Δ > the mismatched-drug null p95;
+3. CellGemma Pearson Δ > MDG-only Pearson Δ for at least 9 of 14 drugs (one-sided sign test reported).
+The DepMap-baseline completions are scored the same way and reported, but do not decide the gate. DE Spearman, direction match and Overlap@100 are reported with their own MDG and null comparisons, descriptively.
+
+## Amendment 6 (2026-12-04 15:29 EST, approved by Copeland): exact-truth scale, second truth line, 32-draw design, and a pre-registered reproduction gate
+
+**A6.0 Disclosure (not blind).** This amendment is written after all of the following were already known. None of the criteria below is blind to them.
+
+- The Amendment 5 exact SW 900 truth was built and scored (exact_truth/REPORT.md, about 14:50 EST). On the primary setup (balanced k-means k = 20 pseudobulks, equal-weight plate averaging, all 19,720 genes, SW 900 Tahoe-control baseline, existing 4-draw completions averaged) the median Pearson Δ was **0.457 for CellGemma** and **0.382 for the mean-shift prior (MDG)**, and CellGemma beat MDG on 9/14 drugs. The Amendment 5 gate **FAILED**, on criterion 2 only: median CellGemma Pearson Δ 0.457 is not above the pair-level mismatched-drug null p95 **0.523**. Criteria 1 and 3 passed.
+- The cause recorded for that failure, descriptive and post hoc: the 14 exact-truth drug vectors overlap each other. Truth–truth cross-drug Pearson (182 ordered pairs, diagonal excluded): **median 0.224, p95 0.625**; Bexarotene–Pioglitazone **0.79**, Gefitinib–Pioglitazone 0.70, Imiquimod–Pioglitazone 0.67. A separate drug-label permutation null of the matched median (20,000 re-pairings) had p95 0.368, and the matched median 0.457 exceeded it (p < 0.0001). That permutation result was labeled descriptive and was not a gate. It does not reverse the Amendment 5 failure.
+- The DOK readiness checks (dok_readiness/REPORT.md) and the uninserted draft dok_readiness/AMENDMENT_6_DRAFT.md. That draft's own disclosure says the Amendment 5 exact-truth result had not been read when the draft was written. This amendment has read it. The draft was a proposal for DOK and patient concordance; it is updated here and is not itself the protocol text.
+- The anchor re-rank against corrected DOK (dok_readiness/ANCHOR_RERANK.md). DepMap 24Q2 shared-gene Spearman vs DOK_lenadj_corr: NCI-H596 0.863, Panc 03.27 0.851, NCI-H2122 0.848, SW 900 0.848 (rank 4), Hs 766T 0.847 (rank 5). Tahoe DMSO vs DOK_lenadj_corr: SW 900 rank 34/50, Spearman 0.740, top-50 overlap 8%. The best Tahoe-DMSO line, SW1417, is only 0.789. No official Tahoe line is a close transcriptional proxy for DOK. Hs 766T is the well-powered line whose keratin program resembles DOK; it is pancreatic adenocarcinoma, not squamous.
+- The survey of the other CellGemma fine-tuning sets (ANCHOR_RERANK.md section 8). L1000 cell info contains one HNSCC line, BICR6 (hypopharynx), but its per-line compound/dose coverage is unconfirmed, it is absent from the Phase I cell-info table, and L1000 is bulk and needs the `l1000` decoder. EmeraldBay's 52 lines and SciPlex 3 (A549, K562, MCF7) contain no oral / HNSCC / esophageal-squamous / keratinocyte line. TISCH2 has HNSCC/OSCC patient cohorts, mostly annotated treatment-naive, and the model card does not say whether they were in CellGemma's fine-tuning split. None of these is a usable oral drug-screen truth line.
+- The existing SW 900 Tahoe-control completions are **4 draws** per drug (56 completions, 14 drugs, 5.0 uM). The 0.457 / 0.382 figures are those 4-draw averages. No 32-draw completion set exists for this panel.
+- No new generation has been run for this amendment. The reproduction in A6.4 has not been run at the time this text is appended; its verdict is recorded separately after the frozen scorer is run, and it is not part of this pre-registration text.
+
+**A6.1 Primary truth scale (locks Amendment 5).** The primary measured truth is the CellGemma-scale effect: log1p of depth-1,543 k = 20 pseudobulks, mean over treated pseudobulks minus mean over plate-matched DMSO pseudobulks, equal-weight across plates, all 19,720 Tahoe decoder genes. It is **not** Tahoe DESeq2 log2FC. DESeq2 log2FC stays a secondary descriptive comparison only. The prediction used for Pearson Δ is the Amendment 5 reconstruction: `decoder_np.reconstruct`, delta_pred = MDG + decoder residual, draws decoded one by one and averaged. The card-clipped form used in dok_readiness/scoring/score_dok_arms.py (delta = max(0, control + MDG) − control + residual) is a different prediction. It is not the reproduction target. On the SW 900 Tahoe-control profile, 897 genes have control + MDG < 0, and that clip moves the MDG median from 0.382 to 0.383 at 3 decimal places.
+
+**A6.2 Truth lines.**
+- **Primary truth line: SW 900**, Tahoe-control baseline. It remains the technical gate. It is not a close stand-in for DOK.
+- **Second truth line: Hs 766T**, keratin-aware. Same 14-drug panel, same 5.0 uM, same exact-truth scale, once an exact-truth table exists for it. A compound that scores on one line and not the other is reported as a disagreement, not used to drop either line.
+- **Do not treat the SW 900 Tahoe-control profile as a stand-in for DOK_lenadj_corr.** Corrected DOK vs that SW 900 Tahoe-control profile is Spearman 0.739 with low top-50 overlap (the re-rank's Tahoe-DMSO figure for SW 900 is 0.740 / 8%). DOK_lenadj_corr is the primary DOK baseline: GSE324461 uninfected N1–N3, FPKM × exon-union gene length, Ensembl-mapped to Tahoe gene_metadata symbols.
+- No other CellGemma fine-tuning set supplies a usable oral drug-screen truth line (A6.0). BICR6 is not adopted.
+
+**A6.3 Draws (future predictions only).** Future predictions use **32 draws** per (baseline, drug, dose), matching the AmeloScreen high-N precedent (cellgemma-screen/docs/GATES.md, gating_n_samples = 32 and bootstrap over the 32 draws; PILOT_RUNBOOK.md section 11a, 32-draw separate cache). Draws are decoded one by one; the prediction is the mean over draws.
+- **Bootstrap over draws:** resample the draws of a (baseline, drug) with replacement, recompute the draw-averaged prediction and its scores, and report the bootstrap distribution (seed 20261204). This is a sampling-noise description, not a substitute for the drug-null tests.
+- **Saturation:** on the same 32-draw set, score nested prefixes of **8, 16, and 32** draws (the first 8, first 16, and all 32, by draw index) and report whether the median scores and the drug ranking have stabilized. The existing 4-draw SW 900 set cannot support this saturation check.
+- The reproduction step (A6.4) does **not** generate 32 draws. It rescores the existing 4-draw completions, because those are the completions behind 0.457 / 0.382.
+
+**A6.4 Pre-registered reproduction gate, before any new generation.**
+(a) The frozen scoring path must reproduce, on the original 14 SW 900 drugs, 5.0 uM, SW 900 Tahoe-control baseline, existing 4-draw completions, exact k-means / equal-plate truth:
+- median CellGemma Pearson Δ = **0.457**
+- median MDG Pearson Δ = **0.382**
+Tolerance: each median, rounded to 3 decimal places, must equal the published value. Equivalently, the absolute difference from the published 3-decimal value must be at most 0.0005. If either median fails, the run **stops**. No fresh SW 900 panel generation, no Hs 766T panel generation, and no DOK or patient arm is started.
+
+**A6.5 Pre-registered success criteria for later work (not evaluated by the reproduction step).** These are prospective. They do not rewrite Amendment 5.
+A later SW 900 (and, separately, Hs 766T) evaluation is a clinical success only if all of the following hold, on the exact-truth scale of A6.1:
+1. **Reversal ranking.** Reversal score = −Spearman(vector, GSE26549 progression signature), signature genes restricted to the Tahoe vocabulary. The ranking agreement is the Spearman, across the 14 drugs, between the CellGemma reversal scores and the exact-truth reversal scores. CellGemma's ranking agreement must be positive and must exceed both the MDG prior's ranking agreement and the shuffled-drug null of that agreement (below).
+2. **Beat both the mean-shift prior and a shuffled-drug null.** Median over the 14 drugs of CellGemma Pearson Δ > median over the 14 drugs of the MDG Pearson Δ, **and** that same CellGemma median > the 95th percentile of a drug-label permutation null (permute the 14 drug labels of the truths relative to the predictions; 20,000 permutations; seed 20261204; statistic = median of the 14 matched Pearson Δ values). The shuffled-drug null is this permutation null. It is not the Amendment 5 pair-level mismatched-drug null.
+3. **Known-failure drugs land low.** On the CellGemma reversal ranking of the 14 drugs (rank 1 = strongest reversal of the progression signature), both **erlotinib** and **celecoxib** are in the lower half, i.e. rank 8 or worse.
+4. **Class-level, not close-analogue, scoring.** Drug-identification credit is reported at class level as well as at exact-drug level. Classes, from the panel notes: COX (Celecoxib, Aspirin); PPAR-gamma (Pioglitazone, Rosiglitazone); EGFR/ERBB (Erlotinib, Gefitinib, Afatinib); mTOR (Everolimus, Rapamycin); retinoid/RXR/RAR (Bexarotene, Retinoic acid, Peretinoin); TLR7 (Imiquimod); PDE (Pentoxifylline). A prediction's top-ranked exact-truth vector is a class-level hit if that truth belongs to the same class as the predicted drug, even when it is a close analogue rather than the identical drug. Exact-drug top-1 rate is still reported. Class-level credit is not used to overturn the Amendment 5 failure.
+
+**A6.6 Amendment 5 null failure stands.** Amendment 5 criterion 2 failed: median CellGemma Pearson Δ 0.457 vs pair-level mismatched-drug null p95 0.523. That pair-level null is inflated by real cross-drug overlap among the exact truths (median 0.224, p95 0.625, Bexarotene–Pioglitazone 0.79). This amendment does **not** relax, replace, or retroactively pass Amendment 5. The shuffled-drug permutation null in A6.5 is a new prospective criterion for later runs. The previously reported permutation result (matched median 0.457 vs permutation p95 0.368) remains descriptive and post hoc.
+
+**A6.7 DOK and patient arms (from the draft, updated).** Primary DOK baseline: **DOK_lenadj_corr**. Patient baselines: LP181919_pooled_corr and PVL196296_LesionA/B/C_corr, reported per lesion. Anchor for concordance: anchor_SW_900_tahoe, existing completions, not a DOK substitute. Representations follow the draft: decoded predicted delta, decoder residual, signed-rank score; MT- excluded from DOK/patient concordance scoring (Amendment 3). Because the shared mean-shift component inflates full-delta agreement, decoder-residual concordance stays a co-primary for those arms, as the draft proposed. The draft gate that DOK arms run only if Amendment 5 passes is **not met**: Amendment 5 failed. This amendment does not authorize DOK or patient generation. Those arms wait for (i) a pass of the reproduction gate A6.4 and (ii) a separate approval from Copeland.
+
+**A6.8 What this amendment starts.** Only the reproduction check A6.4, on the box, using existing completions and the frozen exact truth. No new generation. Stop after the reproduction verdict.
+
+
+## Exploratory DOK readiness note (2026-12-04 15:43 EST, approved by Copeland)
+
+**Label: EXPLORATORY, readiness-only.** This note is written before any generation for this short DOK test. The run is not confirmatory. It is excluded from Amendment 6's pre-registered decisions (A6.4 reproduction gate, already PASS; A6.5 later success criteria). It does not start the full 32-draw DOK run, the SW 900 / Hs 766T panel, or the patient arms. A6.7 said DOK generation waited for a separate approval; Copeland's request "Run a short DOK test..." is that approval, and only for this short exploratory test.
+
+**What was already known when this note was written.** Amendment 6 (above) and the reproduction verdict PASS (amendment6_repro/REPRODUCTION_VERDICT.md, 15:30 EST): median CellGemma Pearson Δ 0.45665 (0.457) and median MDG Pearson Δ 0.38224 (0.382). Prior PC smoke draws on DOK/patient baselines ran to the 8,192-token cap (~96.5 s/draw, ~85 tok/s). The SW 900 exact-truth reversal ranking below was computed on the box before this note, from exact_truth/exact_truth_vectors.npz, and is used only to choose the drug subset.
+
+**Design, fixed before generation.**
+- Baseline: DOK_lenadj_corr only (dok_readiness/prompts/prompts_DOK_lenadj_corr.jsonl; control dok_readiness/baselines/control_DOK_lenadj_corr.json). Dose: 5.0 uM.
+- Drugs (8): Celecoxib, Erlotinib (failed chemoprevention trials; expected low), Afatinib, Rapamycin (top two SW 900 exact-truth reversal scores: +0.150, +0.138), Retinoic acid (retinoid), Rosiglitazone (PPAR-gamma), Gefitinib (EGFR; lowest SW 900 exact-truth reversal, -0.126), Everolimus (mTOR).
+- Draws: 4 per drug (draws 0–3), 32 generations total for the preliminary set. The 1-draw smoke test is draw 0 of one of these drugs and counts toward the 4. Speed-test generations, if they are valid draws of these drugs with the recorded seeds, also count toward the 4. No draws beyond 4.
+- Sampler: temperature 0.7, top_k 64, top_p 0.95, min_p 0.0, samplers [temperature, top_k, top_p], stop `<turn|>`, n_predict 8192. Seed = 100000 * BASELINE_ORDER.index(baseline) + 100 * int(prompt_sha[:4], 16) % 1000 + draw, as in dok_readiness/runner/run_two_arm_dok.py (DOK_lenadj_corr index 10).
+- Parallelism: compare 1, 2 and 4 server slots. Restart llama-server only if a different slot count is required, using the same model and flags otherwise, with -c scaled so each slot keeps at least 8192 + prompt tokens. The server found running is PID 21892, `--parallel 1 -c 16384`.
+
+**Scoring, fixed before generation.**
+- Decoder: frozen decoder_np.reconstruct from amendment6_repro (sha256 of decoder_np.py 6daa2bdb…8167, weights 237837ba…a1ce). Residual = the decoder residual returned as the first value of reconstruct; full predicted delta = MDG + residual. The card-clipped score_dok_arms.py reconstruction is not used as the primary.
+- Primary exploratory score: reversal of the decoder residual, −Spearman(residual, GSE26549 progression signature), signature genes restricted to the Tahoe vocabulary, MT- genes excluded (Amendment 3). Rank 1 = strongest reversal.
+- Comparisons: (i) the mean-shift prior MDG, whose reversal is a single drug-invariant number, and the full delta MDG + residual; (ii) a shuffled-drug null: permute the 8 drug labels of the DOK residual-reversal scores against the SW 900 exact-truth reversal scores on the same 8 drugs (20,000 permutations, seed 20261204) and compare the observed cross-drug Spearman. This null is descriptive for this exploratory subset. It is not an Amendment 6 decision.
+- Uncertainty: bootstrap over the 4 draws (resample draws with replacement, seed 20261204) and report the spread of each drug's reversal and of its rank. Four draws is underpowered; ranks will be described as preliminary.
+
+## Exploratory DOK baseline-fix note (2026-12-04 17:12 EST, Copeland: "Stop current test. Fix it and rerun" / "fix it")
+
+**Label: EXPLORATORY, readiness-only. Excluded from all Amendment 6 decisions (A6.4, A6.5).** The full 32-draw DOK run, the SW 900 / Hs 766T panel, and the patient arms are not started. Backup before this append: PROTOCOL_before_dok_fix_note_20261204.md. Working files: dok_fix/.
+
+**OOD finding.** The prelim on DOK_lenadj_corr was stopped: 31/32 draws ran to the 8,192-token cap (median 4,096 signed genes, ~1,063 duplicates), so its ranking is invalid. The prompt format and tokenization were identical to the working SW 900 Tahoe baseline. The cause is in the `Source:` gene list, not the Mean Global list (splice test). External bulk profiles (DOK FPKM×length, DepMap TPM) carry a platform distortion against Tahoe single-cell pseudobulks that correlates with gene length (rho 0.53; ribosomal and MT genes are over-ranked). Correcting it with a Tahoe/DepMap per-gene platform factor (median over 47 lines) restored EOS for SW 900 DepMap (control confirmed). It did **not** restore EOS for any DOK-only variant tried (full or partial factor, MT kept, consensus weighting, shrinkage toward the Tahoe median, a GSE224317 counts profile, raw or corrected). Across 22 Source variants, EOS appeared only when the Source was recognisable as one specific Tahoe training line (nearest-line Kendall ≥0.43, clearly ahead of the second-nearest). Every DOK-only Source was ≤0.40 with no unique nearest line. Ribosome count, MT share and gene length were not sufficient. Interpretation: CellGemma does not terminate reliably for a cell identity outside its Tahoe training lines. DOK is out of distribution for the model, and part of the distortion comes from the external-bulk platform.
+
+**Workaround used for this rerun (not a DOK-only baseline).** DOK_tahoecal_SW900hybrid_w0.5 = 0.5 × DOK_lenadj_corr_tahoecal + 0.5 × anchor_SW_900_tahoe, in linear depth-1543 space, then log1p. It is keratin-led (EGFR, KRT17 #2, KRT14 #8, KRT6A #13, KRT5 #14) with MT share 0.56%, and it is half SW 900 by construction. Rerun: same 8 drugs, 5.0 uM, draws 0–3, seed index 28, 4 slots, scored with a copy of the frozen score_prelim.py (only the paths and baseline filter changed). Result: 24/32 EOS. All 8 caps are Erlotinib and Gefitinib (Erlotinib also capped 4/4 on pure anchor_SW_900_tahoe). Its ranking is exploratory, underpowered at 4 draws, contaminated by SW 900 identity, and must not be read as a DOK result.
+
+## Exploratory OOD-mitigation note: sampling and scorer changes (2026-12-04 17:46 EST, Copeland: "Try to find one")
+
+**Label: EXPLORATORY. These tests change the validated sampling harness or the scorer, and they are excluded from all Amendment 6 decisions and from any confirmatory DOK or patient analysis.** Written before any of the tests below run. Backup: PROTOCOL_before_dok_ood_sampling_note_20261204.md. No full 32-draw panel and no SW 900 / Hs 766T Amendment 6 panel is started. Work folder: dok_fix/ (scripts) and dok_ood_research/ (sources).
+
+Already run before this note, with no sampling change (prompt text only, validated sampler): technical-report prompt variants on DOK_lenadj_corr_tahoecal (Cell name/Cell line description metadata, the unconditioned no-prior regime, the alternate Mean Global instruction wording, and an L1000 prior).
+
+Planned tests (a few draws on 2–3 drugs each; judged on stop=eos rate, signed-gene count, duplicates vs the SW 900 Tahoe reference):
+1. **No-repeat constraint (sampling change):** generation in chunks, with every gene token already emitted banned through llama.cpp `logit_bias` for the rest of the draw. Temperature, top_k, top_p, stop and seed scheme are otherwise unchanged.
+2. **DRY repetition sampler (sampling change):** llama.cpp DRY (`dry_multiplier`, `dry_base`, `dry_allowed_length`) added to the validated sampler. Plain presence/frequency penalties are not used: output tokenizes as a separate sign token plus a gene token, so those penalties would hit the sign tokens and push the model toward stopping artificially.
+3. **Truncated-output scoring (scorer change):** score only the first N first-mention signed genes (e.g. N = 50–400) of each draw with the frozen decoder, applied offline to existing completions. This is equivalent to a shorter max length with the same seed.
+
+Any result from these tests is a feasibility signal only. If one is adopted later, it needs its own pre-registered amendment with an SW 900 Tahoe in-distribution check under the same change.

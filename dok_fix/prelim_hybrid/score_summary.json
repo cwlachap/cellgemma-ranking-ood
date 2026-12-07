@@ -1,0 +1,14 @@
+{
+  "n_completions": 32,
+  "n_signature_genes_nonMT": 768,
+  "mdg_reversal": 0.08386155733203388,
+  "observed_spearman_dok_residual_vs_sw900_truth": -0.5714285714285715,
+  "shuffled_drug_null_p95": 0.6190476190476191,
+  "shuffled_drug_null_frac_ge_observed": 0.936,
+  "observed_spearman_dok_full_delta_vs_sw900_truth": -0.6666666666666669,
+  "shuffled_drug_null_full_p95": 0.6190476190476191,
+  "shuffled_drug_null_full_frac_ge_observed": 0.96515,
+  "n_perm": 20000,
+  "n_boot": 2000,
+  "seed": 20261204
+}

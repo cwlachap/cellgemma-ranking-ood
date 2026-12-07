@@ -1,0 +1,982 @@
+{
+ "n_draws_total_unique": 3484,
+ "n_draws_standard": 3457,
+ "E1": {
+  "sw900": {
+   "eos": 6,
+   "n": 6,
+   "rate": 1.0,
+   "ci95": [
+    0.61,
+    1.0
+   ]
+  },
+  "tissue_all": {
+   "eos": 1,
+   "n": 42,
+   "rate": 0.0238,
+   "ci95": [
+    0.004,
+    0.123
+   ]
+  },
+  "oral": {
+   "eos": 1,
+   "n": 24,
+   "rate": 0.0417,
+   "ci95": [
+    0.007,
+    0.202
+   ]
+  },
+  "nonoral": {
+   "eos": 0,
+   "n": 18,
+   "rate": 0.0,
+   "ci95": [
+    0,
+    0.176
+   ]
+  },
+  "per_profile": {
+   "GSE211630_normal_epi": {
+    "eos": 1,
+    "n": 6,
+    "rate": 0.1667,
+    "ci95": [
+     0.03,
+     0.564
+    ]
+   },
+   "SW900_tahoe": {
+    "eos": 6,
+    "n": 6,
+    "rate": 1.0,
+    "ci95": [
+     0.61,
+     1.0
+    ]
+   },
+   "TS_lung_AT2": {
+    "eos": 0,
+    "n": 6,
+    "rate": 0.0,
+    "ci95": [
+     0,
+     0.39
+    ]
+   },
+   "TS_lung_basal": {
+    "eos": 0,
+    "n": 6,
+    "rate": 0.0,
+    "ci95": [
+     0,
+     0.39
+    ]
+   },
+   "TS_tongue_basal": {
+    "eos": 0,
+    "n": 6,
+    "rate": 0.0,
+    "ci95": [
+     0,
+     0.39
+    ]
+   },
+   "TS_tongue_squamous": {
+    "eos": 0,
+    "n": 6,
+    "rate": 0.0,
+    "ci95": [
+     0,
+     0.39
+    ]
+   },
+   "gingiva_keratinocyte_normal": {
+    "eos": 0,
+    "n": 6,
+    "rate": 0.0,
+    "ci95": [
+     0,
+     0.39
+    ]
+   },
+   "skin_epidermis_keratinocyte": {
+    "eos": 0,
+    "n": 6,
+    "rate": 0.0,
+    "ci95": [
+     0,
+     0.39
+    ]
+   }
+  },
+  "fisher_sw900_vs_tissue": 5.70426855305198e-07,
+  "fisher_oral_vs_nonoral": 1.0,
+  "tissue_cap_tokens_median": 8192.0,
+  "tissue_cap_dup_gene_median": 1153.0,
+  "tissue_cap_dup_gene_range": [
+   699,
+   1411
+  ],
+  "tissue_cap_signed_median": 4095.0,
+  "sw900_tokens_median": 673.0,
+  "sw900_signed_median": 336.0,
+  "sw900_dup_gene_median": 3.5,
+  "sw900_dup_gene_max": 14,
+  "tissue_eos_draws": [
+   {
+    "baseline": "GSE211630_normal_epi",
+    "drug": "Celecoxib",
+    "draw": "0",
+    "tokens": 533,
+    "signed": 266,
+    "dup_gene": 1
+   }
+  ]
+ },
+ "E3": {
+  "n_total": 43,
+  "planned": 102,
+  "sw900": {
+   "eos": 4,
+   "n": 4,
+   "rate": 1.0,
+   "ci95": [
+    0.51,
+    1
+   ]
+  },
+  "oral_all": {
+   "eos": 1,
+   "n": 31,
+   "rate": 0.0323,
+   "ci95": [
+    0.006,
+    0.162
+   ]
+  },
+  "skin_all": {
+   "eos": 3,
+   "n": 8,
+   "rate": 0.375,
+   "ci95": [
+    0.137,
+    0.694
+   ]
+  },
+  "by_group_variant": {
+   "SW900|control": {
+    "eos": 4,
+    "n": 4,
+    "rate": 1.0,
+    "ci95": [
+     0.51,
+     1
+    ]
+   },
+   "oral|a_ribo_removed": {
+    "eos": 0,
+    "n": 8,
+    "rate": 0.0,
+    "ci95": [
+     0,
+     0.324
+    ]
+   },
+   "oral|b_MT_removed": {
+    "eos": 1,
+    "n": 8,
+    "rate": 0.125,
+    "ci95": [
+     0.022,
+     0.471
+    ]
+   },
+   "oral|c_both_removed": {
+    "eos": 0,
+    "n": 8,
+    "rate": 0.0,
+    "ci95": [
+     0,
+     0.324
+    ]
+   },
+   "oral|d_downweighted": {
+    "eos": 0,
+    "n": 7,
+    "rate": 0.0,
+    "ci95": [
+     0,
+     0.354
+    ]
+   },
+   "skin|a_ribo_removed": {
+    "eos": 2,
+    "n": 2,
+    "rate": 1.0,
+    "ci95": [
+     0.342,
+     1
+    ]
+   },
+   "skin|b_MT_removed": {
+    "eos": 1,
+    "n": 2,
+    "rate": 0.5,
+    "ci95": [
+     0.095,
+     0.905
+    ]
+   },
+   "skin|c_both_removed": {
+    "eos": 0,
+    "n": 2,
+    "rate": 0.0,
+    "ci95": [
+     0,
+     0.658
+    ]
+   },
+   "skin|d_downweighted": {
+    "eos": 0,
+    "n": 2,
+    "rate": 0.0,
+    "ci95": [
+     0,
+     0.658
+    ]
+   }
+  },
+  "tissue_eos_draws": [
+   {
+    "baseline": "skin_epidermis_keratinocyte__a_ribo_removed",
+    "drug": "Rapamycin",
+    "draw": "0",
+    "tokens": 521,
+    "signed": 260,
+    "dup_gene": 1
+   },
+   {
+    "baseline": "skin_epidermis_keratinocyte__a_ribo_removed",
+    "drug": "Celecoxib",
+    "draw": "0",
+    "tokens": 6454,
+    "signed": 3224,
+    "dup_gene": 349
+   },
+   {
+    "baseline": "skin_epidermis_keratinocyte__b_MT_removed",
+    "drug": "Rapamycin",
+    "draw": "0",
+    "tokens": 217,
+    "signed": 108,
+    "dup_gene": 0
+   },
+   {
+    "baseline": "TS_tongue_basal__b_MT_removed",
+    "drug": "Rapamycin",
+    "draw": "1",
+    "tokens": 571,
+    "signed": 285,
+    "dup_gene": 1
+   }
+  ],
+  "fisher_oral_depleted_vs_sw900": 9.549274255156608e-05,
+  "tissue_all": {
+   "eos": 4,
+   "n": 39,
+   "rate": 0.1026,
+   "ci95": [
+    0.041,
+    0.236
+   ]
+  }
+ },
+ "E4": {
+  "transformed_all": {
+   "eos": 7,
+   "n": 120,
+   "rate": 0.0583,
+   "ci95": [
+    0.029,
+    0.116
+   ]
+  },
+  "originals_same4": {
+   "eos": 0,
+   "n": 24,
+   "rate": 0.0,
+   "ci95": [
+    0,
+    0.138
+   ]
+  },
+  "fisher_transformed_vs_orig": 0.600944520216774,
+  "anchors": {
+   "SW900_k20single": {
+    "eos": 6,
+    "n": 6,
+    "rate": 1.0,
+    "ci95": [
+     0.61,
+     1.0
+    ]
+   },
+   "anchor_SW_900_tahoe": {
+    "eos": 6,
+    "n": 6,
+    "rate": 1.0,
+    "ci95": [
+     0.61,
+     1.0
+    ]
+   }
+  },
+  "by_variant": {
+   "combo": {
+    "eos": 1,
+    "n": 24,
+    "rate": 0.0417,
+    "ci95": [
+     0.007,
+     0.202
+    ],
+    "fisher_vs_orig": 1.0
+   },
+   "pb_k10": {
+    "eos": 0,
+    "n": 24,
+    "rate": 0.0,
+    "ci95": [
+     0,
+     0.138
+    ],
+    "fisher_vs_orig": 1.0
+   },
+   "pb_k50": {
+    "eos": 4,
+    "n": 24,
+    "rate": 0.1667,
+    "ci95": [
+     0.067,
+     0.359
+    ],
+    "fisher_vs_orig": 0.10921985815602836
+   },
+   "renorm_curve": {
+    "eos": 1,
+    "n": 24,
+    "rate": 0.0417,
+    "ci95": [
+     0.007,
+     0.202
+    ],
+    "fisher_vs_orig": 1.0
+   },
+   "requant_len": {
+    "eos": 1,
+    "n": 24,
+    "rate": 0.0417,
+    "ci95": [
+     0.007,
+     0.202
+    ],
+    "fisher_vs_orig": 1.0
+   }
+  },
+  "by_profile": {
+   "TS_tongue_basal": {
+    "eos": 0,
+    "n": 30,
+    "rate": 0.0,
+    "ci95": [
+     0,
+     0.114
+    ]
+   },
+   "TS_tongue_squamous": {
+    "eos": 0,
+    "n": 30,
+    "rate": 0.0,
+    "ci95": [
+     0,
+     0.114
+    ]
+   },
+   "gingiva_keratinocyte_normal": {
+    "eos": 1,
+    "n": 30,
+    "rate": 0.0333,
+    "ci95": [
+     0.006,
+     0.167
+    ]
+   },
+   "skin_epidermis_keratinocyte": {
+    "eos": 6,
+    "n": 30,
+    "rate": 0.2,
+    "ci95": [
+     0.095,
+     0.373
+    ]
+   }
+  },
+  "eos_draws": [
+   {
+    "baseline": "skin_epidermis_keratinocyte__pb_k50",
+    "drug": "Rapamycin",
+    "draw": "0",
+    "tokens": 4410,
+    "signed": 2204,
+    "dup_gene": 306
+   },
+   {
+    "baseline": "skin_epidermis_keratinocyte__pb_k50",
+    "drug": "Celecoxib",
+    "draw": "0",
+    "tokens": 5189,
+    "signed": 2594,
+    "dup_gene": 520
+   },
+   {
+    "baseline": "skin_epidermis_keratinocyte__requant_len",
+    "drug": "Rapamycin",
+    "draw": "0",
+    "tokens": 11,
+    "signed": 5,
+    "dup_gene": 0
+   },
+   {
+    "baseline": "skin_epidermis_keratinocyte__renorm_curve",
+    "drug": "Rapamycin",
+    "draw": "0",
+    "tokens": 291,
+    "signed": 145,
+    "dup_gene": 3
+   },
+   {
+    "baseline": "gingiva_keratinocyte_normal__pb_k50",
+    "drug": "Rapamycin",
+    "draw": "1",
+    "tokens": 1183,
+    "signed": 591,
+    "dup_gene": 21
+   },
+   {
+    "baseline": "skin_epidermis_keratinocyte__combo",
+    "drug": "Rapamycin",
+    "draw": "1",
+    "tokens": 289,
+    "signed": 144,
+    "dup_gene": 1
+   },
+   {
+    "baseline": "skin_epidermis_keratinocyte__pb_k50",
+    "drug": "Celecoxib",
+    "draw": "2",
+    "tokens": 291,
+    "signed": 145,
+    "dup_gene": 2
+   }
+  ],
+  "cap_dup_gene_range": [
+   462,
+   2244
+  ]
+ },
+ "A6": {
+  "Hs_766T_tahoe_k20_v2": {
+   "eos": 178,
+   "n": 448,
+   "rate": 0.3973,
+   "ci95": [
+    0.353,
+    0.443
+   ],
+   "per_drug": {
+    "Afatinib": {
+     "eos": 1,
+     "n": 32,
+     "rate": 0.0312,
+     "ci95": [
+      0.006,
+      0.157
+     ]
+    },
+    "Aspirin": {
+     "eos": 30,
+     "n": 32,
+     "rate": 0.9375,
+     "ci95": [
+      0.799,
+      0.983
+     ]
+    },
+    "Bexarotene": {
+     "eos": 5,
+     "n": 32,
+     "rate": 0.1562,
+     "ci95": [
+      0.069,
+      0.318
+     ]
+    },
+    "Celecoxib": {
+     "eos": 5,
+     "n": 32,
+     "rate": 0.1562,
+     "ci95": [
+      0.069,
+      0.318
+     ]
+    },
+    "Erlotinib": {
+     "eos": 5,
+     "n": 32,
+     "rate": 0.1562,
+     "ci95": [
+      0.069,
+      0.318
+     ]
+    },
+    "Everolimus": {
+     "eos": 0,
+     "n": 32,
+     "rate": 0.0,
+     "ci95": [
+      0,
+      0.107
+     ]
+    },
+    "Gefitinib": {
+     "eos": 0,
+     "n": 32,
+     "rate": 0.0,
+     "ci95": [
+      0,
+      0.107
+     ]
+    },
+    "Imiquimod (hydrochloride)": {
+     "eos": 3,
+     "n": 32,
+     "rate": 0.0938,
+     "ci95": [
+      0.032,
+      0.242
+     ]
+    },
+    "Pentoxifylline": {
+     "eos": 16,
+     "n": 32,
+     "rate": 0.5,
+     "ci95": [
+      0.336,
+      0.664
+     ]
+    },
+    "Peretinoin": {
+     "eos": 32,
+     "n": 32,
+     "rate": 1.0,
+     "ci95": [
+      0.893,
+      1
+     ]
+    },
+    "Pioglitazone": {
+     "eos": 24,
+     "n": 32,
+     "rate": 0.75,
+     "ci95": [
+      0.579,
+      0.867
+     ]
+    },
+    "Rapamycin": {
+     "eos": 20,
+     "n": 32,
+     "rate": 0.625,
+     "ci95": [
+      0.453,
+      0.771
+     ]
+    },
+    "Retinoic acid": {
+     "eos": 20,
+     "n": 32,
+     "rate": 0.625,
+     "ci95": [
+      0.453,
+      0.771
+     ]
+    },
+    "Rosiglitazone": {
+     "eos": 17,
+     "n": 32,
+     "rate": 0.5312,
+     "ci95": [
+      0.364,
+      0.691
+     ]
+    }
+   },
+   "celecoxib_rapamycin": {
+    "eos": 25,
+    "n": 64,
+    "rate": 0.3906,
+    "ci95": [
+     0.281,
+     0.513
+    ]
+   },
+   "fisher_celrap_vs_E1tissue": 5.513143618434577e-06,
+   "cap_dup_gene_median": 1439.5,
+   "eos_tokens_median": 834.0
+  },
+  "anchor_SW_900_tahoe": {
+   "eos": 411,
+   "n": 448,
+   "rate": 0.9174,
+   "ci95": [
+    0.888,
+    0.939
+   ],
+   "per_drug": {
+    "Afatinib": {
+     "eos": 32,
+     "n": 32,
+     "rate": 1.0,
+     "ci95": [
+      0.893,
+      1
+     ]
+    },
+    "Aspirin": {
+     "eos": 32,
+     "n": 32,
+     "rate": 1.0,
+     "ci95": [
+      0.893,
+      1
+     ]
+    },
+    "Bexarotene": {
+     "eos": 28,
+     "n": 32,
+     "rate": 0.875,
+     "ci95": [
+      0.719,
+      0.95
+     ]
+    },
+    "Celecoxib": {
+     "eos": 31,
+     "n": 32,
+     "rate": 0.9688,
+     "ci95": [
+      0.843,
+      0.994
+     ]
+    },
+    "Erlotinib": {
+     "eos": 8,
+     "n": 32,
+     "rate": 0.25,
+     "ci95": [
+      0.133,
+      0.421
+     ]
+    },
+    "Everolimus": {
+     "eos": 32,
+     "n": 32,
+     "rate": 1.0,
+     "ci95": [
+      0.893,
+      1
+     ]
+    },
+    "Gefitinib": {
+     "eos": 28,
+     "n": 32,
+     "rate": 0.875,
+     "ci95": [
+      0.719,
+      0.95
+     ]
+    },
+    "Imiquimod (hydrochloride)": {
+     "eos": 30,
+     "n": 32,
+     "rate": 0.9375,
+     "ci95": [
+      0.799,
+      0.983
+     ]
+    },
+    "Pentoxifylline": {
+     "eos": 32,
+     "n": 32,
+     "rate": 1.0,
+     "ci95": [
+      0.893,
+      1
+     ]
+    },
+    "Peretinoin": {
+     "eos": 32,
+     "n": 32,
+     "rate": 1.0,
+     "ci95": [
+      0.893,
+      1
+     ]
+    },
+    "Pioglitazone": {
+     "eos": 30,
+     "n": 32,
+     "rate": 0.9375,
+     "ci95": [
+      0.799,
+      0.983
+     ]
+    },
+    "Rapamycin": {
+     "eos": 32,
+     "n": 32,
+     "rate": 1.0,
+     "ci95": [
+      0.893,
+      1
+     ]
+    },
+    "Retinoic acid": {
+     "eos": 32,
+     "n": 32,
+     "rate": 1.0,
+     "ci95": [
+      0.893,
+      1
+     ]
+    },
+    "Rosiglitazone": {
+     "eos": 32,
+     "n": 32,
+     "rate": 1.0,
+     "ci95": [
+      0.893,
+      1
+     ]
+    }
+   },
+   "celecoxib_rapamycin": {
+    "eos": 63,
+    "n": 64,
+    "rate": 0.9844,
+    "ci95": [
+     0.917,
+     0.997
+    ]
+   },
+   "fisher_celrap_vs_E1tissue": 4.182105518035204e-27,
+   "cap_dup_gene_median": 2063.0,
+   "eos_tokens_median": 739.0
+  }
+ },
+ "BICR6": {
+  "eos": 2063,
+  "n": 2064,
+  "rate": 0.9995,
+  "ci95": [
+   0.997,
+   1.0
+  ],
+  "n_compounds": 119,
+  "tokens_median": 643.0,
+  "dup_gene_median": 11.0,
+  "signed_median": 321.0
+ },
+ "platform": {
+  "SW900_tahoe_all_experiments": {
+   "eos": 488,
+   "n": 535,
+   "rate": 0.9121,
+   "ci95": [
+    0.885,
+    0.933
+   ]
+  },
+  "SW900_depmap_uncorrected": {
+   "eos": 2,
+   "n": 56,
+   "rate": 0.0357,
+   "ci95": [
+    0.01,
+    0.121
+   ]
+  },
+  "SW900_depmap_tahoecal": {
+   "eos": 26,
+   "n": 26,
+   "rate": 1.0,
+   "ci95": [
+    0.871,
+    1
+   ]
+  },
+  "NCI_H596_depmap_uncorrected": {
+   "eos": 0,
+   "n": 3,
+   "rate": 0.0,
+   "ci95": [
+    0,
+    0.562
+   ]
+  },
+  "DOK_all_uncalibrated": {
+   "eos": 1,
+   "n": 36,
+   "rate": 0.0278,
+   "ci95": [
+    0.005,
+    0.142
+   ]
+  },
+  "DOK_all_tahoecal_variants": {
+   "eos": 0,
+   "n": 15,
+   "rate": 0.0,
+   "ci95": [
+    0,
+    0.204
+   ]
+  },
+  "DOK_hybrid_w05": {
+   "eos": 24,
+   "n": 32,
+   "rate": 0.75,
+   "ci95": [
+    0.579,
+    0.867
+   ]
+  },
+  "DOK_hybrid_w03_04": {
+   "eos": 0,
+   "n": 6,
+   "rate": 0.0,
+   "ci95": [
+    0,
+    0.39
+   ]
+  },
+  "fmt_variants": {
+   "eos": 0,
+   "n": 10,
+   "rate": 0.0,
+   "ci95": [
+    0,
+    0.278
+   ]
+  },
+  "splice_SW900src_DOKmg": {
+   "eos": 1,
+   "n": 1,
+   "rate": 1.0,
+   "ci95": [
+    0.207,
+    1
+   ]
+  },
+  "splice_DOKsrc_SW900mg": {
+   "eos": 0,
+   "n": 1,
+   "rate": 0.0,
+   "ci95": [
+    0,
+    0.793
+   ]
+  },
+  "sw900src_plus_DOKkeratins": {
+   "eos": 1,
+   "n": 1,
+   "rate": 1.0,
+   "ci95": [
+    0.207,
+    1
+   ]
+  },
+  "patient_profiles": {
+   "eos": 0,
+   "n": 12,
+   "rate": 0.0,
+   "ci95": [
+    0,
+    0.243
+   ]
+  },
+  "card_example": {
+   "eos": 0,
+   "n": 5,
+   "rate": 0.0,
+   "ci95": [
+    0,
+    0.434
+   ]
+  }
+ },
+ "morphology": {
+  "tissue_cap": {
+   "n": 189,
+   "dup_gene_median": 1111.0,
+   "unique_median": 2985.0
+  },
+  "cultured_cap": {
+   "n": 314,
+   "dup_gene_median": 1593.0,
+   "unique_median": 2499.5
+  },
+  "cultured_eos": {
+   "n": 666,
+   "tokens_median": 745.0,
+   "dup_gene_median": 6.0,
+   "unique_median": 368.0
+  },
+  "mwu_dup_tissuecap_vs_culturedcap": 3.525237861352863e-24
+ },
+ "nonstandard_modes": {
+  "alt_sampler|DOK_lenadj_corr_tahoecal": {
+   "n": 4,
+   "eos": 0,
+   "dup_gene_median": 85.5
+  },
+  "greedy|DOK_lenadj_corr_tahoecal": {
+   "n": 2,
+   "eos": 0,
+   "dup_gene_median": 806.0
+  },
+  "greedy|anchor_SW_900_tahoe": {
+   "n": 2,
+   "eos": 2,
+   "dup_gene_median": 46.0
+  },
+  "greedy|card_example_A549_tahoe_cell0": {
+   "n": 1,
+   "eos": 0,
+   "dup_gene_median": 350.0
+  },
+  "npredict1024|DOK_lenadj_corr_tahoecal": {
+   "n": 9,
+   "eos": 0,
+   "dup_gene_median": 10.0
+  },
+  "npredict1024|anchor_SW_900_tahoe": {
+   "n": 9,
+   "eos": 5,
+   "dup_gene_median": 10.0
+  }
+ }
+}

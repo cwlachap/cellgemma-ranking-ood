@@ -1,0 +1,11 @@
+set,N,within_drug_r,between_drug_r,splithalf_rank_rho,ranking
+DOK_lenadj_corr (capped),50,0.548,0.24,,Rosiglitazone > Everolimus > Erlotinib > Afatinib > Celecoxib > Rapamycin > Gefitinib > Retinoic acid
+DOK_lenadj_corr (capped),100,0.547,0.24,0.1,Everolimus > Afatinib > Rosiglitazone > Erlotinib > Celecoxib > Retinoic acid > Gefitinib > Rapamycin
+DOK_lenadj_corr (capped),200,0.524,0.225,0.24,Retinoic acid > Everolimus > Celecoxib > Afatinib > Erlotinib > Gefitinib > Rosiglitazone > Rapamycin
+DOK_lenadj_corr (capped),400,0.485,0.198,0.36,Afatinib > Retinoic acid > Celecoxib > Everolimus > Rosiglitazone > Rapamycin > Gefitinib > Erlotinib
+DOK_lenadj_corr (capped),all,0.346,0.159,0.55,Rosiglitazone > Afatinib > Celecoxib > Everolimus > Retinoic acid > Erlotinib > Gefitinib > Rapamycin
+SW900_tahoe (EOS ref),50,0.703,0.256,,Erlotinib > Rosiglitazone > Afatinib > Rapamycin > Everolimus > Celecoxib > Retinoic acid > Gefitinib
+SW900_tahoe (EOS ref),100,0.75,0.275,0.92,Erlotinib > Afatinib > Rosiglitazone > Celecoxib > Everolimus > Rapamycin > Retinoic acid > Gefitinib
+SW900_tahoe (EOS ref),200,0.778,0.285,0.81,Erlotinib > Afatinib > Rapamycin > Everolimus > Rosiglitazone > Celecoxib > Retinoic acid > Gefitinib
+SW900_tahoe (EOS ref),400,0.791,0.274,0.21,Gefitinib > Afatinib > Erlotinib > Everolimus > Rosiglitazone > Rapamycin > Celecoxib > Retinoic acid
+SW900_tahoe (EOS ref),all,0.791,0.274,0.64,Afatinib > Rosiglitazone > Everolimus > Rapamycin > Erlotinib > Celecoxib > Retinoic acid > Gefitinib

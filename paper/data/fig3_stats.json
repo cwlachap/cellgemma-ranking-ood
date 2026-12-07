@@ -1,0 +1,29 @@
+{
+ "mwu_tissuecap_vs_cultcap": 1.0643816688682126e-24,
+ "groups": {
+  "Cultured (in-distr.) terminated": {
+   "n": 2729,
+   "median": 10.0,
+   "q25": 6.0,
+   "q75": 17.0
+  },
+  "Cultured (in-distr.) capped": {
+   "n": 318,
+   "median": 1598.0,
+   "q25": 1198.25,
+   "q75": 1903.25
+  },
+  "Primary tissue* capped": {
+   "n": 189,
+   "median": 1111.0,
+   "q25": 868.0,
+   "q75": 1308.0
+  },
+  "Primary tissue* terminated": {
+   "n": 12,
+   "median": 1.5,
+   "q25": 1.0,
+   "q75": 92.25
+  }
+ }
+}

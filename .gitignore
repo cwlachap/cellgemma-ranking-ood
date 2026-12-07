@@ -1,0 +1,12 @@
+.venv/
+venv/
+**/__pycache__/
+*.pyc
+*.safetensors
+*.gguf
+*.pt
+*.bin
+.env
+.env.*
+.DS_Store
+*.soft.gz

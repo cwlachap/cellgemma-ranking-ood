@@ -1,0 +1,14 @@
+{
+ "n_sources": 67,
+ "spearman_ribo": [
+  0.015668024584222527,
+  0.8998566040244115
+ ],
+ "spearman_tau": [
+  0.46696195688259745,
+  6.79177842734124e-05
+ ],
+ "max_tau_capping_dokfix": 0.398,
+ "min_tau_eos_dokfix": 0.426,
+ "max_tau_tissue": 0.284
+}

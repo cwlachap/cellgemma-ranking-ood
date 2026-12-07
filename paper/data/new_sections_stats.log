@@ -1,0 +1,99 @@
+primary 0.208 secondary 0.306 oracle 0.383 113
+M1 0.051 M2 0.129 gef MDG rank 24 A7 gef best 6
+{"afatinib": 0.0184954307244182, "erlotinib": 0.003831926949717207, "gefitinib": 0.021564017590652462, "lapatinib": 0.01480866530017641}
+{
+"50": {
+"pearson_delta_med": 0.401731504613863,
+"pearson_resid_med": 0.0998006750575237,
+"margin_med": 0.0535837974782513,
+"margin_wilcoxon_p_vs0": 0.172607421875,
+"delta_minus_MDG_med": -0.0223585834960395,
+"delta_minus_MDG_wilcoxon_p": 0.267578125
+},
+"100": {
+"pearson_delta_med": 0.4059837616697906,
+"pearson_resid_med": 0.1109656377981491,
+"margin_med": 0.0632981940505574,
+"margin_wilcoxon_p_vs0": 0.172607421875,
+"delta_minus_MDG_med": -0.0298666294324161,
+"delta_minus_MDG_wilcoxon_p": 0.267578125
+},
+"200": {
+"pearson_delta_med": 0.3911279078578316,
+"pearson_resid_med": 0.1184056177231438,
+"margin_med": 0.0670368579640097,
+"margin_wilcoxon_p_vs0": 0.0352783203125,
+"delta_minus_MDG_med": -0.0375175820550564,
+"delta_minus_MDG_wilcoxon_p": 0.2957763671875
+},
+"300": {
+"pearson_delta_med": 0.3774376824803225,
+"pearson_resid_med": 0.1178995410009807,
+"margin_med": 0.0668899782411541,
+"margin_wilcoxon_p_vs0": 0.029541015625,
+"delta_minus_MDG_med": -0.0428510535382993,
+"delta_minus_MDG_wilcoxon_p": 0.267578125
+},
+"1000": {
+"pearson_delta_med": 0.342878199920005,
+"pearson_resid_med": 0.1026634916642587,
+"margin_med": 0.0583858784368339,
+"margin_wilcoxon_p_vs0": 0.0166015625,
+"delta_minus_MDG_med": -0.0598200073374523,
+"delta_minus_MDG_wilcoxon_p": 0.267578125
+},
+"full": {
+"pearson_delta_med": 0.2368848652821818,
+"pearson_resid_med": 0.0729432319360282,
+"margin_med": 0.0344634567309517,
+"margin_wilcoxon_p_vs0": 0.013427734375,
+"delta_minus_MDG_med": -0.1489459358018888,
+"delta_minu
+[-0.1489459358018888, -0.0223585834960395]
+{
+"n_lines": 47,
+"raw_self": {
+"median": 0.138,
+"min": 0.011,
+"max": 0.245,
+"n_ge_0.426": 0
+},
+"cal_self": {
+"median": 0.482,
+"min": 0.265,
+"max": 0.536,
+"n_ge_0.426": 36
+},
+"lenbug_self": {
+"median": 0.324,
+"min": 0.262,
+"max": 0.401,
+"n_ge_0.426": 0
+},
+"cal_nearest_other": {
+"median": 0.367,
+"min": 0.257,
+"max": 0.418,
+"n_ge_0.426": 0
+},
+"tahoe_line_vs_nearest_other_tahoe": {
+"median": 0.409,
+"min": 0.329,
+"max": 0.559,
+"n_ge_0.426": 17
+},
+"dok_builds_max_kendall": {
+"SW900_tahoe (reference, EOS)": 0.847,
+"SW900_depmap (CAP)": 0.243,
+"SW900_depmap_tahoecal (EOS 2/2; factor incl. SW 900)": 0.497,
+"DOK_lenadj_corr (CAP, current primary)": 0.257,
+"DOK_fpkm_corr (built, never calibrated)": 0.22,
+"DOK_lenadj_corr_tahoecal (CAP)": 0.234,
+"DOK_GSE224317_counts_tahoecal (CAP)": 0.3,
+"NEW DOK_fpkm_corr_tahoecal": 0.222,
+"NEW DOK_fpkm_corr_tahoecal_N1": 0.184,
+"NEW DOK_fpkm_corr_tahoecal_N2": 0.2,
+"NEW DOK_fpkm_corr_tahoecal_N3": 0.197,
+"NEW DOK_GSE224317_counts_perkb_tahoecal (sensitivity)": 0.267
+}
+}

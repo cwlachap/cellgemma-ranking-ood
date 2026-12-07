@@ -1,0 +1,26 @@
+{
+  "analysis": "D3 calibrated DepMap SW900 termination panel",
+  "baseline": "anchor_SW_900_depmap_tahoecal",
+  "seed_index": 61,
+  "tag": "D3_calibrated_sw900",
+  "n_new": 24,
+  "eos_new": 24,
+  "rate_new": 1.0,
+  "wilson95_new": [
+    0.862,
+    1
+  ],
+  "prior_diag_eos_n": "2/2",
+  "combined_eos_n": "26/26",
+  "combined_rate": 1.0,
+  "wilson95_combined": [
+    0.8713,
+    1
+  ],
+  "by_drug": {
+    "Rapamycin": "12/12",
+    "Celecoxib": "12/12"
+  },
+  "median_tokens": 759,
+  "model": "Q8_0 llama-server on AUICope"
+}

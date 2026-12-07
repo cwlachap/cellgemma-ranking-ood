@@ -1,0 +1,8 @@
+{
+ "primary_spearman_BF16_vs_Q8": 0.8545454545454544,
+ "secondary_spearman_BF16_vs_Q8": 0.8181818181818182,
+ "bf16_primary_vs_truth": 0.4666666666666666,
+ "q8_primary_vs_truth_8draw": 0.43030303030303024,
+ "n_drugs": 10,
+ "n_draws": 8
+}

@@ -1,0 +1,146 @@
+[
+  {
+    "id": "Celecoxib",
+    "kind": "compound",
+    "smiles": "CC1=CC=C(C=C1)C2=CC(=NN2C3=CC=C(C=C3)S(=O)(=O)N)C(F)(F)F",
+    "concentration": "5.0 uM",
+    "tahoe_human_approved": "yes",
+    "note": "COX-2 inhibitor; leukoplakia trials NCT00052611/NCT00101335"
+  },
+  {
+    "id": "Aspirin",
+    "kind": "compound",
+    "smiles": "CC(=O)OC1=CC=CC=C1C(=O)O",
+    "concentration": "5.0 uM",
+    "tahoe_human_approved": "yes",
+    "note": "COX inhibitor; aspirin mouthwash NCT01238185"
+  },
+  {
+    "id": "Pioglitazone",
+    "kind": "compound",
+    "smiles": "CCC1=CN=C(C=C1)CCOC2=CC=C(C=C2)CC3C(=O)NC(=O)S3",
+    "concentration": "5.0 uM",
+    "tahoe_human_approved": "yes",
+    "note": "PPAR-gamma agonist; NCT00099021"
+  },
+  {
+    "id": "Rosiglitazone",
+    "kind": "compound",
+    "smiles": "CN(CCOC1=CC=C(C=C1)CC2C(=O)NC(=O)S2)C3=CC=CC=N3",
+    "concentration": "5.0 uM",
+    "tahoe_human_approved": "yes",
+    "note": "PPAR-gamma agonist; NCT00369174"
+  },
+  {
+    "id": "Erlotinib",
+    "kind": "compound",
+    "smiles": "COCCOC1=C(C=C2C(=C1)C(=NC=N2)NC3=CC=CC(=C3)C#C)OCCOC",
+    "concentration": "5.0 uM",
+    "tahoe_human_approved": "yes",
+    "note": "EGFR inhibitor; failed to improve cancer-free survival (LOH-enriched RCT) -- negative control"
+  },
+  {
+    "id": "Gefitinib",
+    "kind": "compound",
+    "smiles": "COC1=C(C=C2C(=C1)N=CN=C2NC3=CC(=C(C=C3)F)Cl)OCCCN4CCOCC4",
+    "concentration": "5.0 uM",
+    "tahoe_human_approved": "yes",
+    "note": "EGFR inhibitor"
+  },
+  {
+    "id": "Afatinib",
+    "kind": "compound",
+    "smiles": "CN(C)CC=CC(=O)NC1=C(C=C2C(=C1)C(=NC=N2)NC3=CC(=C(C=C3)F)Cl)OC4CCOC4",
+    "concentration": "5.0 uM",
+    "tahoe_human_approved": "yes",
+    "note": "EGFR/ERBB inhibitor"
+  },
+  {
+    "id": "Everolimus",
+    "kind": "compound",
+    "smiles": "CC1CCC2CC(C(=CC=CC=CC(CC(C(=O)C(C(C(=CC(C(=O)CC(OC(=O)C3CCCCN3C(=O)C(=O)C1(O2)O)C(C)CC4CCC(C(C4)OC)OCCO)C)C)O)OC)C)C)C)OC",
+    "concentration": "5.0 uM",
+    "tahoe_human_approved": "yes",
+    "note": "mTOR inhibitor"
+  },
+  {
+    "id": "Rapamycin",
+    "kind": "compound",
+    "smiles": "CC1CCC2CC(C(=CC=CC=CC(CC(C(=O)C(C(C(=CC(C(=O)CC(OC(=O)C3CCCCN3C(=O)C(=O)C1(O2)O)C(C)CC4CCC(C(C4)OC)O)C)C)O)OC)C)C)C)OC",
+    "concentration": "5.0 uM",
+    "tahoe_human_approved": "yes",
+    "note": "mTOR inhibitor"
+  },
+  {
+    "id": "Imiquimod (hydrochloride)",
+    "kind": "compound",
+    "smiles": "CC(C)CN1C=NC2=C1C3=CC=CC=C3N=C2N.Cl",
+    "concentration": "5.0 uM",
+    "tahoe_human_approved": "yes",
+    "note": "TLR7 agonist; topical dysplasia trial NCT07210775"
+  },
+  {
+    "id": "Bexarotene",
+    "kind": "compound",
+    "smiles": "CC1=CC2=C(C=C1C(=C)C3=CC=C(C=C3)C(=O)O)C(CCC2(C)C)(C)C",
+    "concentration": "5.0 uM",
+    "tahoe_human_approved": "yes",
+    "note": "RXR agonist"
+  },
+  {
+    "id": "Retinoic acid",
+    "kind": "compound",
+    "smiles": "CC1=C(C(CCC1)(C)C)C=CC(=CC=CC(=CC(=O)O)C)C",
+    "concentration": "5.0 uM",
+    "tahoe_human_approved": "yes",
+    "note": "RAR agonist; related to 13-cis-RA arm in GSE26549"
+  },
+  {
+    "id": "Peretinoin",
+    "kind": "compound",
+    "smiles": "CC(=CCCC(=CCCC(=CC=CC(=CC(=O)O)C)C)C)C",
+    "concentration": "5.0 uM",
+    "tahoe_human_approved": "no",
+    "note": "retinoid; Tahoe flag human-approved = no"
+  },
+  {
+    "id": "Pentoxifylline",
+    "kind": "compound",
+    "smiles": "CC(=O)CCCCN1C(=O)C2=C(N=CN2C)N(C1=O)C",
+    "concentration": "5.0 uM",
+    "tahoe_human_approved": "yes",
+    "note": "non-selective PDE inhibitor; MRONJ PENTO trials"
+  },
+  {
+    "id": "Erlotinib",
+    "kind": "compound",
+    "smiles": "COCCOC1=C(C=C2C(=C1)C(=NC=N2)NC3=CC=CC(=C3)C#C)OCCOC",
+    "concentration": "0.5 uM",
+    "tahoe_human_approved": "yes",
+    "note": "dose-sensitivity arm"
+  },
+  {
+    "id": "Celecoxib",
+    "kind": "compound",
+    "smiles": "CC1=CC=C(C=C1)C2=CC(=NN2C3=CC=C(C=C3)S(=O)(=O)N)C(F)(F)F",
+    "concentration": "0.5 uM",
+    "tahoe_human_approved": "yes",
+    "note": "dose-sensitivity arm"
+  },
+  {
+    "id": "Erlotinib",
+    "kind": "compound",
+    "smiles": "COCCOC1=C(C=C2C(=C1)C(=NC=N2)NC3=CC=CC(=C3)C#C)OCCOC",
+    "concentration": "0.05 uM",
+    "tahoe_human_approved": "yes",
+    "note": "dose-sensitivity arm"
+  },
+  {
+    "id": "Celecoxib",
+    "kind": "compound",
+    "smiles": "CC1=CC=C(C=C1)C2=CC(=NN2C3=CC=C(C=C3)S(=O)(=O)N)C(F)(F)F",
+    "concentration": "0.05 uM",
+    "tahoe_human_approved": "yes",
+    "note": "dose-sensitivity arm"
+  }
+]

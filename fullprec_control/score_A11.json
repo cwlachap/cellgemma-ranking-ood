@@ -1,0 +1,75 @@
+{
+ "A11T": {
+  "n": 63,
+  "SW900_EOS": "6/6",
+  "tissue_EOS": "0/42",
+  "DOK_EOS": "0/6",
+  "Hs766T_EOS": "3/6",
+  "card_EOS": "0/3",
+  "per_baseline": {
+   "DOK_lenadj_corr": "0/6",
+   "GSE211630_normal_epi": "0/6",
+   "Hs_766T_tahoe_k20_v2": "3/6",
+   "SW900_tahoe": "6/6",
+   "TS_lung_AT2": "0/6",
+   "TS_lung_basal": "0/6",
+   "TS_tongue_basal": "0/6",
+   "TS_tongue_squamous": "0/6",
+   "card_example_A549_Panobinostat": "0/3",
+   "gingiva_keratinocyte_normal": "0/6",
+   "skin_epidermis_keratinocyte": "0/6"
+  },
+  "Q8_E1_SW900": "6/6",
+  "Q8_E1_tissue": "1/42",
+  "Q8_DOK_lenadj_corr": "1/32",
+  "Q8_DOK_uncal_pooled": "1/36",
+  "Q8_Hs766T_CelRap": "25/64",
+  "Q8_card_sampled": "0/5",
+  "Fisher_SW900_odds": null,
+  "Fisher_SW900_p": 1.0,
+  "Fisher_tissue_odds": 0.0,
+  "Fisher_tissue_p": 1.0,
+  "qm_triggers": [],
+  "verdict": "BF16_REPRODUCES_Q8_TERMINATION"
+ },
+ "A11R": {
+  "n": 80,
+  "EOS": "80/80",
+  "Q8_ref_file": "bicr6/completions_bicr6_rdkit.jsonl",
+  "Q8_draws_0_7_n": 80,
+  "matched_pairs": 80,
+  "missing_keys": [],
+  "seed_match_n": 80,
+  "prompt_sha_match_n": 80,
+  "median_jaccard": 0.44028464285959124,
+  "mean_jaccard": 0.40530208329210904,
+  "p05_jaccard": 0.06615533748644725,
+  "p95_jaccard": 0.6316921707232174,
+  "jaccard_by_drug": {
+   "afatinib": 0.3950565403422983,
+   "atorvastatin": 0.3836029051819735,
+   "calcitriol": 0.27501471909764186,
+   "erlotinib": 0.46362016990956423,
+   "gefitinib": 0.2901352377434382,
+   "palbociclib": 0.5069738655965587,
+   "panobinostat": 0.6332724181326479,
+   "selumetinib": 0.2639711412662196,
+   "trametinib": 0.4458570198478713,
+   "vorinostat": 0.5622828599735799
+  },
+  "qm_triggers": [
+   "median_jaccard<0.50"
+  ],
+  "verdict_gen": "QUANTIZATION_MATTERS_RANKING",
+  "reversal_spearman_BF16_vs_Q8": 0.8545454545454544,
+  "secondary_spearman_BF16_vs_Q8": 0.8181818181818182,
+  "bf16_primary_vs_truth_10x8": 0.4666666666666666,
+  "q8_primary_vs_truth_10x8": 0.43030303030303024,
+  "qm_triggers_final": [
+   "median_jaccard<0.50"
+  ],
+  "reversal_clears_0.80": true,
+  "verdict_composite": "MIXED: median signed-gene Jaccard 0.440 triggers A11.3 QM (<0.50); EOS 80/80 and PRIMARY reversal Spearman 0.855 clear their bars. Token overlap is imperfect under the same seeds; compound ranking direction agrees."
+ },
+ "A11_overall": "Termination: BF16 reproduces Q8 pattern (no QM triggers). Ranking: EOS and reversal agreement pass; Jaccard QM trigger fires. Caveat softenable for termination under BF16 GGUF/llama.cpp; ranking not a pure Q8 artefact by reversal, but generations are not near-identical at the token level. HF transformers BF16 still untested."
+}

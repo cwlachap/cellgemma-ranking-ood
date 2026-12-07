@@ -1,0 +1,13 @@
+result,baseline,overlap,kendall_to_tahoe_lines,ribo,MT,KRT,median_len_top100,len_rank_rho
+EOS,SW900_tahoe,621.0,0.306,40,9,0,7670,-0.026
+EOS,SW900_depmap_tahoecal,624.0,0.299,41,10,5,7366,-0.008
+EOS,splice_SW900src_DOKmg,621.0,0.306,40,9,0,7670,-0.026
+EOS,sw900src_plus_DOKkeratins,620.0,0.3,40,9,6,7597,-0.01
+EOS,sw900src_plus_rareDOKtop60,616.0,0.287,40,9,6,7408,-0.011
+CAP,SW900_depmap,237.0,0.12,80,13,6,2988,0.179
+CAP,DOK_lenadj_corr,249.0,0.161,73,12,14,3904,0.13
+CAP,DOK_tahoecal,498.0,0.18,4,3,8,8811,-0.061
+CAP,splice_DOKsrc_SW900mg,498.0,0.18,4,3,8,8811,-0.061
+CAP,doksrc_minus_rareDOKtop60,506.0,0.153,4,4,2,9369,-0.108
+CAP,DOK_tahoecal_consensus_g1.0,598.0,0.221,16,3,8,10084,-0.152
+CAP,DOK_tahoecal_consensus_g1.5,623.0,0.237,21,3,8,10684,-0.167

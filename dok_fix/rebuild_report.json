@@ -1,0 +1,90 @@
+{
+ "DOK_lenadj_corr_tahoecal": {
+  "MT_pct": 0.12,
+  "ribo_pct": 0.67,
+  "ribo_in_source": 4,
+  "src_overlap_SW900tahoe": 498,
+  "spearman_vs_original": 0.931,
+  "source_top20": "EGFR KRT17 DSP PRRC2B LAMC2 LAMB3 KRT14 GPRC5A FN1 LAMA3 KRT6A KRT5 PERP NDRG1 AHNAK JUP BLTP2 FLNB IGFBP3 TMOD3",
+  "krt_ranks": {
+   "KRT17": 2,
+   "KRT14": 7,
+   "KRT5": 12,
+   "KRT6A": 11,
+   "KRT16": 24
+  }
+ },
+ "DOK_lenadj_corr_tahoecal_MTkept": {
+  "MT_pct": 2.14,
+  "ribo_pct": 0.65,
+  "ribo_in_source": 4,
+  "src_overlap_SW900tahoe": 501,
+  "spearman_vs_original": 0.932,
+  "source_top20": "EGFR KRT17 DSP MT-ND4 PRRC2B LAMC2 LAMB3 KRT14 GPRC5A MT-ND5 FN1 LAMA3 KRT6A KRT5 MT-CO1 PERP NDRG1 AHNAK JUP BLTP2",
+  "krt_ranks": {
+   "KRT17": 2,
+   "KRT14": 8,
+   "KRT5": 14,
+   "KRT6A": 13,
+   "KRT16": 27
+  }
+ },
+ "DOK_lenadj_corr_tahoecal_original": {
+  "MT_pct": 2.14,
+  "ribo_pct": 7.18,
+  "ribo_in_source": 73,
+  "src_overlap_SW900tahoe": 231,
+  "source_top20": "KRT17 ACTB KRT14 KRT5 EEF1A1 KRT6A MT-CO1 ANXA2 SLC7A5 MT-CO2 KRT16 RPL13 PKM MT-ND4 HSP90AA1 RPS2 SFN JUP CHCHD2 LAMC2",
+  "krt_ranks": {
+   "KRT17": 1,
+   "KRT14": 3,
+   "KRT5": 4,
+   "KRT6A": 6,
+   "KRT16": 11
+  }
+ },
+ "anchor_SW_900_depmap_tahoecal": {
+  "MT_pct": 1.35,
+  "ribo_pct": 2.11,
+  "ribo_in_source": 41,
+  "src_overlap_SW900tahoe": 777,
+  "spearman_vs_original": 0.915,
+  "source_top20": "IFI27 IFI6 MT-ND4 FN1 GAPDH TRIO ASPH HLA-B IFITM1 KRT81 MT-CO1 CANX EXT1 TXNIP MT-ND5 RNF213 PTMA HSP90B1 KRT7 ITGA2",
+  "krt_ranks": {
+   "KRT17": null,
+   "KRT14": null,
+   "KRT5": null,
+   "KRT6A": null,
+   "KRT16": null
+  }
+ },
+ "anchor_SW_900_depmap_tahoecal_MTkept": {
+  "MT_pct": 22.35,
+  "ribo_pct": 1.66,
+  "ribo_in_source": 41,
+  "src_overlap_SW900tahoe": 776,
+  "spearman_vs_original": 0.915,
+  "source_top20": "MT-ND4 MT-CO1 MT-ND5 MT-ND2 MT-ATP6 MT-ND1 MT-CYB MT-CO3 IFI27 MT-ATP8 MT-ND3 IFI6 FN1 GAPDH MT-CO2 TRIO ASPH HLA-B IFITM1 MT-ND6",
+  "krt_ranks": {
+   "KRT17": null,
+   "KRT14": null,
+   "KRT5": null,
+   "KRT6A": null,
+   "KRT16": null
+  }
+ },
+ "anchor_SW_900_depmap_tahoecal_original": {
+  "MT_pct": 22.35,
+  "ribo_pct": 14.23,
+  "ribo_in_source": 80,
+  "src_overlap_SW900tahoe": 258,
+  "source_top20": "MT-ATP8 MT-CO2 MT-CO1 MT-ND3 MT-ND4L MT-ATP6 MT-ND4 MT-CO3 MT-ND2 S100A6 MT-CYB MT-ND1 EEF1A1 RPL41 GAPDH TMSB10 TMSB4X RPS27 RPS29 RPS23",
+  "krt_ranks": {
+   "KRT17": null,
+   "KRT14": null,
+   "KRT5": null,
+   "KRT6A": null,
+   "KRT16": null
+  }
+ }
+}

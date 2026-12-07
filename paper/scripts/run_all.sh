@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Regenerate every table, statistic and figure for the v0.2 manuscript. Read-only on all experiment folders.
+# (The v0.1 scripts are frozen in scripts/v0.1_frozen/. Upstream re-runs of the BICR6 scorer, prefix-salvage and
+#  convention-audit analyses are in reverify_upstream.sh; they are slow and are not part of this script.)
+set -euo pipefail
+cd "$(dirname "$0")"
+python3 build_master_draws.py > ../data/build_master_draws.log
+python3 stats.py > ../data/stats_log.txt
+python3 verify_tahoe_shares.py
+python3 build_source_table.py > ../data/source_table.log
+python3 stats_new_sections.py > ../data/new_sections_stats.log
+python3 fig1_schematic.py
+python3 fig2_ranking.py
+python3 fig2_termination.py          # -> Fig3_termination_by_baseline
+python3 fig3_length_duplication.py   # -> Fig4_length_and_duplication
+python3 fig5_composition_convention.py  # -> Fig5_composition_and_convention
+python3 fig5_rescue.py               # -> Fig6_rescue_attempts
+python3 fig7_prefix_salvage.py
+python3 fig8_lambda_sweep.py          # -> Fig8_lambda_sweep_both_spaces (reads data/lambda_sweep_both_spaces.csv)
+echo "all done"

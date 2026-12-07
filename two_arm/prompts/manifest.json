@@ -1,0 +1,58 @@
+[
+  {
+    "baseline": "DOK_lenadj",
+    "description": "DOK (length-adjusted FPKM ~ count-like) PRIMARY",
+    "n_prompts": 18,
+    "source_len": 1000,
+    "mean_global_len": 1000
+  },
+  {
+    "baseline": "DOK_fpkm",
+    "description": "DOK (FPKM ranking) sensitivity",
+    "n_prompts": 18,
+    "source_len": 1000,
+    "mean_global_len": 1000
+  },
+  {
+    "baseline": "anchor_NCI-H596",
+    "description": "Tahoe anchor NCI-H596 (lung adenosquamous) DepMap 24Q2",
+    "n_prompts": 18,
+    "source_len": 1000,
+    "mean_global_len": 1000
+  },
+  {
+    "baseline": "anchor_SW_900",
+    "description": "Tahoe anchor SW 900 (lung squamous) DepMap 24Q2",
+    "n_prompts": 18,
+    "source_len": 1000,
+    "mean_global_len": 1000
+  },
+  {
+    "baseline": "LP181919_pooled",
+    "description": "Patient leukoplakia epithelial pooled (GSE181919, 4 samples)",
+    "n_prompts": 18,
+    "source_len": 1000,
+    "mean_global_len": 1000
+  },
+  {
+    "baseline": "PVL196296_LesionA",
+    "description": "Patient PVL epithelial Lesion A (GSE196296)",
+    "n_prompts": 18,
+    "source_len": 1000,
+    "mean_global_len": 1000
+  },
+  {
+    "baseline": "PVL196296_LesionB",
+    "description": "Patient PVL epithelial Lesion B (GSE196296)",
+    "n_prompts": 18,
+    "source_len": 1000,
+    "mean_global_len": 1000
+  },
+  {
+    "baseline": "PVL196296_LesionC",
+    "description": "Patient PVL epithelial Lesion C (GSE196296)",
+    "n_prompts": 18,
+    "source_len": 1000,
+    "mean_global_len": 1000
+  }
+]

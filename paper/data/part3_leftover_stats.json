@@ -1,0 +1,58 @@
+{
+  "cg_beats_mdg_n": 85,
+  "cg_beats_mdg_denom": 119,
+  "wilcoxon_pearson_CG_vs_MDG": {
+    "statistic": 1153.0,
+    "pvalue": 1.4606740289672753e-10
+  },
+  "sign_test_pearson_CG_vs_MDG": {
+    "k": 85,
+    "n": 119,
+    "pvalue": 3.2837572373979797e-06
+  },
+  "disattenuation_PRIMARY_over_oracle": {
+    "primary_rho": 0.20764824961420045,
+    "oracle_rho": 0.38314002570041955,
+    "ratio": 0.54196438817531,
+    "pct": 54.196438817531
+  },
+  "source_level_E1_fisher": {
+    "majority_rule": {
+      "table": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          7
+        ]
+      ],
+      "pvalue": 0.125
+    },
+    "any_eos_rule": {
+      "table": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          6
+        ]
+      ],
+      "pvalue": 0.25
+    },
+    "note": "Draw-level Fisher 6/6 vs 1/42 remains the primary reported test; Source-level n=8 is underpowered."
+  },
+  "wilcoxon_n8_floor_twosided": 0.0078125,
+  "l1000_plate_qc": {
+    "trt_cp_wells": 350,
+    "qc_pass_1_wells": 328,
+    "qc_pass_0_wells": 22,
+    "unique_compounds": 119,
+    "unique_compounds_with_ge1_qc_pass": 119,
+    "compounds_excluded_for_no_qc_pass_dose": 0,
+    "qc_source": "LINCS 2020 beta qc_pass column as shipped; project did not re-derive QC thresholds"
+  }
+}

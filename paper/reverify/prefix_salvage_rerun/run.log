@@ -1,0 +1,277 @@
+1064 draw-records
+done 11547 1200
+src                       kind                capped
+a6_panel                  cultured_ref_A6     False      63
+oral_identity_test        cultured_ref        False       6
+                          tissue_raw          False       1
+                                              True       41
+ribo_depletion_test       cultured_ref        False       4
+                          tissue_transformed  False       4
+                                              True       35
+tissue_culture_transform  cultured_ref        False      12
+                          tissue_transformed  False       7
+                                              True      113
+two_arm                   cultured_other      True        3
+                          patient_or_DOK      True       15
+dtype: int64
+missing ctrl: []
+done 304 22729 1694
+kind                capped
+Hs766T_A6           False     178
+                    True      270
+SW900_tahoe_A6      False     411
+                    True       37
+SW900_uncorrected   False       2
+                    True       54
+patient_or_DOK      True       15
+tissue_raw          False       1
+                    True       41
+tissue_transformed  False      11
+                    True      148
+dtype: int64
+missing prompt lists: 0
+done 7008
+{
+ "ceiling_first4_full": {
+  "pearson_delta": 0.4746768614414551,
+  "pearson_resid": 0.20772418378874902,
+  "margin": 0.13876686264425975,
+  "MDG_only": 0.3822418163742475
+ },
+ "ceiling_32draw_full": {
+  "pearson_delta": 0.48598445802632284,
+  "pearson_resid": 0.2219860901012475,
+  "margin": 0.15124695276406352
+ },
+ "unc_best": {
+  "pearson_delta": {
+   "N": "100",
+   "value": 0.40598376166979067
+  },
+  "pearson_resid": {
+   "N": "200",
+   "value": 0.11840561772314384
+  },
+  "margin": {
+   "N": "200",
+   "value": 0.06703685796400975
+  }
+ },
+ "onset_median": {
+  "Hs766T_A6": {
+   "onset80": 973.5,
+   "onset50": 1960.5
+  },
+  "SW900_tahoe_A6": {
+   "onset80": 590.0,
+   "onset50": 1033.0
+  },
+  "SW900_uncorrected": {
+   "onset80": 669.0,
+   "onset50": 2288.0
+  },
+  "patient_or_DOK": {
+   "onset80": 1217.0,
+   "onset50": 2657.0
+  },
+  "tissue_raw": {
+   "onset80": 977.0,
+   "onset50": 2941.0
+  },
+  "tissue_transformed": {
+   "onset80": 960.5,
+   "onset50": 2755.0
+  }
+ },
+ "onset80_p10": {
+  "Hs766T_A6": 582.0,
+  "SW900_tahoe_A6": 485.8,
+  "SW900_uncorrected": 346.70000000000005,
+  "patient_or_DOK": 674.6,
+  "tissue_raw": 368.0,
+  "tissue_transformed": 417.7
+ },
+ "first_dup_median_tissue_raw": 132.0,
+ "specificity_sign_tests": {
+  "cultured_SW900_A6_EOS_N50": {
+   "n_profiles": 1,
+   "n_pos_jaccard": 1,
+   "median_dj": 0.3397204050319269,
+   "median_dr": 0.43093043610397075,
+   "p_sign_jaccard": null
+  },
+  "cultured_SW900_A6_EOS_N100": {
+   "n_profiles": 1,
+   "n_pos_jaccard": 1,
+   "median_dj": 0.427624986653692,
+   "median_dr": 0.4347309995721632,
+   "p_sign_jaccard": null
+  },
+  "cultured_SW900_A6_EOS_N200": {
+   "n_profiles": 1,
+   "n_pos_jaccard": 1,
+   "median_dj": 0.4335471618426335,
+   "median_dr": 0.43449581896126577,
+   "p_sign_jaccard": null
+  },
+  "cultured_SW900_A6_EOS_N300": {
+   "n_profiles": 1,
+   "n_pos_jaccard": 1,
+   "median_dj": 0.3602701823407737,
+   "median_dr": 0.43107640562748417,
+   "p_sign_jaccard": null
+  },
+  "cultured_SW900_A6_EOS_N500": {
+   "n_profiles": 1,
+   "n_pos_jaccard": 1,
+   "median_dj": 0.3313251830880699,
+   "median_dr": 0.4292000720775036,
+   "p_sign_jaccard": null
+  },
+  "tissue_raw_same_profile_N50": {
+   "n_profiles": 7,
+   "n_pos_jaccard": 7,
+   "median_dj": 0.14569207554234243,
+   "median_dr": 0.2374656247333677,
+   "p_sign_jaccard": 0.015625
+  },
+  "tissue_raw_same_profile_N100": {
+   "n_profiles": 7,
+   "n_pos_jaccard": 7,
+   "median_dj": 0.17530649748240873,
+   "median_dr": 0.27292988291820547,
+   "p_sign_jaccard": 0.015625
+  },
+  "tissue_raw_same_profile_N200": {
+   "n_profiles": 7,
+   "n_pos_jaccard": 7,
+   "median_dj": 0.21477947590973617,
+   "median_dr": 0.3047989256013278,
+   "p_sign_jaccard": 0.015625
+  },
+  "tissue_raw_same_profile_N300": {
+   "n_profiles": 7,
+   "n_pos_jaccard": 7,
+   "median_dj": 0.20305452324259157,
+   "median_dr": 0.3173541929728137,
+   "p_sign_jaccard": 0.015625
+  },
+  "tissue_raw_same_profile_N500": {
+   "n_profiles": 7,
+   "n_pos_jaccard": 7,
+   "median_dj": 0.20304570828414836,
+   "median_dr": 0.30878427577497264,
+   "p_sign_jaccard": 0.015625
+  },
+  "tissue_transformed_same_profile_N50": {
+   "n_profiles": 24,
+   "n_pos_jaccard": 23,
+   "median_dj": 0.08027317320128274,
+   "median_dr": 0.19720724621154215,
+   "p_sign_jaccard": 2.9802322387695312e-06
+  },
+  "tissue_transformed_same_profile_N100": {
+   "n_profiles": 24,
+   "n_pos_jaccard": 23,
+   "median_dj": 0.10076450797221992,
+   "median_dr": 0.197149703602483,
+   "p_sign_jaccard": 2.9802322387695312e-06
+  },
+  "tissue_transformed_same_profile_N200": {
+   "n_profiles": 24,
+   "n_pos_jaccard": 22,
+   "median_dj": 0.12287265901273321,
+   "median_dr": 0.21297164466135438,
+   "p_sign_jaccard": 3.5881996154785156e-05
+  },
+  "tissue_transformed_same_profile_N300": {
+   "n_profiles": 24,
+   "n_pos_jaccard": 22,
+   "median_dj": 0.11827675713099717,
+   "median_dr": 0.23147985692583956,
+   "p_sign_jaccard": 3.5881996154785156e-05
+  },
+  "tissue_transformed_same_profile_N500": {
+   "n_profiles": 24,
+   "n_pos_jaccard": 22,
+   "median_dj": 0.11501303443565453,
+   "median_dr": 0.2505669563471205,
+   "p_sign_jaccard": 3.5881996154785156e-05
+  }
+ },
+ "celrap_binom": {
+  "tissue_raw_N100": {
+   "n": 41,
+   "correct": 27,
+   "acc": 0.6585365853658537,
+   "p": 0.05958388801809633
+  },
+  "tissue_raw_N200": {
+   "n": 41,
+   "correct": 30,
+   "acc": 0.7317073170731707,
+   "p": 0.00432400493446039
+  },
+  "tissue_raw_N300": {
+   "n": 41,
+   "correct": 32,
+   "acc": 0.7804878048780488,
+   "p": 0.000430857042374555
+  },
+  "tissue_raw_N500": {
+   "n": 41,
+   "correct": 33,
+   "acc": 0.8048780487804879,
+   "p": 0.00011222142620681552
+  },
+  "tissue_transformed_N100": {
+   "n": 148,
+   "correct": 101,
+   "acc": 0.6824324324324325,
+   "p": 1.0683059075368201e-05
+  },
+  "tissue_transformed_N200": {
+   "n": 148,
+   "correct": 106,
+   "acc": 0.7162162162162162,
+   "p": 1.446133044799392e-07
+  },
+  "tissue_transformed_N300": {
+   "n": 148,
+   "correct": 106,
+   "acc": 0.7162162162162162,
+   "p": 1.446133044799392e-07
+  },
+  "tissue_transformed_N500": {
+   "n": 148,
+   "correct": 108,
+   "acc": 0.7297297297297297,
+   "p": 2.0722273302304695e-08
+  },
+  "SW900_uncorrected_N100": {
+   "n": 8,
+   "correct": 4,
+   "acc": 0.5,
+   "p": 1.0
+  },
+  "SW900_uncorrected_N200": {
+   "n": 8,
+   "correct": 4,
+   "acc": 0.5,
+   "p": 1.0
+  },
+  "SW900_uncorrected_N300": {
+   "n": 8,
+   "correct": 5,
+   "acc": 0.625,
+   "p": 0.7265625
+  },
+  "SW900_uncorrected_N500": {
+   "n": 8,
+   "correct": 5,
+   "acc": 0.625,
+   "p": 0.7265625
+  }
+ }
+}
+ok

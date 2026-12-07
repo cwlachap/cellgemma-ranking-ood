@@ -1,0 +1,23 @@
+result,baseline,max_kendall,nearest,second,max_overlap,max_top100_overlap
+CAP,mix_DOKtahoecal_SW900tahoe_w0.25,0.263,NCI-H2122,0.257,643,36
+EOS,mix_DOKtahoecal_SW900tahoe_w0.5,0.426,SW 900,0.365,753,43
+EOS,mix_DOKtahoecal_SW900tahoe_w0.75,0.68,SW 900,0.422,877,69
+CAP,DOK_lenadj_corr_tahoecal_a0.5,0.219,LS 180,0.216,472,28
+CAP,DOK_lenadj_corr_tahoecal_a0.6,0.227,LS 180,0.213,494,27
+CAP,DOK_lenadj_corr_tahoecal_a0.7,0.237,Hs 766T,0.229,516,29
+?,DOK_tahoecal_shrinkT_a0.35,0.34,NCI-H2122,0.338,673,47
+?,DOK_tahoecal_shrinkT_a0.5,0.398,NCI-H596,0.398,719,57
+?,DOK_GSE224317_counts,0.238,RKO,0.235,364,28
+?,DOK_GSE224317_counts_tahoecal,0.3,J82,0.289,606,36
+EOS,SW900_tahoe,0.847,SW 900,0.388,952,90
+EOS,SW900_depmap_tahoecal,0.497,SW 900,0.377,777,55
+EOS,splice_SW900src_DOKmg,0.847,SW 900,0.388,952,90
+EOS,sw900src_plus_DOKkeratins,0.847,SW 900,0.385,948,86
+EOS,sw900src_plus_rareDOKtop60,0.84,SW 900,0.365,938,71
+CAP,SW900_depmap,0.243,RKO,0.222,291,27
+CAP,DOK_lenadj_corr,0.257,RKO,0.241,292,25
+CAP,DOK_tahoecal,0.234,NCI-H2122,0.225,571,29
+CAP,splice_DOKsrc_SW900mg,0.234,NCI-H2122,0.225,571,29
+CAP,doksrc_minus_rareDOKtop60,0.213,HCT15,0.213,578,32
+CAP,DOK_tahoecal_consensus_g1.0,0.298,NCI-H2122,0.298,683,38
+CAP,DOK_tahoecal_consensus_g1.5,0.331,NCI-H2122,0.328,718,40

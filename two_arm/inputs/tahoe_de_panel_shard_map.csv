@@ -1,0 +1,136 @@
+Cell_Name_Vevo,drug,concentration,shard
+A-427,Afatinib,0.05,shard_00636.parquet
+A-427,Celecoxib,0.05,shard_00636.parquet
+A-427,Everolimus,0.05,shard_00636.parquet
+C-33 A,Afatinib,0.05,"shard_00513.parquet,shard_00522.parquet,shard_00531.parquet"
+C-33 A,Afatinib,0.5,"shard_00514.parquet,shard_00523.parquet,shard_00531.parquet"
+C-33 A,Afatinib,5.0,"shard_00516.parquet,shard_00525.parquet,shard_00531.parquet"
+C-33 A,Aspirin,0.05,shard_00526.parquet
+C-33 A,Aspirin,0.5,shard_00528.parquet
+C-33 A,Aspirin,5.0,shard_00529.parquet
+C-33 A,Bexarotene,0.05,shard_00526.parquet
+C-33 A,Bexarotene,0.5,shard_00528.parquet
+C-33 A,Bexarotene,5.0,shard_00529.parquet
+C-33 A,Celecoxib,0.05,shard_00513.parquet
+C-33 A,Celecoxib,0.5,shard_00515.parquet
+C-33 A,Celecoxib,5.0,shard_00516.parquet
+C-33 A,Erlotinib,0.05,shard_00522.parquet
+C-33 A,Erlotinib,0.5,shard_00524.parquet
+C-33 A,Erlotinib,5.0,shard_00525.parquet
+C-33 A,Everolimus,0.05,shard_00513.parquet
+C-33 A,Everolimus,0.5,shard_00515.parquet
+C-33 A,Everolimus,5.0,shard_00516.parquet
+C-33 A,Gefitinib,0.05,shard_00527.parquet
+C-33 A,Gefitinib,0.5,shard_00528.parquet
+C-33 A,Gefitinib,5.0,shard_00530.parquet
+C-33 A,Imiquimod (hydrochloride),0.05,shard_00527.parquet
+C-33 A,Imiquimod (hydrochloride),0.5,shard_00528.parquet
+C-33 A,Imiquimod (hydrochloride),5.0,shard_00530.parquet
+C-33 A,Pentoxifylline,0.05,shard_00527.parquet
+C-33 A,Pentoxifylline,0.5,shard_00529.parquet
+C-33 A,Pentoxifylline,5.0,shard_00530.parquet
+C-33 A,Peretinoin,0.05,shard_00523.parquet
+C-33 A,Peretinoin,0.5,shard_00524.parquet
+C-33 A,Peretinoin,5.0,shard_00526.parquet
+C-33 A,Pioglitazone,0.05,shard_00527.parquet
+C-33 A,Pioglitazone,0.5,shard_00529.parquet
+C-33 A,Pioglitazone,5.0,shard_00530.parquet
+C-33 A,Rapamycin,0.05,shard_00518.parquet
+C-33 A,Rapamycin,0.5,shard_00520.parquet
+C-33 A,Rapamycin,5.0,"shard_00521.parquet,shard_00533.parquet"
+C-33 A,Retinoic acid,0.05,shard_00518.parquet
+C-33 A,Retinoic acid,0.5,shard_00520.parquet
+C-33 A,Retinoic acid,5.0,"shard_00521.parquet,shard_00533.parquet"
+C-33 A,Rosiglitazone,0.05,shard_00523.parquet
+C-33 A,Rosiglitazone,0.5,shard_00524.parquet
+C-33 A,Rosiglitazone,5.0,shard_00526.parquet
+MIA PaCa-2,Afatinib,0.05,shard_00205.parquet
+MIA PaCa-2,Celecoxib,0.05,shard_00205.parquet
+NCI-H596,Afatinib,0.05,"shard_00616.parquet,shard_00624.parquet,shard_00633.parquet"
+NCI-H596,Afatinib,0.5,"shard_00617.parquet,shard_00626.parquet,shard_00633.parquet"
+NCI-H596,Afatinib,5.0,"shard_00618.parquet,shard_00627.parquet,shard_00633.parquet"
+NCI-H596,Aspirin,0.05,shard_00629.parquet
+NCI-H596,Aspirin,0.5,shard_00630.parquet
+NCI-H596,Aspirin,5.0,shard_00632.parquet
+NCI-H596,Bexarotene,0.05,shard_00629.parquet
+NCI-H596,Bexarotene,0.5,shard_00630.parquet
+NCI-H596,Bexarotene,5.0,shard_00632.parquet
+NCI-H596,Celecoxib,0.05,shard_00616.parquet
+NCI-H596,Celecoxib,0.5,shard_00617.parquet
+NCI-H596,Celecoxib,5.0,shard_00619.parquet
+NCI-H596,Erlotinib,0.05,shard_00625.parquet
+NCI-H596,Erlotinib,0.5,shard_00626.parquet
+NCI-H596,Erlotinib,5.0,shard_00628.parquet
+NCI-H596,Everolimus,0.05,shard_00616.parquet
+NCI-H596,Everolimus,0.5,shard_00617.parquet
+NCI-H596,Everolimus,5.0,shard_00619.parquet
+NCI-H596,Gefitinib,0.05,shard_00629.parquet
+NCI-H596,Gefitinib,0.5,shard_00631.parquet
+NCI-H596,Gefitinib,5.0,shard_00632.parquet
+NCI-H596,Imiquimod (hydrochloride),0.05,shard_00629.parquet
+NCI-H596,Imiquimod (hydrochloride),0.5,shard_00631.parquet
+NCI-H596,Imiquimod (hydrochloride),5.0,shard_00632.parquet
+NCI-H596,Pentoxifylline,0.05,shard_00630.parquet
+NCI-H596,Pentoxifylline,0.5,shard_00631.parquet
+NCI-H596,Pentoxifylline,5.0,shard_00633.parquet
+NCI-H596,Peretinoin,0.05,shard_00625.parquet
+NCI-H596,Peretinoin,0.5,shard_00626.parquet
+NCI-H596,Peretinoin,5.0,shard_00628.parquet
+NCI-H596,Pioglitazone,0.05,shard_00630.parquet
+NCI-H596,Pioglitazone,0.5,shard_00631.parquet
+NCI-H596,Pioglitazone,5.0,shard_00633.parquet
+NCI-H596,Rapamycin,0.05,shard_00621.parquet
+NCI-H596,Rapamycin,0.5,shard_00622.parquet
+NCI-H596,Rapamycin,5.0,"shard_00624.parquet,shard_00635.parquet"
+NCI-H596,Retinoic acid,0.05,shard_00621.parquet
+NCI-H596,Retinoic acid,0.5,shard_00622.parquet
+NCI-H596,Retinoic acid,5.0,"shard_00624.parquet,shard_00635.parquet"
+NCI-H596,Rosiglitazone,0.05,shard_00625.parquet
+NCI-H596,Rosiglitazone,0.5,shard_00627.parquet
+NCI-H596,Rosiglitazone,5.0,shard_00628.parquet
+NCI-H661,Rapamycin,5.0,shard_00615.parquet
+NCI-H661,Retinoic acid,5.0,shard_00615.parquet
+SHP-77,Rapamycin,5.0,shard_00184.parquet
+SHP-77,Retinoic acid,5.0,shard_00184.parquet
+SW 900,Afatinib,0.05,"shard_00185.parquet,shard_00193.parquet,shard_00202.parquet"
+SW 900,Afatinib,0.5,"shard_00186.parquet,shard_00195.parquet,shard_00202.parquet"
+SW 900,Afatinib,5.0,"shard_00187.parquet,shard_00196.parquet,shard_00202.parquet"
+SW 900,Aspirin,0.05,shard_00198.parquet
+SW 900,Aspirin,0.5,shard_00199.parquet
+SW 900,Aspirin,5.0,shard_00201.parquet
+SW 900,Bexarotene,0.05,shard_00198.parquet
+SW 900,Bexarotene,0.5,shard_00199.parquet
+SW 900,Bexarotene,5.0,shard_00201.parquet
+SW 900,Celecoxib,0.05,shard_00185.parquet
+SW 900,Celecoxib,0.5,shard_00186.parquet
+SW 900,Celecoxib,5.0,shard_00188.parquet
+SW 900,Erlotinib,0.05,shard_00194.parquet
+SW 900,Erlotinib,0.5,shard_00195.parquet
+SW 900,Erlotinib,5.0,shard_00197.parquet
+SW 900,Everolimus,0.05,shard_00185.parquet
+SW 900,Everolimus,0.5,shard_00186.parquet
+SW 900,Everolimus,5.0,shard_00188.parquet
+SW 900,Gefitinib,0.05,shard_00198.parquet
+SW 900,Gefitinib,0.5,shard_00200.parquet
+SW 900,Gefitinib,5.0,shard_00201.parquet
+SW 900,Imiquimod (hydrochloride),0.05,shard_00198.parquet
+SW 900,Imiquimod (hydrochloride),0.5,shard_00200.parquet
+SW 900,Imiquimod (hydrochloride),5.0,shard_00201.parquet
+SW 900,Pentoxifylline,0.05,shard_00199.parquet
+SW 900,Pentoxifylline,0.5,shard_00200.parquet
+SW 900,Pentoxifylline,5.0,shard_00202.parquet
+SW 900,Peretinoin,0.05,shard_00194.parquet
+SW 900,Peretinoin,0.5,shard_00196.parquet
+SW 900,Peretinoin,5.0,shard_00197.parquet
+SW 900,Pioglitazone,0.05,shard_00199.parquet
+SW 900,Pioglitazone,0.5,shard_00200.parquet
+SW 900,Pioglitazone,5.0,shard_00202.parquet
+SW 900,Rapamycin,0.05,shard_00190.parquet
+SW 900,Rapamycin,0.5,shard_00191.parquet
+SW 900,Rapamycin,5.0,"shard_00193.parquet,shard_00205.parquet"
+SW 900,Retinoic acid,0.05,shard_00190.parquet
+SW 900,Retinoic acid,0.5,shard_00191.parquet
+SW 900,Retinoic acid,5.0,"shard_00193.parquet,shard_00205.parquet"
+SW 900,Rosiglitazone,0.05,shard_00194.parquet
+SW 900,Rosiglitazone,0.5,shard_00196.parquet
+SW 900,Rosiglitazone,5.0,shard_00197.parquet

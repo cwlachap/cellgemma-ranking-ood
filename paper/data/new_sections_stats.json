@@ -1,0 +1,431 @@
+{
+ "bicr6": {
+  "n_compounds": 119,
+  "primary_rho_recomputed": 0.20764824961420045,
+  "secondary_rho_recomputed": 0.3063101878479927,
+  "tertiary_rho_recomputed": 0.3430423016664293,
+  "M1_rho_recomputed": 0.05057337019907282,
+  "M2_rho_recomputed": 0.12947252790315333,
+  "oracle_rho_recomputed": 0.38314002570041955,
+  "oracle_n": 113,
+  "median_pearson_CG": 0.0996111446988374,
+  "median_pearson_MDG": 0.090931885239637,
+  "cg_beats_mdg": 85,
+  "own_truth_rank1": 1,
+  "median_cross_dose_truth_pearson_all": 0.2546634485342138,
+  "summary_json": {
+   "eos_rate": 0.9994747899159664,
+   "median_tokens": 633.0,
+   "PRIMARY_MDG_plus_residual": {
+    "rho": 0.20764824961420045,
+    "null_p95": 0.14983415559381863,
+    "perm_p": 0.0111994400279986,
+    "passes_null": true,
+    "drug_bootstrap_95ci": [
+     0.021688086930769932,
+     0.38640366743936216
+    ],
+    "fisher_95ci": [
+     0.02677333425129686,
+     0.37535771498692955
+    ]
+   },
+   "SECONDARY_residual_only": {
+    "rho": 0.3063101878479927,
+    "null_p95": 0.15154136081308875,
+    "perm_p": 0.0002999850007499625,
+    "passes_null": true,
+    "drug_bootstrap_95ci": [
+     0.13853271419882718,
+     0.45680670709486726
+    ],
+    "fisher_95ci": [
+     0.12953539841760364,
+     0.46421406369443496
+    ]
+   },
+   "TERTIARY_residual_vs_truth_minus_MDG": {
+    "rho": 0.3430423016664293,
+    "null_p95": 0.15123095000712147,
+    "perm_p": 0.00014999250037498125,
+    "passes_null": true,
+    "drug_bootstrap_95ci": [
+     0.17630941669956787,
+     0.48902036788373265
+    ],
+    "fisher_95ci": [
+     0.16865097139588417,
+     0.4966092035766756
+    ]
+   },
+   "magnitude_M1_resid_l2": {
+    "rho": 0.05057337019907282,
+    "null_p95": 0.1516650969684375,
+    "perm_p": 0.2911854407279636,
+    "passes_null": false,
+    "drug_bootstrap_95ci": [
+     -0.1428086666425976,
+     0.23934291245045
+    ],
+    "fisher_95ci": [
+     -0.13072875381230567,
+     0.22860240513736632
+    ]
+   },
+   "magnitude_M2_pred_sd": {
+    "rho": 0.12947252790315333,
+    "null_p95": 0.15424094545129385,
+    "perm_p": 0.08059597020148992,
+    "passes_null": false,
+    "drug_bootstrap_95ci": [
+     -0.050356826209126244,
+     0.3012881694826279
+    ],
+    "fisher_95ci": [
+     -0.05249084809140979,
+     0.30311465425792306
+    ]
+   },
+   "paired_diff_ci": {
+    "P_minus_M1": [
+     -0.03873261746158422,
+     0.3496096908369086
+    ],
+    "P_minus_M2": [
+     -0.1337345593161821,
+     0.2872311001850901
+    ],
+    "S_minus_M1": [
+     0.040544049886384874,
+     0.4704281548158463
+    ]
+   },
+   "oracle_cross_dose": {
+    "rho": 0.38314002570041955,
+    "null_p95": 0.15364380382844753,
+    "perm_p": 9.99950002499875e-05,
+    "passes_null": true,
+    "n": 113,
+    "drug_bootstrap_95ci": [
+     0.19966880282193492,
+     0.5430405619777099
+    ]
+   },
+   "VERDICT": "C1-FP PASS"
+  },
+  "subsample_curve": [
+   {
+    "n": 10,
+    "median": 0.25796319447584387,
+    "p05": -0.3103030303030302,
+    "p95": 0.6969696969696969
+   },
+   {
+    "n": 20,
+    "median": 0.22034232657208153,
+    "p05": -0.1432330827067669,
+    "p95": 0.5426798494264625
+   },
+   {
+    "n": 50,
+    "median": 0.20768807611886975,
+    "p05": 0.027731758273498105,
+    "p95": 0.37302391514390065
+   },
+   {
+    "n": 80,
+    "median": 0.2000791145748545,
+    "p05": 0.09785435913561785,
+    "p95": 0.3031415977142336
+   },
+   {
+    "n": 119,
+    "median": 0.20764824961420045,
+    "p05": 0.20764824961420045,
+    "p95": 0.20764824961420045
+   }
+  ],
+  "subsets": {
+   "A7_primary_10": {
+    "n": 10,
+    "primary": 0.4787878787878787,
+    "secondary": 0.5878787878787878,
+    "M1": 0.32121212121212117,
+    "primary_null_p95": 0.5515151515151515
+   },
+   "fresh_109": {
+    "n": 109,
+    "primary": 0.14757015236626106,
+    "secondary": 0.2717131677172701,
+    "M1": -0.01600874805107635,
+    "primary_null_p95": 0.15932576826241854
+   }
+  },
+  "qc_columns": [
+   "drug",
+   "tier",
+   "n",
+   "eos",
+   "median_tokens",
+   "median_signed_genes"
+  ],
+  "egfr_fullplate": [
+   {
+    "drug": "afatinib",
+    "concentration": "10.0 uM",
+    "pearson_CellGemma": 0.1119089659137781,
+    "pearson_MDG": 0.0934135351893599,
+    "own_truth_rank": 58
+   },
+   {
+    "drug": "erlotinib",
+    "concentration": "10.0 uM",
+    "pearson_CellGemma": 0.2488028040490815,
+    "pearson_MDG": 0.2449708770993643,
+    "own_truth_rank": 26
+   },
+   {
+    "drug": "gefitinib",
+    "concentration": "10.0 uM",
+    "pearson_CellGemma": 0.2810494412338589,
+    "pearson_MDG": 0.2594854236432064,
+    "own_truth_rank": 23
+   },
+   {
+    "drug": "lapatinib",
+    "concentration": "10.0 uM",
+    "pearson_CellGemma": 0.1526698039226241,
+    "pearson_MDG": 0.1378611386224477,
+    "own_truth_rank": 48
+   }
+  ],
+  "egfr_fullplate_cg_minus_mdg": {
+   "afatinib": 0.0184954307244182,
+   "erlotinib": 0.003831926949717207,
+   "gefitinib": 0.021564017590652462,
+   "lapatinib": 0.01480866530017641
+  },
+  "pearson_MDG_rank_of_gefitinib_among_119": 24,
+  "cross_dose_truth": {
+   "afatinib": 0.1484263168821052,
+   "panobinostat": 0.8500211204060961,
+   "erlotinib": 0.3866344047714541,
+   "gefitinib": 0.3972385292068139
+  },
+  "a7_best_truth": {
+   "afatinib": "gefitinib",
+   "atorvastatin": "gefitinib",
+   "calcitriol": "gefitinib",
+   "erlotinib": "gefitinib",
+   "gefitinib": "gefitinib",
+   "palbociclib": "palbociclib",
+   "panobinostat": "panobinostat",
+   "selumetinib": "gefitinib",
+   "trametinib": "trametinib",
+   "vorinostat": "panobinostat"
+  },
+  "a7_n_best_is_gefitinib": 6,
+  "a7_n_best_is_gefitinib_excluding_itself": 5,
+  "a7_egfr_resid_r": {
+   "afatinib": 0.0416611088159014,
+   "erlotinib": -0.0185836506956138,
+   "gefitinib": 0.0784299712421756
+  },
+  "a7_egfr_cg_minus_mdg": {
+   "afatinib": 0.01940718668539891,
+   "erlotinib": 0.0019383545759663057,
+   "gefitinib": 0.01851937989847685
+  },
+  "a7_pearson_MDG_by_drug": {
+   "afatinib": 0.0934135351893599,
+   "atorvastatin": 0.0561278724796753,
+   "calcitriol": -0.1033186815370278,
+   "erlotinib": 0.2449708770993643,
+   "gefitinib": 0.2594854236432064,
+   "palbociclib": 0.1879539532608171,
+   "panobinostat": 0.2252108884310038,
+   "selumetinib": 0.0581078790060731,
+   "trametinib": 0.2288731236479798,
+   "vorinostat": 0.2064186511776707
+  }
+ },
+ "prefix": {
+  "uncorrected_capped_by_N": {
+   "50": {
+    "pearson_delta_med": 0.401731504613863,
+    "pearson_resid_med": 0.0998006750575237,
+    "margin_med": 0.0535837974782513,
+    "margin_wilcoxon_p_vs0": 0.172607421875,
+    "delta_minus_MDG_med": -0.0223585834960395,
+    "delta_minus_MDG_wilcoxon_p": 0.267578125
+   },
+   "100": {
+    "pearson_delta_med": 0.4059837616697906,
+    "pearson_resid_med": 0.1109656377981491,
+    "margin_med": 0.0632981940505574,
+    "margin_wilcoxon_p_vs0": 0.172607421875,
+    "delta_minus_MDG_med": -0.0298666294324161,
+    "delta_minus_MDG_wilcoxon_p": 0.267578125
+   },
+   "200": {
+    "pearson_delta_med": 0.3911279078578316,
+    "pearson_resid_med": 0.1184056177231438,
+    "margin_med": 0.0670368579640097,
+    "margin_wilcoxon_p_vs0": 0.0352783203125,
+    "delta_minus_MDG_med": -0.0375175820550564,
+    "delta_minus_MDG_wilcoxon_p": 0.2957763671875
+   },
+   "300": {
+    "pearson_delta_med": 0.3774376824803225,
+    "pearson_resid_med": 0.1178995410009807,
+    "margin_med": 0.0668899782411541,
+    "margin_wilcoxon_p_vs0": 0.029541015625,
+    "delta_minus_MDG_med": -0.0428510535382993,
+    "delta_minus_MDG_wilcoxon_p": 0.267578125
+   },
+   "1000": {
+    "pearson_delta_med": 0.342878199920005,
+    "pearson_resid_med": 0.1026634916642587,
+    "margin_med": 0.0583858784368339,
+    "margin_wilcoxon_p_vs0": 0.0166015625,
+    "delta_minus_MDG_med": -0.0598200073374523,
+    "delta_minus_MDG_wilcoxon_p": 0.267578125
+   },
+   "full": {
+    "pearson_delta_med": 0.2368848652821818,
+    "pearson_resid_med": 0.0729432319360282,
+    "margin_med": 0.0344634567309517,
+    "margin_wilcoxon_p_vs0": 0.013427734375,
+    "delta_minus_MDG_med": -0.1489459358018888,
+    "delta_minus_MDG_wilcoxon_p": 0.0245361328125
+   }
+  },
+  "ceiling_first4_full": {
+   "pearson_delta": 0.4746768614414551,
+   "pearson_resid": 0.20772418378874902,
+   "margin": 0.13876686264425975,
+   "MDG_only": 0.3822418163742475
+  },
+  "ceiling_32draw_full": {
+   "pearson_delta": 0.48598445802632284,
+   "pearson_resid": 0.2219860901012475,
+   "margin": 0.15124695276406352
+  },
+  "unc_best": {
+   "pearson_delta": {
+    "N": "100",
+    "value": 0.40598376166979067
+   },
+   "pearson_resid": {
+    "N": "200",
+    "value": 0.11840561772314384
+   },
+   "margin": {
+    "N": "200",
+    "value": 0.06703685796400975
+   }
+  },
+  "onset80_median": {
+   "Hs766T_A6": 973.5,
+   "SW900_tahoe_A6": 590.0,
+   "SW900_uncorrected": 669.0,
+   "patient_or_DOK": 1217.0,
+   "tissue_raw": 977.0,
+   "tissue_transformed": 960.5
+  },
+  "onset80_p10": {
+   "Hs766T_A6": 582.0,
+   "SW900_tahoe_A6": 485.8,
+   "SW900_uncorrected": 346.70000000000005,
+   "patient_or_DOK": 674.6,
+   "tissue_raw": 368.0,
+   "tissue_transformed": 417.7
+  },
+  "first_dup_median_tissue_raw": 132.0,
+  "hs766t": {
+   "200": {
+    "n_drugs": 8.0,
+    "capped_pearson_delta": 0.4053066320037408,
+    "EOS_sameN_pearson_delta": 0.4053588118603368,
+    "EOS_full_pearson_delta": 0.3750538299511823,
+    "capped_minus_EOSfull_pearson_delta_p": 0.0546875,
+    "capped_pearson_resid": 0.1132342331872648,
+    "EOS_sameN_pearson_resid": 0.1118288486863811,
+    "EOS_full_pearson_resid": 0.1189744961674257,
+    "capped_minus_EOSfull_pearson_resid_p": 0.546875,
+    "capped_margin": 0.0642866992377926,
+    "EOS_sameN_margin": 0.0607159219166419,
+    "EOS_full_margin": 0.0759037862434454,
+    "capped_minus_EOSfull_margin_p": 0.3125,
+    "MDG_only": 0.3963775323848868
+   },
+   "full": {
+    "n_drugs": 8.0,
+    "capped_pearson_delta": 0.3461194248333502,
+    "EOS_sameN_pearson_delta": 0.3750538299511823,
+    "EOS_full_pearson_delta": 0.3750538299511823,
+    "capped_minus_EOSfull_pearson_delta_p": 0.84375,
+    "capped_pearson_resid": 0.1641583139501701,
+    "EOS_sameN_pearson_resid": 0.1189744961674257,
+    "EOS_full_pearson_resid": 0.1189744961674257,
+    "capped_minus_EOSfull_pearson_resid_p": 0.0546875,
+    "capped_margin": 0.1328963775317986,
+    "EOS_sameN_margin": 0.0759037862434454,
+    "EOS_full_margin": 0.0759037862434454,
+    "capped_minus_EOSfull_margin_p": 0.0078125,
+    "MDG_only": 0.3963775323848868
+   }
+  },
+  "delta_minus_MDG_range_N50_1000": [
+   -0.1489459358018888,
+   -0.0223585834960395
+  ]
+ },
+ "convention": {
+  "n_lines": 47,
+  "raw_self": {
+   "median": 0.138,
+   "min": 0.011,
+   "max": 0.245,
+   "n_ge_0.426": 0
+  },
+  "cal_self": {
+   "median": 0.482,
+   "min": 0.265,
+   "max": 0.536,
+   "n_ge_0.426": 36
+  },
+  "lenbug_self": {
+   "median": 0.324,
+   "min": 0.262,
+   "max": 0.401,
+   "n_ge_0.426": 0
+  },
+  "cal_nearest_other": {
+   "median": 0.367,
+   "min": 0.257,
+   "max": 0.418,
+   "n_ge_0.426": 0
+  },
+  "tahoe_line_vs_nearest_other_tahoe": {
+   "median": 0.409,
+   "min": 0.329,
+   "max": 0.559,
+   "n_ge_0.426": 17
+  },
+  "dok_builds_max_kendall": {
+   "SW900_tahoe (reference, EOS)": 0.847,
+   "SW900_depmap (CAP)": 0.243,
+   "SW900_depmap_tahoecal (EOS 2/2; factor incl. SW 900)": 0.497,
+   "DOK_lenadj_corr (CAP, current primary)": 0.257,
+   "DOK_fpkm_corr (built, never calibrated)": 0.22,
+   "DOK_lenadj_corr_tahoecal (CAP)": 0.234,
+   "DOK_GSE224317_counts_tahoecal (CAP)": 0.3,
+   "NEW DOK_fpkm_corr_tahoecal": 0.222,
+   "NEW DOK_fpkm_corr_tahoecal_N1": 0.184,
+   "NEW DOK_fpkm_corr_tahoecal_N2": 0.2,
+   "NEW DOK_fpkm_corr_tahoecal_N3": 0.197,
+   "NEW DOK_GSE224317_counts_perkb_tahoecal (sensitivity)": 0.267
+  }
+ }
+}
