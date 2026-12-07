@@ -41,7 +41,7 @@ box(0, 8, 48.5, 22, f'Primary-tissue scRNA-seq Source (oral or non-oral)\n'
     f'• oral identity test (E1): {E1["tissue_all"]["n"]-E1["tissue_all"]["eos"]}/{E1["tissue_all"]["n"]} draws capped\n'
     '→ truncated list; later ranks are not interpretable', '#fdedec', ec='#c0392b', fs=6.2)
 arrow(86, 41.2, 80, 31.2, color='#1e8449'); arrow(74, 41.2, 26, 31.2, color='#c0392b')
-ax.text(78, 37.2, 'terminates', color='#1e8449', fontsize=6.5, ha='left'); ax.text(43, 37.6, 'fails to terminate', color='#c0392b', fontsize=6.5, ha='center')
+ax.text(87.4, 35.6, 'terminates', color='#1e8449', fontsize=6.5, ha='left', va='center'); ax.text(43, 37.6, 'fails to terminate', color='#c0392b', fontsize=6.5, ha='center')
 ax.text(50, 2.5, 'Termination failure occurs inside Stage 1 (the language model essentially never emits the stop token);\n'
         'Stage 2 is never reached with a complete ranked list. Nothing in the prompt template differs between the two cases;\n'
         'only the 1,000 gene names in "Source:" (and the derived Mean Global list) change.', ha='center', va='center', fontsize=6.5, style='italic')

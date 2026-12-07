@@ -14,8 +14,16 @@ fig, axs = plt.subplots(2, 2, figsize=(7.2, 6.0), gridspec_kw=dict(wspace=0.36, 
 ax = axs[0, 0]; rx = rankdata(pc.rev_pred_primary); ry = rankdata(pc.rev_truth)
 col = [C_E if d in EGFR else C_H if d in HDAC else '#95a5a6' for d in pc.drug]
 ax.scatter(rx, ry, s=12, c=col, edgecolor='black', lw=0.25)
+# Offsets in points, with a thin leader, so neighbouring labels do not share a corner.
+OFF_A = {'vorinostat': (-16, 2, 'right', 'bottom'), 'panobinostat': (-18, -10, 'right', 'top'),
+         'lapatinib': (-10, -2, 'right', 'center'), 'afatinib': (-18, 8, 'right', 'bottom'),
+         'gefitinib': (-18, -4, 'right', 'top'), 'erlotinib': (-10, -4, 'right', 'center')}
 for i, d in enumerate(pc.drug):
-    if d in EGFR + HDAC: ax.annotate(d, (rx[i], ry[i]), fontsize=5.3, xytext=(3, 2), textcoords='offset points')
+    if d in EGFR + HDAC:
+        dx, dy, ha, va = OFF_A[d]
+        ax.annotate(d, (rx[i], ry[i]), fontsize=5.3, xytext=(dx, dy), textcoords='offset points',
+                    ha=ha, va=va,
+                    arrowprops=dict(arrowstyle='-', lw=0.35, color='#555555', shrinkA=1.5, shrinkB=1.5), zorder=5)
 rho = spearmanr(pc.rev_pred_primary, pc.rev_truth).correlation
 ax.set_xlabel('Rank of predicted reversal score (CellGemma)'); ax.set_ylabel('Rank of measured reversal score (L1000)')
 ax.set_title(f'Primary: Spearman ρ = {rho:.3f}, n = {len(pc)}', loc='left', fontsize=7.5); panel(ax, 'A', x=-0.27)
@@ -49,8 +57,15 @@ ax = axs[1, 1]
 ax.scatter(pc.pearson_MDG, pc.pearson_CellGemma, s=10, c=col, edgecolor='black', lw=0.25)
 lim = [min(pc.pearson_MDG.min(), pc.pearson_CellGemma.min()) - 0.02, max(pc.pearson_MDG.max(), pc.pearson_CellGemma.max()) + 0.02]
 ax.plot(lim, lim, color='black', lw=0.6, ls=':'); ax.set_xlim(lim); ax.set_ylim(lim)
+OFF_D = {'vorinostat': (-26, 0, 'right', 'center'), 'panobinostat': (0, 16, 'left', 'bottom'),
+         'lapatinib': (-6, 4, 'right', 'bottom'), 'afatinib': (-22, 0, 'right', 'bottom'),
+         'gefitinib': (4, -20, 'left', 'top'), 'erlotinib': (4, -6, 'left', 'top')}
 for i, d in enumerate(pc.drug):
-    if d in EGFR + HDAC: ax.annotate(d, (pc.pearson_MDG[i], pc.pearson_CellGemma[i]), fontsize=5.3, xytext=(3, -6 if d in EGFR else 2), textcoords='offset points')
+    if d in EGFR + HDAC:
+        dx, dy, ha, va = OFF_D[d]
+        ax.annotate(d, (pc.pearson_MDG[i], pc.pearson_CellGemma[i]), fontsize=5.3, xytext=(dx, dy), textcoords='offset points',
+                    ha=ha, va=va,
+                    arrowprops=dict(arrowstyle='-', lw=0.35, color='#555555', shrinkA=1.5, shrinkB=1.5), zorder=5)
 nb = int((pc.pearson_CellGemma > pc.pearson_MDG).sum())
 ax.text(0.03, 0.95, f'CellGemma > MDG in {nb}/{len(pc)}\nmedian {pc.pearson_CellGemma.median():.3f} vs {pc.pearson_MDG.median():.3f}', transform=ax.transAxes, fontsize=6.2, va='top')
 ax.set_xlabel('MDG alone: corr(MDG, δ_true)'); ax.set_ylabel('Pearson Δ: corr(MDG + δ̂, δ_true)')

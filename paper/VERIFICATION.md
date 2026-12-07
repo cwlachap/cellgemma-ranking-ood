@@ -1,4 +1,4 @@
-# Number verification log — current through manuscript v0.17
+# Number verification log — current through manuscript v0.17.1
 
 Started at v0.2 (2026-12-05); sections are appended per version and amendment.
 
@@ -262,3 +262,7 @@ Data vs public c5d9a91 after the v0.16 `run_all.sh`: see the v0.16 report; new f
 |---|---|---|---|
 | Pooled EOS, descriptive | low-similarity Sources 2/30 (A12 tissue 1/20 + A13 1/10) vs high-similarity Sources 20/20 (A12 controls 10/10 + 10/10) | matches §3.5 counts already in the manuscript | `MANUSCRIPT.md` §3.5 |
 | Fisher exact, two-sided | p = 4.901 × 10⁻¹² (4.901e-12) | recomputed | `scipy.stats.fisher_exact([[2, 28], [20, 0]])` |
+
+## v0.17.1 note (2026-12-07)
+
+Figure label layout in Fig. 1 and Fig. 2A/2D only; no number changed; availability cites release tag v0.17.1.
