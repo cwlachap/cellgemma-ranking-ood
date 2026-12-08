@@ -71,4 +71,4 @@ ax.text(0.03, 0.95, f'CellGemma > MDG in {nb}/{len(pc)}\nmedian {pc.pearson_Cell
 ax.set_xlabel('MDG alone: corr(MDG, δ_true)'); ax.set_ylabel('Pearson Δ: corr(MDG + δ̂, δ_true)')
 ax.scatter([], [], c=C_E, s=10, label='EGFR-class'); ax.scatter([], [], c=C_H, s=10, label='HDAC inhibitors'); ax.legend(frameon=False, fontsize=5.8, loc='lower right')
 ax.set_title('Gene-level accuracy per compound', loc='left'); panel(ax, 'D', x=-0.2)
-save(fig, 'Fig2_compound_ranking')
+save(fig, 'Fig6_compound_ranking')

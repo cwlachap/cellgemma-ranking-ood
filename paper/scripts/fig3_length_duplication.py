@@ -66,7 +66,7 @@ ax.set_xlabel('Tokens generated per draw'); ax.set_ylabel('Repeated-gene mention
 ax.set_ylim(0.6, 2e5); ax.legend(frameon=False, loc='upper left', fontsize=5.6, markerscale=2)
 ax.set_title('Every draw: length vs duplication', loc='left'); panel(ax, 'D', x=-0.2)
 fig.text(0.5, 0.005, f'*Primary tissue includes original, ribo/MT-depleted and transformed tissue Sources (E1, E3, E4).\nPanel B omits the {int((d.cls == "other").sum())} draws from other Sources (shown in D).', ha='center', fontsize=6, style='italic')
-save(fig, 'Fig4_length_and_duplication')
+save(fig, 'Fig3_length_and_duplication')
 json.dump(dict(mwu_tissuecap_vs_cultcap=p, groups={g[0].replace('\n', ' '): dict(n=len(g[1]), median=float(g[1].dup_gene.median()), q25=float(g[1].dup_gene.quantile(.25)), q75=float(g[1].dup_gene.quantile(.75))) for g in groups}),
           open(PAPER / 'data/fig3_stats.json', 'w'), indent=1)
 print(open(PAPER / 'data/fig3_stats.json').read())

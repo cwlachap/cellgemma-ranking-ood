@@ -10,4 +10,4 @@ ax.axhline(0.150, color='0.5', ls=':', lw=0.8); ax.text(1.0, 0.157, 'null p95 �
 ax.axhline(0, color='0.8', lw=0.6)
 ax.set_xlabel('λ (weight on MDG in λ·MDG + mean residual)'); ax.set_ylabel('Spearman ρ vs measured reversal (n = 119)')
 ax.set_xlim(-0.02, 1.02); ax.legend(frameon=False, loc='upper right', bbox_to_anchor=(1.0, 0.82))
-save(fig, 'Fig8_lambda_sweep_both_spaces')
+save(fig, 'Fig7_lambda_sweep_both_spaces')

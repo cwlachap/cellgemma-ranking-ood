@@ -89,4 +89,4 @@ ax.set_xlim(-0.05, 1.05); ax.set_xlabel('Fraction terminating (32 draws per drug
 ax.legend(loc='lower left', bbox_to_anchor=(-0.08, -0.3), ncol=2, frameon=False, fontsize=6, handletextpad=0.3, columnspacing=0.8)
 ax.set_title('In-distribution lines: drug dependence (A6 panel)', loc='left')
 panel(ax, 'C', x=-0.3)
-save(fig, 'Fig3_termination_by_baseline')
+save(fig, 'Fig2_termination_by_baseline')

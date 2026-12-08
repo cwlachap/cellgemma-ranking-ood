@@ -36,4 +36,4 @@ for ax, c1, c2, c3, lab in [(axs[2], 'capped_pearson_delta', 'EOS_sameN_pearson_
 axs[2].set_ylim(0.25, 0.45); axs[3].set_ylim(0.0, 0.2)
 axs[2].set_title('Hs 766T (in-distribution)', loc='left', fontsize=8); axs[3].set_title('Capped ≠ degraded', loc='left', fontsize=8)
 panel(axs[2], 'C', x=-0.3); panel(axs[3], 'D', x=-0.3)
-save(fig, 'Fig7_prefix_salvage')
+save(fig, 'Fig8_prefix_salvage')

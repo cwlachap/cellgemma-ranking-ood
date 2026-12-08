@@ -72,4 +72,4 @@ ax.axhline(0.521, color=C_CULT, lw=0.7, ls='--'); ax.text(9.6, 0.535, 'SW 900 si
 ax.axhspan(0.398, 0.426, color='grey', alpha=0.3, lw=0); ax.text(9.6, 0.44, 'DOK-set gap 0.398–0.426 (≈ self-match level, Fig. 5D)', fontsize=5.5, ha='right')
 ax.set_xticks(range(len(order))); ax.set_xticklabels(['orig.', 'ribo−', 'MT−', 'both−', 'down-wt', 'pb10', 'pb50', 'requant', 'renorm', 'combo'], rotation=45, fontsize=6)
 ax.set_ylim(0, 0.92); ax.set_ylabel('Nearest-Tahoe-line Kendall τ'); ax.set_title('No variant approaches a Tahoe line', loc='left'); panel(ax, 'C', x=-0.3)
-save(fig, 'Fig6_rescue_attempts')
+save(fig, 'Fig5_rescue_attempts')

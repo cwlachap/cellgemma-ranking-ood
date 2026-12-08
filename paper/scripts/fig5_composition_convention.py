@@ -46,7 +46,7 @@ for i, (c, lab, col) in enumerate(cols):
 ax.axhline(0.426, color='grey', ls='--', lw=0.7); ax.text(-0.35, 0.434, 'τ = 0.426', fontsize=5.5, ha='left', color='grey')
 ax.set_xticks(range(len(cols))); ax.set_xticklabels([c[1] for c in cols], rotation=40, ha='right', fontsize=5.3)
 ax.set_ylim(0, 0.66); ax.set_ylabel('Kendall τ (Source vs Tahoe line Source)'); ax.set_title('Convention, not identity (47 lines, LOO)', loc='left'); panel(ax, 'D', x=-0.25)
-save(fig, 'Fig5_composition_and_convention')
+save(fig, 'Fig4_composition_and_convention')
 json.dump(dict(n_sources=len(t), spearman_ribo=[rho_r.statistic, rho_r.pvalue], spearman_tau=[rho_t.statistic, rho_t.pvalue],
                max_tau_capping_dokfix=float(t[(t.experiment == 'E2') & (t.eos == 0)].nearest_tau.max()),
                min_tau_eos_dokfix=float(t[(t.experiment == 'E2') & (t.eos_rate >= 0.5)].nearest_tau.min()),

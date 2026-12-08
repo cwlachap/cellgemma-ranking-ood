@@ -1,0 +1,25 @@
+{
+  "statistic": "PRIMARY Spearman, rev(MDG + mean residual) vs measured reversal",
+  "n_compounds": 119,
+  "n_draws": 16,
+  "n_bootstrap": 10000,
+  "seed": 20261205,
+  "method": "Each replicate resamples the 119 compounds with replacement and resamples the 16 scoring-draw indices once, applying that draw sample to every compound (clustered by draw). Prediction is rev(mean of MDG+residual over the resampled draws). Truth reversals are the archived values and follow the compound resample. Percentile 95% interval.",
+  "rho": 0.20745657217055416,
+  "archived_rho": 0.20764824961420045,
+  "ci95": [
+    -0.010102283718326062,
+    0.39259669262815605
+  ],
+  "ci95_reported_3dp": [
+    -0.01,
+    0.393
+  ],
+  "rho_published": 0.20764824961420045,
+  "ci_excludes_zero": false,
+  "fraction_replicates_positive": 0.9692,
+  "drug_level_bootstrap_95ci_archived": [
+    0.021688086930769932,
+    0.38640366743936216
+  ]
+}
