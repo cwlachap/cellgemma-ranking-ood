@@ -1,4 +1,4 @@
-# Number verification log — current through manuscript v0.20
+# Number verification log — current through manuscript v0.20.1
 
 Started at v0.2 (2026-12-05); sections are appended per version and amendment.
 
@@ -322,3 +322,7 @@ Script rename (git mv; `save()` filenames unchanged):
 | `fig7_prefix_salvage.py` | `fig8_prefix_salvage.py` | `Fig8_prefix_salvage` |
 
 `paper/scripts/v0.1_frozen/` was not renamed. Availability, §6 and the README cite release tag v0.20. Version history that had lived in the §6 parenthesis is `paper/CHANGELOG.md`. Abstract length: **366** words Motivation–Conclusion, **386** including Availability (`paper/scripts/abstract_wordcount.py`).
+
+## v0.20.1 note (2026-12-08)
+
+Text only. No number changed. The crossed two-way bootstrap interpretation stays in §3.4 (CI [−0.010, 0.393], 16 clusters, 96.9% of replicates positive, `fraction_replicates_positive` = 0.9692). §2.1 now describes the procedure only. §4.1 points at that paragraph and does not restate 96.9%. Availability, §6 and the README cite release tag v0.20.1.

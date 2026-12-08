@@ -2,6 +2,10 @@
 
 Version history for the manuscript and the public repository. The running draft log also sits at the top of `paper/MANUSCRIPT.md`. Release tags are annotated and are not moved.
 
+## v0.20.1 — 2026-12-08
+
+Text only. The crossed two-way bootstrap caveat is stated once, in §3.4. §2.1 describes the procedure and points to §3.4. §4.1 keeps a one-clause pointer and does not restate 96.9% or the width of the interval. No number changed. Availability cites release tag v0.20.1.
+
 ## v0.20 — 2026-12-08
 
 The pre-registered compound ranking is reported as a PASS on all four pre-registered conditions (Spearman ρ = 0.208, 119 compounds, perm p = 0.011, drug-level 95% CI [0.022, 0.386]) that is not separable from a magnitude-only predictor. A post hoc crossed two-way sensitivity, resampling the 119 compounds and, independently, the 16 scoring-draw indices (16 clusters), has a 95% CI of [−0.010, 0.393]. With only 16 clusters the interval is wide; 96.9% of replicates are positive. It does not overrule the pre-registered verdict.
