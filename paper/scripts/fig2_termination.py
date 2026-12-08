@@ -38,7 +38,9 @@ panel(ax, 'A', x=-0.07)
 ax = fig.add_subplot(gs[1, 0])
 rows = [
  ('In-distribution cultured line', None, None),
- ('SW 900, Tahoe DMSO pseudobulk', d[d.baseline.isin(SW900_TAHOE)], C_CULT),
+ # Pooled Tahoe SW 900 Source (τ = 0.847): anchor + E1 label + the E2 splice that reuses that Source.
+ # Excludes SW900_k20single (τ = 0.521, six draws). Matches the manuscript 483/530, not SW900_TAHOE (535).
+ ('SW 900, pooled Tahoe DMSO Source', d[d.baseline.isin(['anchor_SW_900_tahoe', 'SW900_tahoe', 'splice_SW900src_DOKmg'])], C_CULT),
  ('Hs 766T, Tahoe DMSO pseudobulk', d[d.baseline == 'Hs_766T_tahoe_k20_v2'], C_CULT),
  ('BICR6 (HNSCC), L1000 DMSO', d[d.baseline == 'BICR6_l1000_level3'], C_CULT),
  ('Primary tissue / patient scRNA-seq', None, None),

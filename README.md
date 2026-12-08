@@ -1,5 +1,7 @@
 # cellgemma-ranking-ood
 
+**Paper title.** CellGemma fails silently: Source construction convention, not cell identity, governs non-termination.
+
 Independent evaluation of Google DeepMind’s **CellGemma e4b** (community Q8_0 GGUF on llama.cpp): silent non-termination when the baseline `Source:` is off the fine-tuning distribution, a one-sided nearest-Tahoe-line Kendall τ construction screen, and a thin secondary compound-ranking signal on the BICR6 L1000 plate.
 
 Manuscript draft: [`paper/MANUSCRIPT.md`](paper/MANUSCRIPT.md)  
@@ -42,6 +44,6 @@ Model completions are outputs of CellGemma; use of the model is governed by its 
 
 ## Citation
 
-Cite the code and data as release tag `v0.17.1`: https://github.com/cwlachap/cellgemma-ranking-ood/releases/tag/v0.17.1. The preprint citation will be added when the bioRxiv posting is public.
+Cite the code and data as release tag `v0.18`: https://github.com/cwlachap/cellgemma-ranking-ood/releases/tag/v0.18. The preprint citation will be added when the bioRxiv posting is public.
 
 Author: Copeland Lachapelle, Independent researcher. Correspondence: lachapellecopeland@gmail.com

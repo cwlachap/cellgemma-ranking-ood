@@ -1,4 +1,4 @@
-# Number verification log — current through manuscript v0.17.1
+# Number verification log — current through manuscript v0.18
 
 Started at v0.2 (2026-12-05); sections are appended per version and amendment.
 
@@ -266,3 +266,7 @@ Data vs public c5d9a91 after the v0.16 `run_all.sh`: see the v0.16 report; new f
 ## v0.17.1 note (2026-12-07)
 
 Figure label layout in Fig. 1 and Fig. 2A/2D only; no number changed; availability cites release tag v0.17.1.
+
+## v0.18 note (2026-12-08)
+
+Text and one figure grouping, no new analysis. Uncalibrated SW 900 in the abstract and in the §4.5 construction-convention bullet now says terminated in 0/8 (the §3.2.2 wording). The L1000 landmark sentence in §2.6 cites [4, §A.3.2]. Fig. 3B's SW 900 point is the pooled Tahoe Source, 483/530 (`anchor_SW_900_tahoe` 476/523 + `SW900_tahoe` 6/6 + `splice_SW900src_DOKmg` 1/1, source hash `723dd1b6c238`, τ = 0.847). The previous n = 535 was `SW900_TAHOE` in `common.py` (those three labels were not the set: it added six `SW900_k20single` draws, all terminated, τ = 0.521, and omitted the one splice draw). `common.SW900_TAHOE` is unchanged, so other figures and `stats_summary.json` still use 535 where they pool that label set. Abstract length: **300 words** Motivation–Conclusion, **320** including Availability (`paper/scripts/abstract_wordcount.py`). Availability, §6 and the README cite release tag v0.18.
