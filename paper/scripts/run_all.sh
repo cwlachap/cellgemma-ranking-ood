@@ -15,12 +15,12 @@ python3 a12_context_stats.py > ../data/a12_context_stats.log   # A12 cross-runti
 python3 a13_summary.py > ../data/a13_summary.log   # A13 uncalibrated SW 900 under transformers, from hf_transformers_check_a13/results.jsonl (no model needed)
 python3 abstract_wordcount.py > ../data/abstract_wordcount.log   # abstract length check (rule in the script docstring)
 python3 fig1_schematic.py
-python3 fig2_ranking.py                 # -> Fig6_compound_ranking
 python3 fig2_termination.py          # -> Fig2_termination_by_baseline
 python3 fig3_length_duplication.py   # -> Fig3_length_and_duplication
-python3 fig5_composition_convention.py  # -> Fig4_composition_and_convention
+python3 fig4_composition_convention.py  # -> Fig4_composition_and_convention
 python3 fig5_rescue.py               # -> Fig5_rescue_attempts
-python3 fig7_prefix_salvage.py       # -> Fig8_prefix_salvage
-python3 fig8_lambda_sweep.py          # -> Fig7_lambda_sweep_both_spaces (reads data/lambda_sweep_both_spaces.csv)
+python3 fig6_ranking.py              # -> Fig6_compound_ranking
+python3 fig7_lambda_sweep.py         # -> Fig7_lambda_sweep_both_spaces (reads data/lambda_sweep_both_spaces.csv)
+python3 fig8_prefix_salvage.py       # -> Fig8_prefix_salvage
 python3 primary_draw_cluster_bootstrap.py  # CI from paper/data/primary_per_draw_sigpred.npz
 echo "all done"

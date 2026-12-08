@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fig 2 (v0.2). Compound ranking on the BICR6 L1000 plate (119 compounds x 16 draws; frozen Amendment-9 scorer outputs in
+"""Fig 6. Compound ranking on the BICR6 L1000 plate (119 compounds x 16 draws; frozen Amendment-9 scorer outputs in
 bicr6/fullplate/results_fullplate_119x16/). A: predicted vs measured reversal rank; B: Spearman rho with drug-bootstrap 95% CI and
 permutation-null p95 for each score; C: subsample curve; D: per-compound Pearson, CellGemma vs MDG prior."""
 import json, sys; sys.path.insert(0, __import__('os').path.dirname(__file__))

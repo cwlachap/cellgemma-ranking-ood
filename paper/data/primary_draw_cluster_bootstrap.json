@@ -4,7 +4,7 @@
   "n_draws": 16,
   "n_bootstrap": 10000,
   "seed": 20261205,
-  "method": "Each replicate resamples the 119 compounds with replacement and resamples the 16 scoring-draw indices once, applying that draw sample to every compound (clustered by draw). Prediction is rev(mean of MDG+residual over the resampled draws). Truth reversals are the archived values and follow the compound resample. Percentile 95% interval.",
+  "method": "Post hoc sensitivity, not the pre-registered analysis. Each replicate resamples the 119 compounds with replacement and, independently, the 16 scoring-draw indices, applying that draw sample identically to every compound (16 clusters). Prediction is rev(mean of MDG+residual over the resampled draws). Truth reversals are the archived values and follow the compound resample. Percentile 95% interval. With only 16 clusters the interval is wide and can be conservative or unstable. It does not overrule the pre-registered verdict. The label-permutation null is unaffected by seed sharing.",
   "rho": 0.20745657217055416,
   "archived_rho": 0.20764824961420045,
   "ci95": [

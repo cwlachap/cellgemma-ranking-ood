@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fig 5 (v0.2). A: ribosomal vs MT share; B: termination vs ribosomal genes in top 1,000; C: termination vs nearest-Tahoe-line Kendall tau
+"""Fig 4. A: ribosomal vs MT share; B: termination vs ribosomal genes in top 1,000; C: termination vs nearest-Tahoe-line Kendall tau
 (paper/data/source_table.csv); D: construction-convention benchmark from dok_convention_audit/benchmark_47_lines_loo.csv."""
 import json
 import sys; sys.path.insert(0, __import__('os').path.dirname(__file__))

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fig 7 (v0.2). Prefix salvage (prefix_salvage/tables, re-run and byte-compared in paper/reverify/prefix_salvage_rerun).
+"""Fig 8. Prefix salvage (prefix_salvage/tables, re-run and byte-compared in paper/reverify/prefix_salvage_rerun).
 A/B: SW 900 DepMap-uncorrected input (54 capped draws, 14 drugs, 4 capped draws pooled per drug), medians over drugs vs prefix length N.
 C/D: Hs 766T Tahoe input (8 drugs, k matched per drug): capped vs EOS draws truncated to the same N."""
 import sys; sys.path.insert(0, __import__('os').path.dirname(__file__))

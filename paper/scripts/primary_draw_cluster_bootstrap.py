@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
-"""Draw-clustered bootstrap of the C1-FP PRIMARY Spearman (ρ = 0.208, 119 compounds).
+"""Post hoc crossed two-way bootstrap of the C1-FP PRIMARY Spearman (ρ = 0.208, 119 compounds).
 
-The drug-level bootstrap resamples compounds and treats their PRIMARY scores as
-fixed. Compounds in one draw index can share a sampling seed, so those scores
-are not independent. This bootstrap resamples the 119 compounds and, in the
-same replicate, resamples the 16 scoring-draw indices once and applies that
-draw sample to every compound (clustered by draw). A compound's prediction in
-a replicate is rev(mean over the resampled draws of MDG + that draw's residual).
-Truth reversals are the archived per-compound values and move with the compound
-resample. 10,000 replicates, seed 20261205 (the drug-level bootstrap seed),
-percentile 95% interval.
+The pre-registered drug-level bootstrap resamples compounds and treats their
+PRIMARY scores as fixed. Compounds in one draw index can share a sampling seed,
+so those scores are not independent. This sensitivity resamples the 119
+compounds with replacement and, independently, the 16 scoring-draw indices,
+applying that draw sample identically to every compound (16 clusters). A
+compound's prediction in a replicate is rev(mean over the resampled draws of
+MDG + that draw's residual). Truth reversals are the archived per-compound
+values and move with the compound resample. 10,000 replicates, seed 20261205
+(the drug-level bootstrap seed), percentile 95% interval. With only 16 clusters
+the interval is wide and can be conservative or unstable. It does not overrule
+the pre-registered verdict, and the label-permutation null is unaffected.
 
 Per-draw signature-gene predictions are cached in
 paper/data/primary_per_draw_sigpred.npz so a rerun does not need the decoder.
@@ -162,11 +164,13 @@ def bootstrap():
         'n_bootstrap': NBOOT,
         'seed': SEED,
         'method': (
-            'Each replicate resamples the 119 compounds with replacement and resamples '
-            'the 16 scoring-draw indices once, applying that draw sample to every compound '
-            '(clustered by draw). Prediction is rev(mean of MDG+residual over the resampled draws). '
-            'Truth reversals are the archived values and follow the compound resample. '
-            'Percentile 95% interval.'
+            'Post hoc sensitivity, not the pre-registered analysis. Each replicate resamples '
+            'the 119 compounds with replacement and, independently, the 16 scoring-draw indices, '
+            'applying that draw sample identically to every compound (16 clusters). Prediction is '
+            'rev(mean of MDG+residual over the resampled draws). Truth reversals are the archived '
+            'values and follow the compound resample. Percentile 95% interval. With only 16 clusters '
+            'the interval is wide and can be conservative or unstable. It does not overrule the '
+            'pre-registered verdict. The label-permutation null is unaffected by seed sharing.'
         ),
         'rho': rho,
         'archived_rho': archived_rho,

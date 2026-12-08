@@ -1,4 +1,4 @@
-"""Fig 8: rev(lambda*MDG + mean residual) vs measured reversal, decoder (11,923-gene) space and landmark-978 space.
+"""Fig 7: rev(lambda*MDG + mean residual) vs measured reversal, decoder (11,923-gene) space and landmark-978 space.
 Reads paper/data/lambda_sweep_both_spaces.csv (produced by bicr6/fullplate/lambda_sweep_both_spaces.py; needs the decoder, not run here)."""
 import pandas as pd
 from common import *
