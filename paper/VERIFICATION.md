@@ -1,4 +1,4 @@
-# Number verification log — current through manuscript v0.19
+# Number verification log — current through manuscript v0.19.1
 
 Started at v0.2 (2026-12-05); sections are appended per version and amendment.
 
@@ -298,3 +298,7 @@ Checked against archived tables, no new generations:
 | Per-draw signature predictions | cached in `paper/data/primary_per_draw_sigpred.npz` (119 × 16 × 521); rebuilt PRIMARY reversals match `per_compound.csv` to < 1e−8; the full-sample Spearman of the rebuild is 0.207457 against the archived 0.207648 because eight PRIMARY reversal values each occur twice | verified | same script, `--rebuild` once against `google/cellgemma-e4b` `decoders/l1000` (`model.safetensors` sha256 `994b4c6140f1e324636dfee0023c3025ae4508652c7a858e4791df81cf0e8043`, already recorded above). Weights are not in the repo. A rerun without `--rebuild` uses the npz and needs no decoder |
 
 The sentence used in §2.1 and §3.2: “A draw-clustered bootstrap that resamples the 119 compounds and clusters by draw (10,000 resamples, seed 20261205) gives a 95% CI of [−0.010, 0.393]. The interval includes zero, so the pre-registered lower-bound bar is missed under this resampling.” §3.2 adds “; §2.1” inside the parenthesis. Abstract length after the v0.19 sentences: **347** words Motivation–Conclusion, **367** including Availability (`paper/scripts/abstract_wordcount.py`). Availability, §6 and the README cite release tag v0.19.
+
+## v0.19.1 note (2026-12-08)
+
+Text only. No new number. The abstract ranking sentence now states that the draw-clustered 95% CI [−0.010, 0.393] includes zero, so the pre-registered lower-bound bar is missed under that resampling. The drug-level CI [0.022, 0.386] stays in §2.1 and §3.2 and is not repeated in the abstract. §3.2, §4.1 and §4.4 no longer call the ranking a clear pass. Availability, §6 and the README cite release tag v0.19.1. The clustered interval is the one verified in the v0.19 note above (`paper/data/primary_draw_cluster_bootstrap.json`). Abstract length: **358** words Motivation–Conclusion, **378** including Availability (`paper/scripts/abstract_wordcount.py`).
